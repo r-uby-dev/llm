@@ -34,6 +34,7 @@ module LLM
     require_relative "transport/http"
     require_relative "transport/persistent_http"
     require_relative "transport/execution"
+    require_relative "transport/websocket"
 
     ##
     # Returns the built-in Net::HTTP transport class.
