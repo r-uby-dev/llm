@@ -109,6 +109,18 @@ module LLM
   end
 
   ##
+  # Yields {LLM LLM} to a block.
+  # @example
+  #   LLM.configure do
+  #     it.json = :hjson
+  #     it.debug_mode!
+  #   end
+  # @return [void]
+  def configure
+    yield(self)
+  end
+
+  ##
   # @param [Hash] opts
   #  MCP client options
   # @option opts [Hash, nil] :stdio
