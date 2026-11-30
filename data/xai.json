@@ -7,30 +7,75 @@
   "name": "xAI",
   "doc": "https://docs.x.ai/docs/models",
   "models": {
-    "grok-4.3": {
-      "id": "grok-4.3",
-      "name": "Grok 4.3",
-      "description": "xAI's Grok for chat, coding, agentic tools, and lower hallucination risk",
+    "grok-imagine-video-1.5": {
+      "id": "grok-imagine-video-1.5",
+      "type": "video",
+      "name": "Grok Imagine Video 1.5",
+      "description": "Video model for text-to-video, image-to-video, and reference-to-video generation with optional voice references",
+      "family": "grok-imagine-video",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-05-30",
+      "last_updated": "2026-05-30",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1024,
+        "output": 0
+      },
+      "canonical_model_id": "xai/grok-imagine-video-1.5"
+    },
+    "grok-imagine-image": {
+      "id": "grok-imagine-image",
+      "type": "image",
+      "name": "Grok Imagine Image",
+      "description": "Image model for prompt-driven generation, editing, and visual design workflows",
+      "family": "grok-imagine-image",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-01-28",
+      "last_updated": "2026-01-28",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "image"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 16000,
+        "output": 0
+      },
+      "canonical_model_id": "xai/grok-imagine-image"
+    },
+    "grok-4.20-0309-non-reasoning": {
+      "id": "grok-4.20-0309-non-reasoning",
+      "name": "Grok 4.20 (Non-Reasoning)",
+      "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
       "family": "grok",
       "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "medium",
-            "high",
-            "xhigh"
-          ]
-        }
-      ],
+      "reasoning": false,
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-04-17",
-      "last_updated": "2026-04-17",
+      "release_date": "2026-03-09",
+      "last_updated": "2026-03-09",
       "modalities": {
         "input": [
           "text",
@@ -67,34 +112,6 @@
           "cache_read": 0.4
         }
       }
-    },
-    "grok-imagine-image": {
-      "id": "grok-imagine-image",
-      "type": "image",
-      "name": "Grok Imagine Image",
-      "description": "Image model for prompt-driven generation, editing, and visual design workflows",
-      "family": "grok-imagine-image",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-01-28",
-      "last_updated": "2026-01-28",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "image"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 16000,
-        "output": 0
-      },
-      "canonical_model_id": "xai/grok-imagine-image"
     },
     "grok-4.5": {
       "id": "grok-4.5",
@@ -157,70 +174,14 @@
       },
       "canonical_model_id": "xai/grok-4.5"
     },
-    "grok-imagine-video-1.5": {
-      "id": "grok-imagine-video-1.5",
-      "type": "video",
-      "name": "Grok Imagine Video 1.5",
-      "description": "Video model for text-to-video, image-to-video, and reference-to-video generation with optional voice references",
-      "family": "grok-imagine-video",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-05-30",
-      "last_updated": "2026-05-30",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio"
-        ],
-        "output": [
-          "video"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1024,
-        "output": 0
-      },
-      "canonical_model_id": "xai/grok-imagine-video-1.5"
-    },
-    "grok-imagine-video": {
-      "id": "grok-imagine-video",
-      "type": "video",
-      "name": "Grok Imagine Video",
-      "description": "Image model for prompt-driven generation, editing, and visual design workflows",
-      "family": "grok-imagine-video",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-01-28",
-      "last_updated": "2026-01-28",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "video"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1024,
-        "output": 0
-      }
-    },
-    "grok-4.20-0309-non-reasoning": {
-      "id": "grok-4.20-0309-non-reasoning",
-      "name": "Grok 4.20 (Non-Reasoning)",
-      "description": "Grok model for agentic tool use, reasoning, coding, and live assistance",
+    "grok-4.20-0309-reasoning": {
+      "id": "grok-4.20-0309-reasoning",
+      "name": "Grok 4.20 (Reasoning)",
+      "description": "Reasoning Grok for document-heavy analysis and long-horizon tool use",
       "family": "grok",
       "attachment": true,
-      "reasoning": false,
+      "reasoning": true,
+      "reasoning_options": [],
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
@@ -262,34 +223,6 @@
           "cache_read": 0.4
         }
       }
-    },
-    "grok-imagine-video-1.5-lite": {
-      "id": "grok-imagine-video-1.5-lite",
-      "type": "video",
-      "name": "Grok Imagine Video 1.5 Lite",
-      "description": "Cost-efficient video model for text-to-video and image-to-video generation",
-      "family": "grok-imagine-video-lite",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": false,
-      "release_date": "2026-10-01",
-      "last_updated": "2026-10-01",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "video"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1024,
-        "output": 0
-      },
-      "canonical_model_id": "xai/grok-imagine-video-1.5-lite"
     },
     "grok-4.7": {
       "id": "grok-4.7",
@@ -353,19 +286,58 @@
       },
       "canonical_model_id": "xai/grok-4.7"
     },
-    "grok-4.20-0309-reasoning": {
-      "id": "grok-4.20-0309-reasoning",
-      "name": "Grok 4.20 (Reasoning)",
-      "description": "Reasoning Grok for document-heavy analysis and long-horizon tool use",
+    "grok-imagine-video": {
+      "id": "grok-imagine-video",
+      "type": "video",
+      "name": "Grok Imagine Video",
+      "description": "Image model for prompt-driven generation, editing, and visual design workflows",
+      "family": "grok-imagine-video",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-01-28",
+      "last_updated": "2026-01-28",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1024,
+        "output": 0
+      }
+    },
+    "grok-4.3": {
+      "id": "grok-4.3",
+      "name": "Grok 4.3",
+      "description": "xAI's Grok for chat, coding, agentic tools, and lower hallucination risk",
       "family": "grok",
       "attachment": true,
       "reasoning": true,
-      "reasoning_options": [],
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "high",
+            "xhigh"
+          ]
+        }
+      ],
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-03-09",
-      "last_updated": "2026-03-09",
+      "release_date": "2026-04-17",
+      "last_updated": "2026-04-17",
       "modalities": {
         "input": [
           "text",
@@ -524,6 +496,34 @@
         }
       },
       "canonical_model_id": "xai/grok-4.6"
+    },
+    "grok-imagine-video-1.5-lite": {
+      "id": "grok-imagine-video-1.5-lite",
+      "type": "video",
+      "name": "Grok Imagine Video 1.5 Lite",
+      "description": "Cost-efficient video model for text-to-video and image-to-video generation",
+      "family": "grok-imagine-video-lite",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": false,
+      "release_date": "2026-10-01",
+      "last_updated": "2026-10-01",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "video"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1024,
+        "output": 0
+      },
+      "canonical_model_id": "xai/grok-imagine-video-1.5-lite"
     }
   }
 }
