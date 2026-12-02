@@ -188,6 +188,18 @@ module LLM
       {name: fn.name, description: fn.description, parameters: fn.params}.compact
     end
 
+    ##
+    # Returns the number of times a rate-limited
+    # request is retried. Google's tier 1 plan will
+    # frequently rate limit requests, hence the higher
+    # default.
+    #
+    # @see LLM::Provider#retry_budget
+    # @return [Integer]
+    def retry_budget
+      8
+    end
+
     private
 
     def headers
