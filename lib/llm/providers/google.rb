@@ -121,7 +121,7 @@ module LLM
     # @see https://ai.google.dev/gemini-api/docs/models#gemini-31-flash-lite gemini-3.1-flash-lite
     # @return [String]
     def default_model
-      "gemini-3.1-flash-lite"
+      "gemini-3.8-flash"
     end
 
     ##
