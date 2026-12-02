@@ -2,10 +2,35 @@
 
 module LLM::Google::ResponseAdapter
   module File
-    def name = respond_to?(:file) ? file.name : body.name
-    def display_name = respond_to?(:file) ? file.displayName : body.displayName
-    def mime_type = respond_to?(:file) ? file.mimeType : body.mimeType
-    def uri = respond_to?(:file) ? file.uri : body.uri
-    def file? = true
+    ##
+    # @return [String]
+    def name
+      respond_to?(:file) ? file.name : body.name
+    end
+    alias_method :id, :name
+
+    ##
+    # @return [String]
+    def display_name
+      respond_to?(:file) ? file.displayName : body.displayName
+    end
+
+    ##
+    # @return [String]
+    def mime_type
+      respond_to?(:file) ? file.mimeType : body.mimeType
+    end
+
+    ##
+    # @return [String]
+    def uri
+      respond_to?(:file) ? file.uri : body.uri
+    end
+
+    ##
+    # @return [Boolean]
+    def file?
+      true
+    end
   end
 end

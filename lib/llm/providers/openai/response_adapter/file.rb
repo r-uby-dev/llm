@@ -2,6 +2,10 @@
 
 module LLM::OpenAI::ResponseAdapter
   module File
-    def file? = true
+    ##
+    # @return [Boolean]
+    def file?
+      true
+    end
   end
 end

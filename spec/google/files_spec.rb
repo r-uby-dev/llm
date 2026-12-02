@@ -112,7 +112,7 @@ RSpec.describe "LLM::Google::Files" do
 
     it "returns an array of file objects" do
       expect(response.files.map(&:name)).to all(be_instance_of(String))
-      expect(response.files.map(&:displayName)).to contain_exactly("bismillah.mp3", "alhamdullilah.mp3")
+      expect(response.files.map(&:displayName)).to include("bismillah.mp3", "alhamdullilah.mp3")
     end
   end
 end

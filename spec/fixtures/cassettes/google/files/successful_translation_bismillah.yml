@@ -8,7 +8,7 @@ http_interactions:
       string: '{"file":{"display_name":"bismillah.mp3"}}'
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       X-Goog-Upload-Protocol:
@@ -31,13 +31,13 @@ http_interactions:
       Content-Type:
       - text/plain; charset=utf-8
       X-Guploader-Uploadid:
-      - AJ5rDhGu9lsvxOs9F6aWSOqe2JjA90SQlQyLjPgIJD5lvygj0tSNt-LNw8zfyhacGZgpQiuNxnhFieV-ZEaN_67X8Lx8YWzyZDEOkhaxxoThF1A
+      - AFy3sg38gpH1d2yq0hUtRfV7NBIYM_pwrfY5WD8hesccEBw91N8e0eTO4QjxRbwzwzzkbhA7p_TjCYmHAQWFEL_jlUgsjhmMbDGASQ8-cE1HFQ
       X-Goog-Upload-Status:
       - active
       X-Goog-Upload-Url:
-      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhGu9lsvxOs9F6aWSOqe2JjA90SQlQyLjPgIJD5lvygj0tSNt-LNw8zfyhacGZgpQiuNxnhFieV-ZEaN_67X8Lx8YWzyZDEOkhaxxoThF1A&upload_protocol=resumable
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg38gpH1d2yq0hUtRfV7NBIYM_pwrfY5WD8hesccEBw91N8e0eTO4QjxRbwzwzzkbhA7p_TjCYmHAQWFEL_jlUgsjhmMbDGASQ8-cE1HFQ&upload_protocol=resumable
       X-Goog-Upload-Control-Url:
-      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhGu9lsvxOs9F6aWSOqe2JjA90SQlQyLjPgIJD5lvygj0tSNt-LNw8zfyhacGZgpQiuNxnhFieV-ZEaN_67X8Lx8YWzyZDEOkhaxxoThF1A&upload_protocol=resumable
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg38gpH1d2yq0hUtRfV7NBIYM_pwrfY5WD8hesccEBw91N8e0eTO4QjxRbwzwzzkbhA7p_TjCYmHAQWFEL_jlUgsjhmMbDGASQ8-cE1HFQ&upload_protocol=resumable
       X-Goog-Upload-Chunk-Granularity:
       - '8388608'
       X-Goog-Upload-Header-X-Google-Esf-Cloud-Client-Params:
@@ -46,7 +46,7 @@ http_interactions:
       X-Goog-Upload-Header-X-Google-Session-Info:
       - GgQYECgLIAE6IxIhZ2VuZXJhdGl2ZWxhbmd1YWdlLmdvb2dsZWFwaXMuY29t
       X-Goog-Upload-Header-X-Google-Backends:
-      - unix:/tmp/esfbackend.1782399074.627149.4000524
+      - unix:/tmp/esfbackend.1796222020.397411.1978738
       X-Goog-Upload-Header-Content-Type:
       - application/json; charset=UTF-8
       X-Goog-Upload-Header-X-Google-Security-Signals:
@@ -56,11 +56,11 @@ http_interactions:
       - Referer
       - X-Origin
       X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Cost:
-      - '14.8390'
+      - '17.8326'
       Content-Length:
       - '0'
       Date:
-      - Fri, 26 Jun 2026 11:29:07 GMT
+      - Wed, 02 Dec 2026 23:14:08 GMT
       Server:
       - UploadServer
       Alt-Svc:
@@ -68,10 +68,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: ''
-  recorded_at: Fri, 26 Jun 2026 11:28:59 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:48 GMT
 - request:
     method: post
-    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhGu9lsvxOs9F6aWSOqe2JjA90SQlQyLjPgIJD5lvygj0tSNt-LNw8zfyhacGZgpQiuNxnhFieV-ZEaN_67X8Lx8YWzyZDEOkhaxxoThF1A&upload_protocol=resumable
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg38gpH1d2yq0hUtRfV7NBIYM_pwrfY5WD8hesccEBw91N8e0eTO4QjxRbwzwzzkbhA7p_TjCYmHAQWFEL_jlUgsjhmMbDGASQ8-cE1HFQ&upload_protocol=resumable
     body:
       encoding: ASCII-8BIT
       string: !binary |-
@@ -97,7 +97,7 @@ http_interactions:
       Content-Type:
       - application/json; charset=UTF-8
       X-Guploader-Uploadid:
-      - AJ5rDhGu9lsvxOs9F6aWSOqe2JjA90SQlQyLjPgIJD5lvygj0tSNt-LNw8zfyhacGZgpQiuNxnhFieV-ZEaN_67X8Lx8YWzyZDEOkhaxxoThF1A
+      - AFy3sg38gpH1d2yq0hUtRfV7NBIYM_pwrfY5WD8hesccEBw91N8e0eTO4QjxRbwzwzzkbhA7p_TjCYmHAQWFEL_jlUgsjhmMbDGASQ8-cE1HFQ
       X-Goog-Upload-Status:
       - final
       Vary:
@@ -107,7 +107,7 @@ http_interactions:
       Content-Length:
       - '541'
       Date:
-      - Fri, 26 Jun 2026 11:29:08 GMT
+      - Wed, 02 Dec 2026 23:14:10 GMT
       Server:
       - UploadServer
       Alt-Svc:
@@ -117,33 +117,33 @@ http_interactions:
       string: |
         {
           "file": {
-            "name": "files/00mw7chepxcd",
+            "name": "files/3vsewnphwrlp",
             "displayName": "bismillah.mp3",
             "mimeType": "audio/mpeg",
             "sizeBytes": "185190",
-            "createTime": "2026-06-26T11:29:08.402876Z",
-            "updateTime": "2026-06-26T11:29:08.402876Z",
-            "expirationTime": "2026-06-28T11:29:08.222342918Z",
+            "createTime": "2026-12-02T23:14:10.739433Z",
+            "updateTime": "2026-12-02T23:14:10.739433Z",
+            "expirationTime": "2026-12-04T23:14:10.222582773Z",
             "sha256Hash": "MTFjN2U2MjY0OWQxNzA4MzY5NjNiY2EwMmVkMTZlODc0ZTVjOGI2NjUwZjhhM2IyMWM1YjdjMGU4NTAzMDYyZQ==",
-            "uri": "https://generativelanguage.googleapis.com/v1beta/files/00mw7chepxcd",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/3vsewnphwrlp",
             "state": "ACTIVE",
             "source": "UPLOADED"
           }
         }
-  recorded_at: Fri, 26 Jun 2026 11:29:00 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:50 GMT
 - request:
     method: post
-    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=TOKEN
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=TOKEN
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Hello"}]},{"role":"user","parts":[{"text":"I
         want to ask you a question"}]},{"role":"user","parts":[{"text":"Can the following
         audio file be translated as:"}]},{"role":"user","parts":[{"text":"In the name
         of Allah, The Most Compassionate, The Most Merciful"}]},{"role":"user","parts":[{"text":"Answer
-        with yes or no. Nothing else. Thank you."}]},{"role":"user","parts":[{"file_data":{"mime_type":"audio/mpeg","file_uri":"https://generativelanguage.googleapis.com/v1beta/files/00mw7chepxcd"}}]}]}'
+        with yes or no. Nothing else. Thank you."}]},{"role":"user","parts":[{"file_data":{"mime_type":"audio/mpeg","file_uri":"https://generativelanguage.googleapis.com/v1beta/files/3vsewnphwrlp"}}]}]}'
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -166,7 +166,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 26 Jun 2026 11:29:10 GMT
+      - Wed, 02 Dec 2026 23:14:15 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -176,7 +176,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=1700
+      - gfet4t7; dur=4364
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -190,8 +190,8 @@ http_interactions:
               "content": {
                 "parts": [
                   {
-                    "text": "Yes.",
-                    "thoughtSignature": "EjQKMgEMOdbHbMBGUPp34s5zzKFvmXecwC/yPYwJ/qxDJacrpJSZmbPoaMwupZjCVbtZ8R4l"
+                    "text": "Yes",
+                    "thoughtSignature": "EvQECvEEAVjVB3u5B0Sn/xEGk4TLAalbx4+RvSDOYXIVI2N0yiS8CwxLyIk2a+/Yti7pUeB8cwl/paSuzArTkbxT7syy7p6T5yYoglC2TPpPPQV65T1CxIhEpOwCvZjq4Dbx1NfB4POrXwgrEFQBUE5xe+zeon3VwF3n3MHymbVzvodjKO1S5i4VxLhDei9ZLiFoCNUK6cstEuHi2OXUeZI7Y6H4veMc4/opI78uQQgp0D/pQIY+CxgnNTHqxJ6hqhTP6tqt80HG8DfBSdwRFD4GgH3E16og8EGMEE5Uw88Tqm90VZDoosHNxx2ycp/PfE8e7XmsbMc4WyQeFIxJczOxNfWDGf2LmGvgXgq2Nm34uvdVqftuqCahQaB31nFmcscIwWfcZTP9QkQ7yBNsZPQZRXfUjHINJ9995JLlYMdUjFv7W7dBJn+ViJYjEBxBi/Hv+5nH4Ks4bOHr5Zx8TJz1zuea0TiXhbDRUZBCYgP3bsZY7QEd5cnGCwmkr2wRRuRjKPAxlpCVfWC3H1Wrna9KBBxeoIYfjME2fr21nv2m5ndmtHqoDEIjJDyLmX0B4TA7fW9bCU5vjWl+vG8bmPjxF9bfb0Q+s7F7v59w1J4/4A0hh6cWdnqvcpK5ocx2mGlZCDZSufPxFOYRTUljkimGLbdX3iIe19MNdFYpvQ8GNQXKOLnkQkMV1KB0idvXyaib0aZMiHK4gvZYjmzPQs3f327XznKyJu0MXDVBzO+1jyGV+2x7zVbhXOUQmus853Y6vgjEyE2dGlxxnT/kO4LMgn+1A+rNxIo5zitgRe6vyVp5mDDm31jYycFLtHeSmCzteCZbNw=="
                   }
                 ],
                 "role": "model"
@@ -202,33 +202,34 @@ http_interactions:
           ],
           "usageMetadata": {
             "promptTokenCount": 202,
-            "candidatesTokenCount": 2,
-            "totalTokenCount": 204,
+            "candidatesTokenCount": 1,
+            "totalTokenCount": 326,
             "promptTokensDetails": [
-              {
-                "modality": "TEXT",
-                "tokenCount": 50
-              },
               {
                 "modality": "AUDIO",
                 "tokenCount": 152
+              },
+              {
+                "modality": "TEXT",
+                "tokenCount": 50
               }
             ],
+            "thoughtsTokenCount": 123,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-3.1-flash-lite",
-          "responseId": "hGI-asOoK-GzmtkPsbTL2A4"
+          "modelVersion": "gemini-3.8-flash",
+          "responseId": "Q6YQa7mpBOqA1sgP0d_kmQo"
         }
-  recorded_at: Fri, 26 Jun 2026 11:29:02 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:54 GMT
 - request:
     method: delete
-    uri: https://generativelanguage.googleapis.com/v1beta/files/00mw7chepxcd?key=TOKEN
+    uri: https://generativelanguage.googleapis.com/v1beta/files/3vsewnphwrlp?key=TOKEN
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -247,7 +248,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 26 Jun 2026 11:29:10 GMT
+      - Wed, 02 Dec 2026 23:14:15 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -257,7 +258,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=421
+      - gfet4t7; dur=594
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -265,5 +266,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: "{}\n"
-  recorded_at: Fri, 26 Jun 2026 11:29:02 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:55 GMT
 recorded_with: VCR 6.4.0

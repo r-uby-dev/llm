@@ -8,7 +8,7 @@ http_interactions:
       string: '{"file":{"display_name":"alhamdullilah.mp3"}}'
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       X-Goog-Upload-Protocol:
@@ -31,13 +31,13 @@ http_interactions:
       Content-Type:
       - text/plain; charset=utf-8
       X-Guploader-Uploadid:
-      - AJ5rDhG3c2iv9YtUDfEs946eS2g-nDN8NYIPpiUiSPZKqVa5Xp8cA_qGpOJHZnhlRXnNcG3SDRWzZMY43yrd4yDjJ6v52fwDBONmv4q-j_ZXMA
+      - AFy3sg3trMuCEDx-5GoYwwiHGHWnhgKuy9fjTSqK11DBo08dwA-4AFRt_nw9hbWU7H5Dz2vLVKRagT7UkOUsf0NzhnpupJlW1bEvrCsJNUVS4no
       X-Goog-Upload-Status:
       - active
       X-Goog-Upload-Url:
-      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhG3c2iv9YtUDfEs946eS2g-nDN8NYIPpiUiSPZKqVa5Xp8cA_qGpOJHZnhlRXnNcG3SDRWzZMY43yrd4yDjJ6v52fwDBONmv4q-j_ZXMA&upload_protocol=resumable
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg3trMuCEDx-5GoYwwiHGHWnhgKuy9fjTSqK11DBo08dwA-4AFRt_nw9hbWU7H5Dz2vLVKRagT7UkOUsf0NzhnpupJlW1bEvrCsJNUVS4no&upload_protocol=resumable
       X-Goog-Upload-Control-Url:
-      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhG3c2iv9YtUDfEs946eS2g-nDN8NYIPpiUiSPZKqVa5Xp8cA_qGpOJHZnhlRXnNcG3SDRWzZMY43yrd4yDjJ6v52fwDBONmv4q-j_ZXMA&upload_protocol=resumable
+      - https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg3trMuCEDx-5GoYwwiHGHWnhgKuy9fjTSqK11DBo08dwA-4AFRt_nw9hbWU7H5Dz2vLVKRagT7UkOUsf0NzhnpupJlW1bEvrCsJNUVS4no&upload_protocol=resumable
       X-Goog-Upload-Chunk-Granularity:
       - '8388608'
       X-Goog-Upload-Header-X-Google-Esf-Cloud-Client-Params:
@@ -46,7 +46,7 @@ http_interactions:
       X-Goog-Upload-Header-X-Google-Session-Info:
       - GgQYECgLIAE6IxIhZ2VuZXJhdGl2ZWxhbmd1YWdlLmdvb2dsZWFwaXMuY29t
       X-Goog-Upload-Header-X-Google-Backends:
-      - unix:/tmp/esfbackend.1782400793.995739.720940
+      - unix:/tmp/esfbackend.1796228630.163936.356382
       X-Goog-Upload-Header-Content-Type:
       - application/json; charset=UTF-8
       X-Goog-Upload-Header-X-Google-Security-Signals:
@@ -56,11 +56,11 @@ http_interactions:
       - Referer
       - X-Origin
       X-Goog-Upload-Header-X-Google-Gfe-Backend-Request-Cost:
-      - '13.7909'
+      - '19.1557'
       Content-Length:
       - '0'
       Date:
-      - Fri, 26 Jun 2026 11:29:11 GMT
+      - Wed, 02 Dec 2026 23:14:17 GMT
       Server:
       - UploadServer
       Alt-Svc:
@@ -68,10 +68,10 @@ http_interactions:
     body:
       encoding: UTF-8
       string: ''
-  recorded_at: Fri, 26 Jun 2026 11:29:03 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:56 GMT
 - request:
     method: post
-    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AJ5rDhG3c2iv9YtUDfEs946eS2g-nDN8NYIPpiUiSPZKqVa5Xp8cA_qGpOJHZnhlRXnNcG3SDRWzZMY43yrd4yDjJ6v52fwDBONmv4q-j_ZXMA&upload_protocol=resumable
+    uri: https://generativelanguage.googleapis.com/upload/v1beta/files?key=TOKEN&upload_id=AFy3sg3trMuCEDx-5GoYwwiHGHWnhgKuy9fjTSqK11DBo08dwA-4AFRt_nw9hbWU7H5Dz2vLVKRagT7UkOUsf0NzhnpupJlW1bEvrCsJNUVS4no&upload_protocol=resumable
     body:
       encoding: ASCII-8BIT
       string: !binary |-
@@ -97,7 +97,7 @@ http_interactions:
       Content-Type:
       - application/json; charset=UTF-8
       X-Guploader-Uploadid:
-      - AJ5rDhG3c2iv9YtUDfEs946eS2g-nDN8NYIPpiUiSPZKqVa5Xp8cA_qGpOJHZnhlRXnNcG3SDRWzZMY43yrd4yDjJ6v52fwDBONmv4q-j_ZXMA
+      - AFy3sg3trMuCEDx-5GoYwwiHGHWnhgKuy9fjTSqK11DBo08dwA-4AFRt_nw9hbWU7H5Dz2vLVKRagT7UkOUsf0NzhnpupJlW1bEvrCsJNUVS4no
       X-Goog-Upload-Status:
       - final
       Vary:
@@ -107,7 +107,7 @@ http_interactions:
       Content-Length:
       - '545'
       Date:
-      - Fri, 26 Jun 2026 11:29:13 GMT
+      - Wed, 02 Dec 2026 23:14:19 GMT
       Server:
       - UploadServer
       Alt-Svc:
@@ -117,31 +117,31 @@ http_interactions:
       string: |
         {
           "file": {
-            "name": "files/tubc40hlh52m",
+            "name": "files/jdp55bb0v12a",
             "displayName": "alhamdullilah.mp3",
             "mimeType": "audio/mpeg",
             "sizeBytes": "173278",
-            "createTime": "2026-06-26T11:29:13.502389Z",
-            "updateTime": "2026-06-26T11:29:13.502389Z",
-            "expirationTime": "2026-06-28T11:29:13.244777790Z",
+            "createTime": "2026-12-02T23:14:19.219220Z",
+            "updateTime": "2026-12-02T23:14:19.219220Z",
+            "expirationTime": "2026-12-04T23:14:18.665579602Z",
             "sha256Hash": "YTVmNDYyY2I4YzFiNjM2YWNjYWQ0OGFlMjRmN2JjNmRlMWY2MDFiNDc1ZDRiYjYyMjBhNGU5YjQ3Yjg2YzRhNw==",
-            "uri": "https://generativelanguage.googleapis.com/v1beta/files/tubc40hlh52m",
+            "uri": "https://generativelanguage.googleapis.com/v1beta/files/jdp55bb0v12a",
             "state": "ACTIVE",
             "source": "UPLOADED"
           }
         }
-  recorded_at: Fri, 26 Jun 2026 11:29:05 GMT
+  recorded_at: Wed, 02 Dec 2026 23:13:58 GMT
 - request:
     method: post
-    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key=TOKEN
+    uri: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=TOKEN
     body:
       encoding: UTF-8
       string: '{"contents":[{"role":"user","parts":[{"text":"Translate the contents
         of the audio file into English"},{"text":"Provide no other content except
-        the translation"},{"file_data":{"mime_type":"audio/mpeg","file_uri":"https://generativelanguage.googleapis.com/v1beta/files/tubc40hlh52m"}}]}]}'
+        the translation"},{"file_data":{"mime_type":"audio/mpeg","file_uri":"https://generativelanguage.googleapis.com/v1beta/files/jdp55bb0v12a"}}]}]}'
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       Transfer-Encoding:
@@ -164,7 +164,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 26 Jun 2026 11:29:16 GMT
+      - Wed, 02 Dec 2026 23:14:22 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -174,7 +174,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=2362
+      - gfet4t7; dur=3262
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -189,7 +189,7 @@ http_interactions:
                 "parts": [
                   {
                     "text": "All praise is due to Allah, Lord of the worlds.",
-                    "thoughtSignature": "EjQKMgEMOdbHvXoECGedClmzKGzTQo/uGThynxI4med+yea58IofW6Q7KmdV1dEJRqcEUH/Q"
+                    "thoughtSignature": "EoQECoEEAVjVB3tXl3gKLzDEqp3hs0ymqctOyGpOEoKzEbIhgZhqbosqY52hkUrIqgSgJyyVJeC497TxEjYkOLYgLQT2m6h+tqaKZczQx1A6b8AND8hFnSFQl7tS4ZDb5MBG2vE/Y56K1VYnSL426eXr77zC7iD2eCY4ThWJsRdbxsDLfL81k605MJKWiKRiR0KfFYvFU68rla5c1XRThoRJPz2rSooPdP/V8nbGlQXsfYk5rA+V8HtiksTp6/SOTBbZyAHrMcaG1XoF3rrv6Zz0NGUVRq0rVw1D7gMwZGk6XnTz95h1QUNCzm0BBPnUZeHw0wDS4YRjuhSnEpdkouqbMTHwuW81JK6Q3gXMEjmGEwMV210DWqijzTW2eTaShgTe/mCBbPmW86Lp6jiLHPDei2r3dWYQSXcPY49eFacYH1pEpMOapen3GlnVrloKmYEomVvkLszXT19J4PC23mWd1Z3t79+fZiK27Jc+8/B3MmJa06af6uyMccNb9hHaSv4ndvcVPuFTcRJv30189cPuKs/jsBjLesmSE/O/UPYDxvEABLkhVP+rmga8L0EVYhyg//tndVsR/TmlapvIufyGSRY44wjmTCEiJ5ZHIyjnHAluZuAud5XHt7gKBb8JwZZLZcrAmIiMPFs0LTy6NkBOmZ6PsSH2PlgRtfs/3nnIUlEEN+tA"
                   }
                 ],
                 "role": "model"
@@ -201,7 +201,7 @@ http_interactions:
           "usageMetadata": {
             "promptTokenCount": 157,
             "candidatesTokenCount": 12,
-            "totalTokenCount": 169,
+            "totalTokenCount": 253,
             "promptTokensDetails": [
               {
                 "modality": "TEXT",
@@ -212,21 +212,22 @@ http_interactions:
                 "tokenCount": 140
               }
             ],
+            "thoughtsTokenCount": 84,
             "serviceTier": "standard"
           },
-          "modelVersion": "gemini-3.1-flash-lite",
-          "responseId": "iWI-apbVMZClmtkP1u7m0Q0"
+          "modelVersion": "gemini-3.8-flash",
+          "responseId": "S6YQa-OrJZnaytMP3-CWsQk"
         }
-  recorded_at: Fri, 26 Jun 2026 11:29:08 GMT
+  recorded_at: Wed, 02 Dec 2026 23:14:02 GMT
 - request:
     method: delete
-    uri: https://generativelanguage.googleapis.com/v1beta/files/tubc40hlh52m?key=TOKEN
+    uri: https://generativelanguage.googleapis.com/v1beta/files/jdp55bb0v12a?key=TOKEN
     body:
       encoding: US-ASCII
       string: ''
     headers:
       User-Agent:
-      - llm.rb v11.3.1
+      - llm.rb v22.0.0
       Content-Type:
       - application/json
       Accept-Encoding:
@@ -245,7 +246,7 @@ http_interactions:
       - Referer
       - X-Origin
       Date:
-      - Fri, 26 Jun 2026 11:29:16 GMT
+      - Wed, 02 Dec 2026 23:14:23 GMT
       Server:
       - scaffolding on HTTPServer2
       X-Xss-Protection:
@@ -255,7 +256,7 @@ http_interactions:
       X-Content-Type-Options:
       - nosniff
       Server-Timing:
-      - gfet4t7; dur=541
+      - gfet4t7; dur=686
       Alt-Svc:
       - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
       Transfer-Encoding:
@@ -263,5 +264,5 @@ http_interactions:
     body:
       encoding: ASCII-8BIT
       string: "{}\n"
-  recorded_at: Fri, 26 Jun 2026 11:29:08 GMT
+  recorded_at: Wed, 02 Dec 2026 23:14:02 GMT
 recorded_with: VCR 6.4.0
