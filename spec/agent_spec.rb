@@ -236,10 +236,20 @@ RSpec.describe LLM::Agent do
 
       context "when no retry budget is set" do
         context "when the provider is openai" do
+          let(:provider) { LLM.openai(key: "x") }
           let(:agent) { described_class.new(provider) }
 
           it "defaults to 5 retries" do
             expect(wrapped_context(agent).retry_budget).to eq(5)
+          end
+        end
+
+        context "when the provider is google" do
+          let(:provider) { LLM.google(key: "x") }
+          let(:agent) { described_class.new(provider) }
+
+          it "defaults to 8 retries" do
+            expect(wrapped_context(agent).retry_budget).to eq(8)
           end
         end
 

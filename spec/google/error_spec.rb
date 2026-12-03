@@ -30,6 +30,42 @@ RSpec.describe LLM::Google::ErrorHandler do
     end
   end
 
+  context "when a rate limited response carries a retry-after header" do
+    let(:response) { Net::HTTPTooManyRequests.new("1.1", "429", "Too Many Requests") }
+
+    before do
+      allow(response).to receive(:body).and_return("{}")
+      allow(response).to receive(:[]).with("retry-after").and_return("12")
+    end
+
+    it "keeps the wait on the error" do
+      error = begin
+        handler.raise_error!
+      rescue LLM::RateLimitError => ex
+        ex
+      end
+      expect(error.retry_after).to eq(12)
+    end
+  end
+
+  context "when a rate limited response names a retryDelay" do
+    let(:response) { Net::HTTPTooManyRequests.new("1.1", "429", "Too Many Requests") }
+    let(:body) do
+      LLM.json.dump({"error" => {"details" => [{"retryDelay" => "17s"}]}})
+    end
+
+    before { allow(response).to receive(:body).and_return(body) }
+
+    it "keeps the wait on the error" do
+      error = begin
+        handler.raise_error!
+      rescue LLM::RateLimitError => ex
+        ex
+      end
+      expect(error.retry_after).to eq(17)
+    end
+  end
+
   context "when response is a bad request with an invalid API key" do
     let(:response) { Net::HTTPBadRequest.new("1.1", "400", "Bad Request") }
     let(:body) do

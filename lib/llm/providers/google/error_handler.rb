@@ -62,11 +62,27 @@ class LLM::Google
           LLM::Error.new("Unexpected response").tap { _1.response = res }
         end
       elsif res.rate_limited?
-        LLM::RateLimitError.new("Too many requests").tap { _1.response = res }
+        LLM::RateLimitError.new("Too many requests").tap do
+          it.response = res
+          it.retry_after = retry_after
+        end
       elsif res.not_found?
         LLM::NotFoundError.new("Server response: not found (404)").tap { _1.response = res }
       else
         LLM::Error.new("Unexpected response").tap { _1.response = res }
+      end
+    end
+
+    ##
+    # @api private
+    # @return [Integer, nil]
+    def retry_after
+      header = res["retry-after"]
+      if header
+        Integer(header)
+      else
+        delay = body.dig("error", "details", 0, "retryDelay")
+        delay.to_s[/\A(\d+(?:\.\d+)?)s\z/, 1]&.to_f&.ceil
       end
     end
 

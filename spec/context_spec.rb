@@ -1174,16 +1174,13 @@ RSpec.describe LLM::Context do
     context "when a request is rate limited then succeeds" do
       let(:ctx) { described_class.new(provider, retry_budget: 3, stream:) }
       let(:failures) { 2 }
+      let(:limited) { proc { raise LLM::RateLimitError.new("too many") } }
 
       before do
-        calls = 0
-        allow(provider).to receive(:complete) do
-          calls += 1
-          calls <= failures ? raise(LLM::RateLimitError.new("too many")) : response
-        end
+        allow(provider).to receive(:complete).and_invoke(limited, limited, proc { response })
+        allow(ctx).to receive(:sleep)
+        ctx.talk("ping")
       end
-
-      before { ctx.talk("ping") }
 
       it "retries and succeeds" do
         expect(ctx.messages.find(&:assistant?).content).to eq("pong")
@@ -1195,6 +1192,36 @@ RSpec.describe LLM::Context do
 
       it "notifies the stream with rate limit errors" do
         expect(stream.limits).to all(be_a(LLM::RateLimitError))
+      end
+    end
+
+    context "when the rate limit names a wait" do
+      let(:ctx) { described_class.new(provider, retry_budget: 3, stream:) }
+      let(:error) { LLM::RateLimitError.new("too many").tap { _1.retry_after = 7 } }
+
+      before do
+        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(ctx).to receive(:sleep)
+        ctx.talk("ping")
+      end
+
+      it "sleeps the wait the server asked for" do
+        expect(ctx).to have_received(:sleep).with(7)
+      end
+    end
+
+    context "when the rate limit names no wait" do
+      let(:ctx) { described_class.new(provider, retry_budget: 3, stream:) }
+      let(:error) { LLM::RateLimitError.new("too many") }
+
+      before do
+        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(ctx).to receive(:sleep)
+        ctx.talk("ping")
+      end
+
+      it "falls back to the growing interval" do
+        expect(ctx).to have_received(:sleep).with(2.0)
       end
     end
 
@@ -1215,15 +1242,18 @@ RSpec.describe LLM::Context do
     let(:ctx) { described_class.new(provider) }
     let(:response) { response!(choices: [LLM::Message.new("assistant", "pong")]) }
     let(:seen) { [] }
+    let(:record) do
+      proc do
+        seen << provider.send(:headers)["x-session-id"]
+        response
+      end
+    end
 
     context "when the provider is openrouter" do
       let(:provider) { LLM.openrouter(key: "test") }
 
       before do
-        allow(provider).to receive(:complete) do
-          seen << provider.send(:headers)["x-session-id"]
-          response
-        end
+        allow(provider).to receive(:complete).and_invoke(record)
         ctx.talk("ping")
       end
 
@@ -1236,10 +1266,7 @@ RSpec.describe LLM::Context do
       let(:provider) { LLM.deepseek(key: "test") }
 
       before do
-        allow(provider).to receive(:complete) do
-          seen << provider.send(:headers)["x-session-id"]
-          response
-        end
+        allow(provider).to receive(:complete).and_invoke(record)
         ctx.talk("ping")
       end
 
@@ -1254,10 +1281,7 @@ RSpec.describe LLM::Context do
 
       before do
         response
-        allow(provider).to receive(:complete) do
-          seen << provider.send(:headers)["x-session-id"]
-          response
-        end
+        allow(provider).to receive(:complete).and_invoke(record)
         [ctx, other].map { |c| Thread.new { c.talk("ping") } }.each(&:join)
       end
 

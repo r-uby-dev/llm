@@ -708,7 +708,8 @@ module LLM
       raise if attempts >= retry_budget
       attempts += 1
       stream.on_retry(ex, attempts)
-      sleep 2.0 * attempts
+      wait = (ex.respond_to?(:retry_after) && ex.retry_after) || 2.0 * attempts
+      sleep(wait)
       retry
     end
 

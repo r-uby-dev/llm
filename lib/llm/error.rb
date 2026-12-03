@@ -29,7 +29,9 @@ module LLM
 
   ##
   # HTTPTooManyRequests
-  RateLimitError = Class.new(Error)
+  RateLimitError = Class.new(Error) do
+    attr_accessor :retry_after
+  end
 
   ##
   # A tokens-per-minute (TPM) rate limit. Alibaba reports this as
