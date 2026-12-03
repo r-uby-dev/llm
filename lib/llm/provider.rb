@@ -504,6 +504,7 @@ class LLM::Provider
     [
       LLM::InsufficientQuotaError,
       LLM::RateLimitError,
+      LLM::TemporaryServerError,
       SystemCallError,
       OpenSSL::OpenSSLError,
       Net::ReadTimeout,

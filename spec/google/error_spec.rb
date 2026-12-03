@@ -20,6 +20,31 @@ RSpec.describe LLM::Google::ErrorHandler do
     end
   end
 
+  context "when response is a server error the model calls temporary" do
+    let(:response) { Net::HTTPServiceUnavailable.new("1.1", "503", "Service Unavailable") }
+    let(:body) do
+      LLM.json.dump({"error" => {"code" => 503, "status" => "UNAVAILABLE",
+                                 "message" => "This model is currently experiencing high demand."}})
+    end
+
+    before { allow(response).to receive(:body).and_return(body) }
+
+    it "raises LLM::TemporaryServerError" do
+      expect { handler.raise_error! }.to raise_error(LLM::TemporaryServerError)
+    end
+  end
+
+  context "when response is a server error the model does not call temporary" do
+    let(:response) { Net::HTTPServerError.new("1.1", "500", "Internal Server Error") }
+    let(:body) { LLM.json.dump({"error" => {"code" => 500, "status" => "INTERNAL"}}) }
+
+    before { allow(response).to receive(:body).and_return(body) }
+
+    it "raises LLM::ServerError" do
+      expect { handler.raise_error! }.to raise_error(LLM::ServerError)
+    end
+  end
+
   context "when response is rate limited" do
     let(:response) { Net::HTTPTooManyRequests.new("1.1", "429", "Too Many Requests") }
 

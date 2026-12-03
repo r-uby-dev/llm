@@ -53,7 +53,12 @@ class LLM::Google
     # @return [LLM::Error]
     def error
       if res.server_error?
-        LLM::ServerError.new("Server error").tap { _1.response = res }
+        error = body["error"] || {}
+        if error["status"] == "UNAVAILABLE"
+          LLM::TemporaryServerError.new("Server error").tap { _1.response = res }
+        else
+          LLM::ServerError.new("Server error").tap { _1.response = res }
+        end
       elsif res.bad_request?
         reason = body.dig("error", "details", 0, "reason")
         if reason == "API_KEY_INVALID"

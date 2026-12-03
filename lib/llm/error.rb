@@ -45,6 +45,11 @@ module LLM
   ServerError = Class.new(Error)
 
   ##
+  # A server error the provider describes as temporary, such as
+  # `503 UNAVAILABLE` for a model under unusually high demand.
+  TemporaryServerError = Class.new(ServerError)
+
+  ##
   # HTTPNotFound
   NotFoundError = Class.new(Error)
 
