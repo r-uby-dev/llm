@@ -71,9 +71,7 @@ module LLM::MCP::Transport
       res = LLM::Transport::Response.from(res)
       @session_id = res["mcp-session-id"] || @session_id
       if not res.success?
-        body = +""
-        res.read_body { body << _1 }
-        detail = body.strip
+        detail = res.body.to_s.strip
         message = "MCP transport write failed with HTTP #{res.code}"
         message = "#{message}: #{detail}" unless detail.empty?
         raise LLM::MCP::Error, message

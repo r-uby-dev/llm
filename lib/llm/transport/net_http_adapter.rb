@@ -51,7 +51,14 @@ class LLM::Transport
       elsif b
         client.request(request) do |raw|
           res = LLM::Transport::Response.from(raw)
-          res.success? ? b.call(res) : res
+          if res.success?
+            b.call(res)
+          else
+            body = +""
+            res.read_body { body << _1 }
+            res.body = body
+            res
+          end
         end
       else
         LLM::Transport::Response.from(client.request(request))

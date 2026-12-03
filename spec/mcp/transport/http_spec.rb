@@ -48,5 +48,26 @@ RSpec.describe LLM::MCP::Transport::HTTP do
       expect { transport.write(frame(1, "tools/list")) }
         .to raise_error(LLM::MCP::Error, /Server not initialized/)
     end
+
+    context "when the body has already been read" do
+      let(:raw) do
+        double("response",
+               code: "400",
+               success?: false,
+               body: LLM.json.dump({"jsonrpc" => "2.0", "error" => {"message" => "Server not initialized"}}))
+      end
+      let(:http) { double("transport", request: raw) }
+
+      before do
+        allow(raw).to receive(:[]).and_return(nil)
+        allow(raw).to receive(:read_body).and_raise(IOError, "read_body called twice")
+        allow(transport).to receive(:transport).and_return(http)
+      end
+
+      it "puts the response body in the error" do
+        expect { transport.write(frame(1, "tools/list")) }
+          .to raise_error(LLM::MCP::Error, /Server not initialized/)
+      end
+    end
   end
 end
