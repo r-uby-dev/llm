@@ -111,7 +111,7 @@ module LLM::Google::RequestAdapter
 
     def prompt_error!(object)
       if LLM::Object === object
-        raise LLM::PromptError, "The given LLM::Object with kind '#{content.kind}' is not " \
+        raise LLM::PromptError, "The given LLM::Object with kind '#{object.kind}' is not " \
                                 "supported by the Gemini API"
       else
         raise LLM::PromptError, "The given object (an instance of #{object.class}) " \
