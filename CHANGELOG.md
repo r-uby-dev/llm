@@ -16,7 +16,118 @@ Older releases:
 
 ## What's next
 
-*No unreleased changes yet. Check back after the next release.*
+### LLM
+
+* **core: add `LLM.configure`** <br>
+  [`LLM.configure`](https://r.uby.dev/api-docs/llm.rb/LLM.html#configure-class_method)
+  yields `LLM` to a block, so a Rails-like initializer configures the library in
+  one place: `LLM.configure { it.json = :hjson; it.debug_mode! }`. It returns
+  what the block returns, and a call that is given no block raises
+  `LocalJumpError`, as a bare `yield` does.
+
+* **errors: add `LLM::TemporaryServerError`** <br>
+  [`LLM::TemporaryServerError`](https://r.uby.dev/api-docs/llm.rb/LLM/TemporaryServerError.html)
+  subclasses [`LLM::ServerError`](https://r.uby.dev/api-docs/llm.rb/LLM/ServerError.html)
+  and names a server error a provider describes as temporary, such as a model
+  that is under unusually high demand. It is one of the errors a request
+  retries, so a server that asks for the request to come back is retried up to
+  the retry budget rather than ending the turn, while a server error that is not
+  described as temporary is not retried.
+
+* **errors: add `LLM::RateLimitError#retry_after`** <br>
+  [`LLM::RateLimitError#retry_after`](https://r.uby.dev/api-docs/llm.rb/LLM/RateLimitError.html#retry_after-instance_method)
+  returns the seconds a rate-limited response says to wait, or `nil` when it
+  names none. Google sets it from the `RetryInfo` detail of the error body -
+  wherever that detail sits in the list, and rounded up when the delay is
+  fractional - so the wait a model under high demand asks for reaches the
+  caller rather than only the status code.
+
+### LLM::Tool
+
+* **freebsd: add `LLM::Tool::FreeBSD::ObjDump`** <br>
+  [`LLM::Tool::FreeBSD::ObjDump`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/FreeBSD/ObjDump.html)
+  (`freebsd-objdump`) dumps what an object file, an archive or an executable
+  holds, one question per call: the sections with `section_headers:` (`-h`), the
+  symbol table with `syms:` (`-t`), the one the dynamic loader reads with
+  `dynamic_syms:` (`-T`), the relocations with `reloc:` (`-r`) and
+  `dynamic_reloc:` (`-R`), the bytes of each section with `full_contents:`
+  (`-s`), the headers with `file_headers:` (`-f`) and `private_headers:` (`-p`),
+  and the code with `disassemble:` (`-d`). The commands combine, and
+  `all_headers:` (`-x`) is six of them at once, while `demangle:` (`-C`) reads a
+  mangled name and `dwarf_frames:` (`--dwarf=frames`) prints the debug frame
+  table. A disassembly narrows to the functions `symbols:` names, to the
+  sections `sections:` (`-j`) names, or to the range `start_address:` and
+  `stop_address:` bound, and `syntax:`, `triple:` and `cpu:` shape one. It is a
+  FreeBSD tool for the reason `freebsd-truss` is one: the `objdump` FreeBSD
+  ships is LLVM's, the one a Linux box ships is GNU's, and it builds LLVM's
+  argument vector. A path of `-`, and a path that begins with `-`, are rejected
+  before the command runs.
+
+### LLM::Google
+
+* **google: a `503 UNAVAILABLE` is a temporary server error** <br>
+  [`LLM::Google`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html) raises
+  `LLM::TemporaryServerError` when the body of a failed response names
+  `UNAVAILABLE`, and `LLM::ServerError` for any other server error, so a model
+  that is under unusually high demand is retried where every `5xx` ended the
+  turn alike.
+
+* **google: a rate-limited request is retried 8 times by default** <br>
+  [`LLM::Google#retry_budget`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html#retry_budget-instance_method)
+  returns 8, where the provider default is 5, because Google's tier 1 plan rate
+  limits a request often enough that the smaller budget ran out before it went
+  through.
+
+* **google: the default model is `gemini-3.8-flash`** <br>
+  [`LLM::Google#default_model`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html#default_model-instance_method)
+  returns `gemini-3.8-flash`, where it returned `gemini-3.1-flash-lite`, so a
+  call that names no model reaches the newer one.
+
+* **google: a file is identified by its `name`** <br>
+  [`LLM::Google::Files`](https://r.uby.dev/api-docs/llm.rb/LLM/Google/Files.html)
+  returns a file whose `#id` is its `#name`, which is the field Google gives a
+  file, so a file that a Google response describes is identified the way a file
+  from another provider is.
+
+* **google: an unsupported prompt object raises `LLM::PromptError`** <br>
+  The Gemini request adapter names the kind of the object it was given when it
+  rejects it, where it read the kind of an undefined `content` local and raised
+  `NoMethodError` where it meant to raise
+  [`LLM::PromptError`](https://r.uby.dev/api-docs/llm.rb/LLM/PromptError.html).
+
+### LLM::Context
+
+* **context: a retry waits the time a rate limit asks for** <br>
+  [`LLM::Context`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html) sleeps the
+  `retry_after` a rate limit carries before it sends the request again, where it
+  slept the growing interval of 2s, 4s, 6s that was the wait for every error
+  alike. The interval is still the wait when the error names none, and the
+  stream is told the attempt as it was.
+
+### LLM::Provider
+
+* **provider: an OpenSSL error is retried** <br>
+  [`LLM::Provider#retry_errors`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#retry_errors-instance_method)
+  lists `OpenSSL::OpenSSLError`, so a TLS handshake that fails before the request
+  is written is retried up to the retry budget, where only a `SystemCallError`
+  and the timeouts a `Net::HTTP` call raises were.
+
+### LLM::Agent
+
+* **agent: an interrupt reaches the fiber an `Async::Task` holds** <br>
+  [`LLM::Agent::Interrupt#interrupt!`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent/Interrupt.html#interrupt!-instance_method)
+  interrupts the fiber an `Async::Task` holds, where it handed the task itself to
+  a scheduler that interrupts a fiber, so an agent that ran under a scheduler
+  raised where it meant to stop the turn. The task is unwrapped with `#fiber`
+  when it responds to one, and a fiber is used as it is.
+
+### LLM::MCP
+
+* **mcp: a stopped transport forgets the session id a server gave it** <br>
+  [`LLM::MCP::Transport::HTTP#stop`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP/Transport/HTTP.html#stop-instance_method)
+  clears the session id along with the running flag, so a transport that is
+  started again opens a new session rather than sending the id of the one it
+  closed.
 
 ## v22.0.0
 
@@ -76,9 +187,12 @@ tracer is keyed by the request owner rather than the fiber.
   before it paints the stream that preceded it. A fast model queued more
   chunks than four, so the turn ended with chunks still queued and the status
   line sat on the "Thinking" text until the backlog had been painted - ten
-  seconds or more after the turn had ended. A run of chunks is painted once
-  now, with the last of the run, because a chunk holds the whole message so
-  far rather than a delta.
+  seconds or more after the turn had ended.
+
+* **console: a run of chunks is painted once** <br>
+  The console paints a run of queued chunks with the last of the run, because a
+  chunk holds the whole message so far rather than a delta, so the message is
+  drawn once per pass rather than once per chunk of it.
 
 ### LLM::MCP
 
@@ -100,8 +214,8 @@ tracer is keyed by the request owner rather than the fiber.
   sends none.
 
 * **mcp: a failed write raises the reason the server gives** <br>
-  [`LLM::MCP::Transport::HTTP#write`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP/Transport/HTTP.html#write-instance_method)
-  reads the body of a response that is not a success and appends it to the
+  The HTTP transport reads the body of a response that is not a success and
+  appends it to the
   [`LLM::MCP::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html#Error-constant)
   it raises, so the reason a server gives - a method it does not know, a
   parameter it rejects - reaches the caller, where the error named the status
