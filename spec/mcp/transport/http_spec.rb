@@ -38,6 +38,17 @@ RSpec.describe LLM::MCP::Transport::HTTP do
       expect(a_request(:post, url).with { |req| req.headers.key?("Mcp-Session-Id") }).to_not have_been_made
     end
 
+    it "starts a new session after it stops" do
+      stub_request(:post, url).to_return(initialized, accepted, initialized)
+      transport.write(frame(0, "initialize"))
+      transport.write({jsonrpc: "2.0", method: "notifications/initialized", params: {}})
+      transport.stop
+      transport.start
+      transport.write(frame(0, "initialize"))
+      expect(a_request(:post, url).with { |req| req.headers["Mcp-Session-Id"] == "da90a25e" })
+        .to have_been_made.once
+    end
+
     it "puts the response body in the error" do
       body = {jsonrpc: "2.0", error: {code: -32000, message: "Server not initialized"}}
       stub_request(:post, url).to_return(

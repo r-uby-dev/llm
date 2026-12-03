@@ -52,6 +52,7 @@ module LLM::MCP::Transport
       lock do
         return nil unless running?
         @running = false
+        @session_id = nil
         nil
       end
     end
