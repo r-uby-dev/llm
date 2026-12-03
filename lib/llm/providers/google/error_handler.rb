@@ -77,13 +77,11 @@ class LLM::Google
     # @api private
     # @return [Integer, nil]
     def retry_after
-      header = res["retry-after"]
-      if header
-        Integer(header)
-      else
-        delay = body.dig("error", "details", 0, "retryDelay")
-        delay.to_s[/\A(\d+(?:\.\d+)?)s\z/, 1]&.to_f&.ceil
-      end
+      details = body.dig("error", "details") || []
+      detail = details.find { _1["@type"].to_s.end_with?("RetryInfo") } ||
+               details.find { _1["retryDelay"] }
+      delay = detail && detail["retryDelay"]
+      delay.to_s[/\A(\d+(?:\.\d+)?)s\z/, 1]&.to_f&.ceil
     end
 
     ##
