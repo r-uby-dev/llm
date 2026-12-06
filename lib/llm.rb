@@ -334,18 +334,6 @@ module LLM
 
   ##
   # @param (see LLM::Provider#initialize)
-  # @return (see LLM::Anthropic#initialize)
-  def anthropic(key: UNDEFINED, **)
-    lock(:require) { require_relative "llm/providers/anthropic" unless defined?(LLM::Anthropic) }
-    if key == UNDEFINED
-      LLM::Anthropic.new(key: key(name: __method__), **)
-    else
-      LLM::Anthropic.new(key:, **)
-    end
-  end
-
-  ##
-  # @param (see LLM::Provider#initialize)
   # @return (see LLM::Google#initialize)
   def google(key: UNDEFINED, **)
     lock(:require) { require_relative "llm/providers/google" unless defined?(LLM::Google) }

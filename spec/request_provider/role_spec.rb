@@ -2,12 +2,10 @@
 
 require "setup"
 require "tempfile"
-require "llm/providers/anthropic"
 
 RSpec.describe LLM::RequestAdapter::Role do
   let(:google) { LLM.google(key: "test") }
   let(:openai) { LLM.openai(key: "test") }
-  let(:anthropic) { LLM.anthropic(key: "test") }
 
   let(:tool_return) do
     LLM::Function::Return.new("call_1", "system", {success: true})
@@ -29,10 +27,6 @@ RSpec.describe LLM::RequestAdapter::Role do
 
     it "is assembled for OpenAI with assistant and tool" do
       expect(roles(openai)).to eq(["user", "assistant", "tool", "assistant"])
-    end
-
-    it "is assembled for Anthropic with a user tool return" do
-      expect(roles(anthropic)).to eq(["user", "assistant", "user", "assistant"])
     end
 
     it "is assembled for Google with model and user" do
@@ -72,9 +66,6 @@ RSpec.describe LLM::RequestAdapter::Role do
       expect(roles(google)).to eq(["user", "model", "user", "model"])
     end
 
-    it "is assembled for Anthropic with a user tool return" do
-      expect(roles(anthropic)).to eq(["user", "assistant", "user", "assistant"])
-    end
   end
 
   private

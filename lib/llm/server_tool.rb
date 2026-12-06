@@ -23,7 +23,6 @@ class LLM::ServerTool < Struct.new(:name, :options, :provider)
   # @return [Hash]
   def to_h
     case provider.class.to_s
-    when "LLM::Anthropic" then options.merge("name" => name.to_s)
     when "LLM::Google" then {name => options}
     else options.merge("type" => name.to_s)
     end

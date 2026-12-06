@@ -46,7 +46,6 @@ VCR.configure do |config|
   config.configure_rspec_metadata!
 
   config.filter_sensitive_data("TOKEN") { ENV["MISTRAL_SECRET"]}
-  config.filter_sensitive_data("TOKEN") { ENV["ANTHROPIC_SECRET"] }
   config.filter_sensitive_data("TOKEN") { ENV["GOOGLE_SECRET"] }
   config.filter_sensitive_data("TOKEN") { ENV["OPENAI_SECRET"] }
   config.filter_sensitive_data("TOKEN") { ENV["DEEPSEEK_SECRET"] }

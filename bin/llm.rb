@@ -143,7 +143,7 @@ def update_data
   when Net::HTTPOK
     models = JSON.parse(res.body)
     providers = %w[openai google
-                   anthropic xai
+                   xai
                    zai deepseek
                    deepinfra mistral
                    alibaba openrouter].to_h { [_1, _1] }

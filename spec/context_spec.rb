@@ -300,16 +300,6 @@ RSpec.describe LLM::Context do
     end
   end
 
-  context "when given anthropic" do
-    let(:provider) { LLM.anthropic(key: "test") }
-    let(:model) { "claude-opus-4-5" }
-
-    context "#context_window" do
-      subject { ctx.context_window }
-      it { is_expected.to eq(200000) }
-    end
-  end
-
   context "when given google" do
     let(:provider) { LLM.google(key: "test") }
     let(:model) { "gemini-2.5-flash" }

@@ -1138,11 +1138,6 @@ RSpec.describe LLM::Agent do
     include_examples "agent behavior"
   end
 
-  context "when given anthropic" do
-    let(:provider) { LLM.anthropic(key: "test") }
-    include_examples "agent behavior"
-  end
-
   context "when given xai" do
     let(:provider) { LLM.xai(key: "test") }
     include_examples "agent behavior"

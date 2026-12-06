@@ -33,7 +33,6 @@ class LLM::Model
   # Best-effort predicate for chat support.
   # @return [Boolean]
   def chat?
-    return true if anthropic?
     return [*(raw.supportedGenerationMethods || [])].include?("generateContent") if google?
     openai_compatible_chat?
   end
@@ -90,10 +89,6 @@ class LLM::Model
 
   def normalize_id(value)
     value&.sub(%r{\Amodels/}, "")
-  end
-
-  def anthropic?
-    raw.type == "model" && raw.key?(:display_name) && raw.key?(:created_at)
   end
 
   def google?
