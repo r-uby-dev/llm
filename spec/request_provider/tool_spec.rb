@@ -7,7 +7,6 @@ RSpec.describe LLM::RequestAdapter::Tool do
   let(:openai) { LLM.openai(key: "test") }
   let(:deepseek) { LLM.deepseek(key: "test") }
   let(:google) { LLM.google(key: "test") }
-  let(:anthropic) { LLM.anthropic(key: "test") }
 
   let(:tool_calls) do
     [{id: "call_1", name: "system", arguments: {command: "date"}}]
@@ -55,16 +54,6 @@ RSpec.describe LLM::RequestAdapter::Tool do
       it "uses functionCall parts" do
         expect(payload[1][:parts]).to eq([{
           functionCall: {name: "system", args: {"command" => "date"}}
-        }])
-      end
-    end
-
-    context "when restored into Anthropic" do
-      let(:llm) { anthropic }
-
-      it "uses tool_use blocks" do
-        expect(payload[:messages][1][:content]).to eq([{
-          type: "tool_use", id: "call_1", name: "system", input: {"command" => "date"}
         }])
       end
     end

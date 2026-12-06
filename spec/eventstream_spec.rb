@@ -259,47 +259,6 @@ RSpec.describe LLM::EventStream::Parser do
       end
     end
 
-    context "when given a streamed Anthropic tool call" do
-      let(:provider) { LLM.anthropic(key: "test") }
-      let(:system) do
-        Class.new(LLM::Tool) do
-          name "system"
-          description "run shell commands"
-        end
-      end
-
-      let(:stream) do
-        Class.new(LLM::Stream) do
-          attr_reader :calls
-
-          def initialize
-            @calls = []
-          end
-
-          def on_tool_call(fn)
-            @calls << fn
-          end
-        end.new
-      end
-
-      before { LLM::Tool.clear_registry! }
-      before { system }
-
-      before do
-        parser << %(event: content_block_start\ndata: {"type":"content_block_start","index":0,"content_block":{"type":"tool_use","id":"toolu_1","name":"system","input":{}}}\n\n)
-        parser << %(event: content_block_delta\ndata: {"type":"content_block_delta","index":0,"delta":{"type":"input_json_delta","partial_json":"{\\"command\\": \\"date\\"}"}}\n\n)
-        parser << %(event: content_block_stop\ndata: {"type":"content_block_stop","index":0}\n\n)
-      end
-
-      it "emits a resolved function through on_tool_call" do
-        fn = stream.calls.fetch(0)
-        expect(fn).to be_a(LLM::Function)
-        expect(fn.id).to eq("toolu_1")
-        expect(fn.name).to eq("system")
-        expect(fn.arguments).to eq({"command" => "date"})
-      end
-    end
-
     context "when given a streamed OpenAI Responses tool call" do
       let(:handler) { LLM::EventHandler.new(LLM::OpenAI::Responses::StreamParser.new(stream)) }
       let(:system) do

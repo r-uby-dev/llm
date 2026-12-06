@@ -7,8 +7,7 @@ module LLM::RequestAdapter
   # Messages are saved with an abstract role: `assistant`
   # for a model reply, `tool` for a tool return. The
   # provider's spelling is produced here, at assembly
-  # time, and is never stored. Google writes `model`,
-  # Anthropic wants tool returns under `user`.
+  # time, and is never stored. Google writes `model`.
   #
   # @see LLM::Provider#assistant_role
   # @see LLM::Provider#tool_role

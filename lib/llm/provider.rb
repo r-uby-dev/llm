@@ -341,7 +341,7 @@ class LLM::Provider
 
   ##
   # @note
-  #   OpenAI, Anthropic, and Gemini provide platform-tools for things
+  #   OpenAI and Gemini provide platform-tools for things
   #   like web search, and more.
   # Returns a tool provided by a provider.
   # @example
