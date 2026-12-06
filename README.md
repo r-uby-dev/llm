@@ -32,6 +32,10 @@ It ships builtin tools that are loaded on-demand.
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
 
 
+**Badges**
+
+[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
+
 ## Install
 
 ##### v17
