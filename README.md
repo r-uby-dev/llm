@@ -15,7 +15,7 @@
 > An agentic runtime for system programmers - in Ruby.
 
 The runtime supports concurrent and parallel tool execution.  
-15+ providers.  
+13+ providers.  
 
 Parallel execution is provided by Ractor, and the
 fork system call.  
@@ -45,7 +45,7 @@ gem install llm.rb -v 17.0.1
 
 ##### Latest (v23)
 
-v23 is the recommended release.
+v23 is the recommended release. <br>
 Requires Ruby4+, JSON v3, and the latest versions of 
 ActiveRecord|Sequel (optional).
 
@@ -99,7 +99,7 @@ The environment variable
 `$DEEPSEEK_API_KEY` is assumed to have been set and reference
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
-deepseek for any of the other 14 providers as well
+deepseek for any of the other 12 providers as well
 (eg: `llm = LLM.openai`):
 
 ```ruby
@@ -1697,7 +1697,6 @@ every other provider defaults to chat completions.
 * **OpenRouter** (`LLM.openrouter`)
 * **Alibaba (Qwen3)** (`LLM.alibaba`, also `LLM.aliyun`)
 * **Mistral** (`LLM.mistral`)
-* **AWS Bedrock** (`LLM.bedrock`)
 * **Ollama** (`LLM.ollama`)
 * **llama.cpp** (`LLM.llamacpp`)
 
@@ -1722,7 +1721,6 @@ llm = LLM.moonshot
 llm = LLM.openrouter
 llm = LLM.alibaba  # also: LLM.aliyun
 llm = LLM.mistral
-llm = LLM.bedrock
 ```
 </details>
 <details>
@@ -1745,11 +1743,6 @@ llm = LLM.moonshot(key: ENV["MOONSHOT_API_KEY"])
 llm = LLM.openrouter(key: ENV["OPENROUTER_API_KEY"])
 llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"]) # also: LLM.aliyun
 llm = LLM.mistral(key: ENV["MISTRAL_API_KEY"])
-llm = LLM.bedrock(
-  access_key_id: ENV["AWS_ACCESS_KEY_ID"],
-  secret_access_key: ENV["AWS_SECRET_ACCESS_KEY"],
-  region: ENV["AWS_REGION"]
-)
 ```
 </details>
 

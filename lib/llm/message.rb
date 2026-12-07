@@ -265,7 +265,7 @@ module LLM
     # {LLM::RequestAdapter::Role#adapt_role}.
     #
     # Content is consulted as well as the role, because
-    # a Bedrock tool return arrives under `user`.
+    # a tool return can arrive under `user`.
     # @param [Symbol, String] role
     # @return [String]
     def normalize_role(role)

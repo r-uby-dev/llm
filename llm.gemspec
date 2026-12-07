@@ -29,7 +29,7 @@ Gem::Specification.new do |spec|
   An agentic runtime for system programmers - in Ruby.
 
   It supports concurrent and parallel tool execution.
-  15+ providers.
+  13+ providers.
 
   Parallel execution is provided by Ractor, and the
   fork system call. Concurrent execution is provided

@@ -90,13 +90,6 @@ RSpec.describe LLM::Registry do
     include_examples "model exists", "qwen4-max"
   end
 
-  context "when given bedrock" do
-    let(:provider) { :bedrock }
-
-    include_examples "model exists", "anthropic.claude-sonnet-4-5-20250929-v1:0"
-    include_examples "model exists", "meta.llama3-3-70b-instruct-v1:0"
-  end
-
   context "when given hanzo" do
     let(:provider) { :hanzo }
 

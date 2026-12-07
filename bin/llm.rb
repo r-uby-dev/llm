@@ -147,7 +147,6 @@ def update_data
                    zai deepseek
                    deepinfra mistral
                    alibaba openrouter].to_h { [_1, _1] }
-    providers["bedrock"] = "amazon-bedrock"
     providers["moonshot"] = "moonshotai"
     parent = File.join(__dir__, "..", "data")
     providers.each do |target, source|
