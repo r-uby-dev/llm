@@ -16,6 +16,14 @@ Older releases:
 
 ## What's next
 
+### Breaking
+
+#### Migration
+
+| Old | New |
+|-----|-----|
+| `LLM.anthropic`, `LLM::Anthropic` | `LLM.bedrock`, which reaches Claude models |
+
 ### LLM
 
 * **core: add `LLM.configure`** <br>
@@ -42,6 +50,15 @@ Older releases:
   fractional - so the wait a model under high demand asks for reaches the
   caller rather than only the status code.
 
+* **anthropic: the Anthropic provider is removed** <br>
+  [`LLM`](https://r.uby.dev/api-docs/llm.rb/LLM.html) no longer has an
+  `anthropic` method, and `LLM::Anthropic` is gone with the classes that existed
+  only for it: `Files`, `Models`, the request and response adapters, the error
+  handler and the stream parser. `LLM::Model` loses its `anthropic?` predicate
+  with it. A call that named the provider raises `NoMethodError` where it
+  returned one, and `LLM.bedrock` is what reaches Claude models now. No alias
+  ships, so a call that named `LLM.anthropic` has to be renamed.
+
 ### LLM::Tool
 
 * **freebsd: add `LLM::Tool::FreeBSD::ObjDump`** <br>
@@ -62,6 +79,18 @@ Older releases:
   ships is LLVM's, the one a Linux box ships is GNU's, and it builds LLVM's
   argument vector. A path of `-`, and a path that begins with `-`, are rejected
   before the command runs.
+
+* **freebsd: add `LLM::Tool::FreeBSD::Service`** <br>
+  [`LLM::Tool::FreeBSD::Service`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/FreeBSD/Service.html)
+  (`freebsd-service`) drives the rc.d system. It takes one question per call:
+  `list:` (`-l`) prints the scripts, `enabled:` (`-e`) the ones rc(8) would
+  start, and `order:` (`-r`) the order it would start them in. A `name:` runs
+  one script, and `command:` is what it asks of it - `start`, `stop`, `restart`,
+  `status`, `onestart` and the rest of the rc.d commands - while `jail:` (`-j`)
+  acts under a jail and `env:` (`-E`) sets a var before the script runs. A
+  `name:` that is empty, that begins with `-` or that is a path is rejected
+  before the command runs. It changes the running system, so a service it stops
+  stays stopped.
 
 ### LLM::Google
 
@@ -120,6 +149,13 @@ Older releases:
   a scheduler that interrupts a fiber, so an agent that ran under a scheduler
   raised where it meant to stop the turn. The task is unwrapped with `#fiber`
   when it responds to one, and a fiber is used as it is.
+
+* **agent: an interrupt that arrives after the turn ended does nothing** <br>
+  [`LLM::Agent#interrupt!`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#interrupt!-instance_method)
+  returns `nil` when the caller records no thread, where
+  `LLM::Agent::Interrupt` called `#raise` on `nil` and so raised `NoMethodError`
+  in the canceller. A cancel that lands once the turn is over - as one from a
+  cancel button often does - is a no-op rather than an exception.
 
 ### LLM::MCP
 
