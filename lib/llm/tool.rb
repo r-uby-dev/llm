@@ -142,6 +142,32 @@ class LLM::Tool
   end
 
   ##
+  # The characters a tool name may contain.
+  #
+  # A name arrives from a remote server (an MCP tool list
+  # or an A2A agent card), so it is data and never source.
+  # Letters and digits are any script, not only ASCII: a
+  # server names its tools in its own language. A space is
+  # not one of them, because a provider turns a tool name
+  # into a function name, and that has no room for one.
+  # @api private
+  NAME = /\A[\p{Alnum}\p{M}._-]+\z/
+
+  ##
+  # @api private
+  # @param [Object] name
+  # @param [Class<Exception>] error
+  # @raise [Exception]
+  #  When the name is not one a tool can carry
+  # @return [String]
+  def self.restrict_name!(name, error)
+    name = name.to_s
+    raise error, "invalid tool name: #{name.inspect}" unless NAME.match?(name)
+    name
+  end
+  private_class_method :restrict_name!
+
+  ##
   # @param [LLM::MCP] mcp
   #  The MCP client that will execute the tool call
   # @param [Hash] tool
@@ -149,11 +175,12 @@ class LLM::Tool
   # @return [Class<LLM::Tool>]
   #  Returns a subclass of LLM::Tool
   def self.mcp(mcp, tool)
+    name   = restrict_name!(tool["name"], LLM::MCP::Error)
     klass  = Class.new(LLM::Tool)
     client = Ractor.make_shareable(mcp.to_h)
     klass.class_eval <<~STR, __FILE__, 1
       def self.inspect
-        "<#{LLM::Utils.object_id(self)} name=#{tool["name"]} (mcp)>"
+        "<#{LLM::Utils.object_id(self)} name=#{name.dump[1..-2]} (mcp)>"
       end
       singleton_class.alias_method :to_s, :inspect
 
@@ -182,12 +209,12 @@ class LLM::Tool
   # @return [Class<LLM::Tool>]
   #  Returns a subclass of LLM::Tool
   def self.a2a(a2a, skill)
-    name   = skill.name.gsub(" ", "-")
+    name   = restrict_name!(skill.name.gsub(" ", "-"), LLM::A2A::Error)
     client = Ractor.make_shareable(a2a.to_h)
     klass  = Ractor.make_shareable(Class.new(LLM::Tool))
     klass.class_eval <<~STR, __FILE__, 1
       def self.inspect
-        "<#{LLM::Utils.object_id(self)} name=#{name} (a2a)>"
+        "<#{LLM::Utils.object_id(self)} name=#{name.dump[1..-2]} (a2a)>"
       end
       singleton_class.alias_method :to_s, :inspect
 

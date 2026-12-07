@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "setup"
+require "setup"
 
 RSpec.describe LLM::Tool::Param do
   context "when given parameter indices" do
