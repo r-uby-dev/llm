@@ -1,7 +1,7 @@
 > Changelog <br>
 > [r.uby.dev](https://r.uby.dev) project
 
-This file covers the v22 series. <br> 
+This file covers the v22|v23 series. <br> 
 Older releases:  
 * [changelog/v21.md](changelog/v21.md)
 * [changelog/v20.md](changelog/v20.md)
@@ -15,6 +15,48 @@ Older releases:
 * [changelog/v12.md](changelog/v12.md)
 
 ## What's next
+
+*No unreleased changes yet. Check back after the next release.*
+
+## v23.0.0
+
+Changes since `v22.0.0`.
+
+This is a major release, and only because a provider is gone: `LLM.anthropic`
+and `LLM::Anthropic` are removed, with the classes that existed only for it and
+the adapters it brought, and `LLM.bedrock` is what reaches Claude models now.
+The rest is small. `LLM.configure` yields the library to a block so an
+initializer configures it in one place, the error hierarchy gains
+`LLM::TemporaryServerError` and `LLM::RateLimitError#retry_after`, and a retry
+waits the time a rate limit asks for. Google raises the temporary error on a
+`503 UNAVAILABLE`, retries a rate-limited request more times and defaults to a
+newer model. The FreeBSD toolset gains `objdump` and `service`, an agent
+interrupt reaches the fiber an `Async::Task` holds and is a no-op once the turn
+is over, and a stopped MCP transport forgets the session id it was given.
+
+### Security
+
+* **tool: a tool name is data and never source** <br>
+  [`LLM::Tool.mcp`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#mcp-class_method)
+  and [`LLM::Tool.a2a`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#a2a-class_method)
+  build a tool class from a name a remote server chose, and that name was
+  written into the source `class_eval` reads. A name is now restricted to
+  letters, digits, combining marks, `.`, `_` and `-`, in any script - a server
+  names its tools in its own language - and one that carries anything else
+  raises `LLM::MCP::Error` or `LLM::A2A::Error` before a class is built. Where a
+  name is still written into source - the generated `inspect` of an mcp or an
+  a2a tool, and the error `LLM::Tool.NotFound` raises - it is escaped first, so
+  a quote, or an interpolation, is read as text rather than as code.
+
+* **tools: `read-file` stops at the end of the file** <br>
+  [`LLM::Tool::ReadFile#call`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/ReadFile.html#call-instance_method)
+  walked the file once per line its range named, whether or not the file had a
+  line there, so a `start:` or a `stop:` a model made up kept the loop turning
+  past the last line, and a wide range collected an array to match. The read
+  loop now stops at the end of the file, and the range is validated before the
+  file is opened: an empty `path:`, a `start:` below the first line, and a
+  `stop:` that is neither `-1` nor at the first line or beyond raise
+  `RuntimeError`, so a number a model made up never reaches `IO`.
 
 ### Breaking
 
