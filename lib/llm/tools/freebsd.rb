@@ -45,8 +45,8 @@ class LLM::Tool
     include LLM::Tool::Utils::Process
 
     require_relative "freebsd/objdump"
-    require_relative "freebsd/pkg_install"
-    require_relative "freebsd/pkg_search"
+    require_relative "freebsd/pkg-install"
+    require_relative "freebsd/pkg-search"
     require_relative "freebsd/proc-stat"
     require_relative "freebsd/sh"
     require_relative "freebsd/sockstat"
