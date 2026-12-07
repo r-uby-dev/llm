@@ -47,7 +47,13 @@ class LLM::Agent
     #
     # @return [void]
     def interrupt!
-      if thread.equal?(Thread.current)
+      if thread.nil?
+        ##
+        # The agent is not running: nothing
+        # to interrupt, and a late cancel arrives
+        # here more often than one might think.
+        nil
+      elsif thread.equal?(Thread.current)
         if fiber
           ##
           # The owner is an Async::Task when the agent
