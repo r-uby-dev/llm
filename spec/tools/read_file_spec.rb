@@ -62,6 +62,36 @@ RSpec.describe LLM::Tool::ReadFile do
       end
     end
 
+    context "when the stop line is past the end of the file" do
+      subject(:result) { tool.call(path:, start: 1, stop: 1_000_000_000) }
+
+      it "reads the file once and stops at its last line" do
+        expect(result[:lines].size).to eq(20)
+      end
+    end
+
+    context "when the start line is past the end of the file" do
+      subject(:result) { tool.call(path:, start: 1_000_000_000) }
+
+      it "returns no lines" do
+        expect(result[:lines]).to be_empty
+      end
+    end
+
+    context "when the start line is below the first line" do
+      it "refuses it before opening the file" do
+        expect { tool.call(path:, start: 0) }
+          .to raise_error("start must be 1 or greater")
+      end
+    end
+
+    context "when the stop line is below the first line" do
+      it "refuses it before opening the file" do
+        expect { tool.call(path:, stop: 0) }
+          .to raise_error("stop must be -1, or 1 or greater")
+      end
+    end
+
     context "when the content exceeds max_bytes" do
       before { File.write(path, (1..6).map { |i| "line #{i}\n" }.join) }
 

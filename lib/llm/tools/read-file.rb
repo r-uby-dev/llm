@@ -39,12 +39,23 @@ class LLM::Tool
     # @param [Integer] max_bytes
     # @return [Hash]
     def call(path:, start: 1, stop: -1, max_bytes: self.class.max_bytes)
+      validate!(path:, start:, stop:)
       start, stop = swap_if_reversed(start, stop)
       content = read(path, start, stop)
       to_lines(content, start:, max_bytes:)
     end
 
     private
+
+    ##
+    # Rejects a range that would walk the file for the sake
+    # of a number a model made up, before the file is opened.
+    # @api private
+    def validate!(path:, start:, stop:)
+      raise RuntimeError, "path can't be empty" if path.to_s.empty?
+      raise RuntimeError, "start must be 1 or greater" if start.to_i < 1
+      raise RuntimeError, "stop must be -1, or 1 or greater" if stop != -1 && stop.to_i < 1
+    end
 
     ##
     # When start is greater than stop, swap them so the
@@ -67,13 +78,19 @@ class LLM::Tool
       File.open(path, "r") do |f|
         cursor = 1
         while cursor < start
-          f.gets
+          break unless f.gets
           cursor += 1
         end
         if stop == -1
           f.read
         else
-          start.upto(stop).map { f.gets }.join
+          lines = []
+          cursor.upto(stop) do
+            line = f.gets
+            break if line.nil?
+            lines << line
+          end
+          lines.join
         end
       end
     end
