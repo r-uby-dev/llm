@@ -20,7 +20,7 @@ class LLM::Tool
     klass.name(name)
     klass.class_eval <<~STR, __FILE__, 1
       def call
-        raise LLM::NoSuchToolError, "tool '#{name.to_s.dump[1..-2]}' does not exist"
+        raise LLM::Error, "tool '#{name.to_s.dump[1..-2]}' does not exist"
       end
 
       def not_found?

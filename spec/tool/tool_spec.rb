@@ -113,19 +113,6 @@ RSpec.describe LLM::Tool do
     end
   end
 
-  describe ".find_by_name!" do
-    before { [weather, shell] }
-
-    it "returns a tool when found" do
-      expect(described_class.find_by_name!("shell")).to eq(shell)
-    end
-
-    it "raises when not found" do
-      expect { described_class.find_by_name!("missing") }
-        .to raise_error(LLM::NoSuchToolError, "tool 'missing' not found")
-    end
-  end
-
   describe ".function" do
     let(:provider) { LLM.xai(key: "TOKEN") }
     let(:parameters) { tool.function.adapt(provider)[:function][:parameters] }

@@ -41,8 +41,8 @@ RSpec.describe "LLM::Tool.NotFound" do
       expect(ractor).to be_error
     end
 
-    it "raises NoSuchToolError" do
-      expect(ractor.value[:type]).to eq("LLM::NoSuchToolError")
+    it "raises an LLM::Error" do
+      expect(ractor.value[:type]).to eq("LLM::Error")
     end
 
     it "mentions the tool the model asked for" do

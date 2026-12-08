@@ -342,15 +342,6 @@ class LLM::Tool
   end
 
   ##
-  # Finds a registered tool by name.
-  # @param [String] name
-  # @return [Class<LLM::Tool>]
-  # @raise [LLM::NoSuchToolError]
-  def self.find_by_name!(name)
-    find_by_name(name) || raise(LLM::NoSuchToolError, "tool '#{name}' not found")
-  end
-
-  ##
   # @api private
   def self.function
     lock do
