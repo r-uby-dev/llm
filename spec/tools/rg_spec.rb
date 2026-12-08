@@ -51,7 +51,7 @@ RSpec.describe LLM::Tool::Rg do
     it "forwards the path" do
       tool.call(patterns: %w[foo], path: "/tmp")
       expect(tool).to have_received(:exec)
-        .with(hash_including(command: "rg", arguments: ["-m", 10, "-e", "foo", "/tmp"]))
+        .with(hash_including(command: "rg", arguments: ["-m", 10, "-e", "foo", "--", "/tmp"]))
     end
 
     it "passes a custom max count" do

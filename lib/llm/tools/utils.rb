@@ -5,6 +5,23 @@ class LLM::Tool
   # Tool utils.
   module Utils
     ##
+    # Returns a value a command may take as an operand.
+    #
+    # A value that begins with a dash is read as an
+    # option, so it is refused rather than handed to
+    # a command that would act on it.
+    # @param [String, nil] value
+    # @param [String] name
+    # @raise [RuntimeError]
+    # @return [String]
+    def operand!(value, name)
+      value = value.to_s
+      raise "#{name} can't be empty" if value.empty?
+      raise "#{name} can't begin with '-'" if value.start_with?("-")
+      value
+    end
+
+    ##
     # Truncates a string so a tool return stays bounded.
     # Appends a marker when truncated so the model knows
     # more content was available. Bounds each individual

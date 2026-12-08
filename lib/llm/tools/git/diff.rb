@@ -56,7 +56,7 @@ class LLM::Tool::Git
       arguments << "--staged" if staged
       arguments << "--stat" if stat
       arguments << "--unified=#{context}" if context
-      arguments << rev if rev
+      arguments << operand!(rev, "revision") if rev
       arguments += ["--", path] if path
       arguments
     end

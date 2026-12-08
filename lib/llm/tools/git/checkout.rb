@@ -46,6 +46,7 @@ class LLM::Tool::Git
     ##
     # @api private
     def parse!(ref:, create:, path:)
+      ref = operand!(ref, "ref")
       case
       when path then ["checkout", ref, "--", path]
       when create then ["checkout", "-b", ref]

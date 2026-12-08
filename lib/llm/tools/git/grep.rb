@@ -113,7 +113,7 @@ class LLM::Tool::Git
         *(untracked ? ["--untracked"] : []),
         "-e",
         pattern,
-        *[rev].compact,
+        *(rev ? [operand!(rev, "revision")] : []),
         *(Array(paths).empty? ? [] : ["--", *paths])
       ]
     end

@@ -45,7 +45,7 @@ class LLM::Tool::Git
     ##
     # @api private
     def parse!(rev:, path:, max_count:)
-      arguments = ["log", "--oneline", "--max-count=#{max_count}", rev]
+      arguments = ["log", "--oneline", "--max-count=#{max_count}", operand!(rev, "revision")]
       arguments += ["--", path] if path
       arguments
     end

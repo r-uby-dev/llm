@@ -48,7 +48,7 @@ class LLM::Tool::Git
     def parse!(rev:, path:, stat:)
       arguments = ["show"]
       arguments << "--stat" if stat
-      arguments << rev
+      arguments << operand!(rev, "revision")
       arguments += ["--", path] if path
       arguments
     end

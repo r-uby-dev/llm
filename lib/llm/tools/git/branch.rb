@@ -43,6 +43,7 @@ class LLM::Tool::Git
     ##
     # @api private
     def parse!(action:, name:)
+      name = operand!(name, "name") if name
       case action
       when "list" then ["branch", "--list", name].compact
       when "create" then [validate_create!(action:, name:), "branch", name].tap(&:shift)

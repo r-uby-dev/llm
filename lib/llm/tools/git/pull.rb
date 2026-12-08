@@ -43,7 +43,7 @@ class LLM::Tool::Git
     # @api private
     def parse!(remote:, branch:)
       raise ArgumentError, "a branch requires a remote" if branch && !remote
-      ["pull", *[remote, branch].compact]
+      ["pull", "--", *[remote, branch].compact.map { operand!(_1, "remote or branch") }]
     end
   end
 end

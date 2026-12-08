@@ -44,8 +44,8 @@ class LLM::Tool::Git
     ##
     # @api private
     def parse!(repository:, directory:)
-      arguments = ["clone", "--", repository]
-      arguments << directory if directory
+      arguments = ["clone", "--", operand!(repository, "repository")]
+      arguments << operand!(directory, "directory") if directory
       arguments
     end
   end
