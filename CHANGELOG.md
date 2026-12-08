@@ -67,7 +67,7 @@ registry.
 * **context: a reply cannot choose the role it is stored under** <br>
   A completion's message was stored under the role the endpoint named, and any
   role that was not `assistant`, `model` or `tool` was kept, so an endpoint that
-  answered with `role: "system"` wrote into the channel the operator uses for
+  named `role: "system"` wrote into the channel the operator uses for
   instructions - replayed on every later turn, restored with the context, and
   enough to stop
   [`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html) from injecting
@@ -84,6 +84,9 @@ registry.
 | Old | New |
 |-----|-----|
 | `LLM.bedrock`, `LLM::Bedrock` | an OpenAI-compatible endpoint |
+| `LLM::NoSuchToolError` | `LLM::Error`, which the stand-in tool raises |
+| `LLM::Tool.find_by_name!` | nothing; resolution reads the request's tools |
+| `LLM::MCP#find_prompt` returning an `LLM::Object` of `LLM::Message` | `LLM::MCP::Prompt`, with `#to_messages(llm)` |
 
 ### LLM
 
@@ -110,6 +113,62 @@ registry.
   a provider - carried every mounted server's tools, duplicated. Each builder
   now unregisters the class it built and marks it with `LLM::Tool.dynamic!`,
   which `LLM::Tool.subclasses` skips.
+
+* **tools: a tool call is resolved against the request, not the registry** <br>
+  [`LLM::Stream`](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html) resolved a
+  streamed tool call against the tools of the request and, for a name that
+  none of them carried, against the process-wide tool registry - so a model
+  could name a tool the operator never granted, and run it. The request's
+  tool list is the boundary now: a name it does not carry is resolved to
+  `LLM::Tool::NotFound`, a stand-in that carries the requested name and
+  raises `LLM::Error` from `#call`, so the model receives the failure in
+  band as an error result (`error: true`) instead of a result from a tool it
+  was never given.
+
+* **tools: `LLM::Tool.find_by_name!` and `LLM::NoSuchToolError` are removed** <br>
+  A name is resolved against the tools of the request and nowhere else, so the
+  finder that read the process-wide registry is gone with the error it raised.
+  `LLM::Tool.find_by_name!` raises `NoMethodError` where it returned a tool,
+  and a rescue clause that names `LLM::NoSuchToolError` raises `NameError`;
+  a clause that rescues
+  [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html) still
+  catches what the stand-in raises, because the removed class was one of its
+  subclasses.
+
+* **freebsd: `service` takes `env` as an array of pairs** <br>
+  [`LLM::Tool::FreeBSD::Service`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/FreeBSD/Service.html#call-instance_method)
+  declared `env:` as an `Enum` of the four rc.conf(5) variables `-E` may
+  carry, so every value the schema offered a model was a bare name, and a
+  bare name is exactly what `#call` refuses: it requires a `var=value` pair.
+  The parameter is an `Array` of `String` now, defaults to `[]`, and is
+  described as one or more pairs, while the name a pair carries is still
+  checked against the allowlist before the command runs.
+
+### LLM::Context
+
+* **context: a restored message cannot choose the role it is given** <br>
+  [`LLM::Context#deserialize`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#deserialize-instance_method)
+  kept the role a payload named, so a saved message that said `system` came
+  back into the channel the operator's instructions live in, and every later
+  turn replayed it there. Each role is pinned with `LLM::Message.role` now,
+  which leaves the tool and assistant roles alone and brings anything else,
+  `system` included, back as the provider's user role - except the message an
+  agent marked as instructions (`instructions: true`), which keeps the role
+  it was saved with.
+
+### LLM::MCP
+
+* **mcp: a prompt cannot choose the role it is given** <br>
+  [`LLM::MCP#find_prompt`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html#find_prompt-instance_method)
+  returns an
+  [`LLM::MCP::Prompt`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP/Prompt.html)
+  now, which keeps the result a server sent as data: `#messages` returns the
+  role, content and original content of each message as a hash, and
+  `#to_messages` builds the messages a conversation takes with every role
+  pinned through `LLM::Message.role` - the provider's tool and assistant
+  roles as they are, and anything else, `system` included, as its user role.
+  A server can no longer write into the channel the operator's instructions
+  live in.
 
 ## v23.0.0
 
