@@ -48,7 +48,8 @@ class LLM::Tool::FreeBSD
     # and IFS are not here, and a name that
     # is not here is refused.
     # @return [Array<String>]
-    ENVIRONMENT = %w[rc_conf_files rc_fast rc_quiet rc_verbose].freeze
+    ENVIRONMENT = %w[rc_conf_files rc_fast
+                     rc_quiet rc_verbose].freeze
 
     ##
     # The commands an rc.d script answers.
@@ -70,7 +71,7 @@ class LLM::Tool::FreeBSD
     parameter :enabled, Boolean, "list the services that are enabled (-e)"
     parameter :order, Boolean, "list every script in rcorder order (-r)"
     parameter :restart_all, Boolean, "restart every enabled local service (-R)"
-    parameter :env, Array[String], "set var=value before the script runs (-E)"
+    parameter :env, Enum[*ENVIRONMENT], "set var=value before the script runs (-E)"
     parameter :quiet, Boolean, "discard the output of the script (-q)"
     parameter :verbose, Boolean, "print more about what is done (-v)"
     parameter :debug, Boolean, "enable debugging (-d)"
