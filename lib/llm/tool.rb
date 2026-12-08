@@ -121,7 +121,7 @@ class LLM::Tool
   ##
   # @return [Array<Class<LLM::Tool>>]
   def self.subclasses
-    super.reject(&:abstract?)
+    super.reject { _1.abstract? || _1.dynamic? }
   end
 
   ##
@@ -139,6 +139,22 @@ class LLM::Tool
   # @return [Boolean]
   def self.abstract?
     !!@abstract
+  end
+
+  ##
+  # Marks a tool that is built at runtime, for an MCP
+  # server, an A2A card or a name a model invented.
+  # It is never part of the builtin toolset.
+  # @api private
+  # @return [void]
+  def self.dynamic!
+    @dynamic = true
+  end
+
+  ##
+  # @return [Boolean]
+  def self.dynamic?
+    !!@dynamic
   end
 
   ##
@@ -199,7 +215,10 @@ class LLM::Tool
         LLM::MCP.new(**client).call_tool(tool["name"], args)
       end
     end
-    ractorize(klass, tool, call)
+    tool_class = ractorize(klass, tool, call)
+    unregister(tool_class)
+    tool_class.dynamic!
+    tool_class
   end
 
   ##
@@ -239,7 +258,10 @@ class LLM::Tool
       end
       {task: res}
     end
-    ractorize(klass, tool, call)
+    tool_class = ractorize(klass, tool, call)
+    unregister(tool_class)
+    tool_class.dynamic!
+    tool_class
   end
 
   ##

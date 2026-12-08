@@ -14,6 +14,18 @@ RSpec.describe "LLM::Tool.NotFound" do
   let(:sequential) { function.task(:sequential).wait }
   let(:ractor) { function.task(:ractor).wait }
 
+  describe "the class it builds" do
+    before { LLM::Tool.NotFound(name: "nope") }
+
+    it "leaves the registry alone" do
+      expect(LLM::Tool.registry.map(&:name)).to_not include("nope")
+    end
+
+    it "is not part of the builtin toolset" do
+      expect(LLM::Tool.subclasses.map(&:name)).to_not include("nope")
+    end
+  end
+
   describe "#call" do
     it "returns the error in band" do
       expect(sequential).to be_error

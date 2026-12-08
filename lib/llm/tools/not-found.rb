@@ -23,6 +23,8 @@ class LLM::Tool
         raise LLM::NoSuchToolError, "tool '#{name.to_s.dump[1..-2]}' does not exist"
       end
     STR
+    LLM::Tool.unregister(klass)
+    klass.dynamic!
     klass.function
   end
 end

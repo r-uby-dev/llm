@@ -67,8 +67,12 @@ RSpec.describe LLM::Tool do
       let(:mcp) { described_class.mcp(mcp_tool, definition) }
       before { mcp }
 
-      it "includes it in the registry" do
-        expect(subject.map(&:name)).to eq(["list_directory"])
+      it "does not register it" do
+        expect(subject).to be_empty
+      end
+
+      it "is not part of the builtin toolset" do
+        expect(described_class.subclasses).to_not include(mcp)
       end
     end
   end
