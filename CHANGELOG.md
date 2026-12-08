@@ -16,7 +16,100 @@ Older releases:
 
 ## What's next
 
-*No unreleased changes yet. Check back after the next release.*
+Changes since `v23.0.0`.
+
+Both providers that spoke a proprietary wire protocol are gone: `LLM.anthropic`
+was removed in `v23.0.0` and `LLM.bedrock` in this one, so a model either of
+them served is reached through a provider that speaks the same protocol, or not
+at all. Four tools that took a model supplied string into a command line or a
+glob now take it as data, an endpoint can no longer choose the role its reply is
+stored under, and a tool built at runtime no longer lands in the process-wide
+registry.
+
+### Security
+
+* **freebsd: `service` takes a name from an allowlist, not an environment** <br>
+  [`LLM::Tool::FreeBSD::Service`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/FreeBSD/Service.html#call-instance_method)
+  hands `env:` (`-E`) to `service`(8), which runs an rc.d script as the user
+  that invoked it - root in the usual deployment - so choosing that environment
+  chose what the script's children load and run: an `LD_PRELOAD` of a shared
+  object the agent wrote ran its constructor before the script did. `env:` now
+  accepts only `rc_conf_files`, `rc_fast`, `rc_quiet` and `rc_verbose`, the
+  rc.conf(5) variables rc.subr reads, and a pair whose name is not one of them
+  raises `RuntimeError` before the command runs. The loader and the shell read
+  none of those four, so `LD_PRELOAD`, `PATH`, `BASH_ENV`, `ENV` and `IFS` can
+  no longer be set through the tool.
+
+* **git, rg: an operand is checked, and separated from the options** <br>
+  Every git tool pasted a model supplied remote, revision, branch or ref into
+  the command line as a bare word, and so did `rg` with its path, so a value
+  that began with `-` was read as an option: `git pull --upload-pack=...` ran a
+  command, `git log --output=<path>` truncated a file, `git checkout -f` threw
+  away uncommitted work, and `rg --pre=/bin/sh` ran a written file as a shell
+  script. `LLM::Tool::Utils#operand!` refuses an operand that is empty or begins
+  with `-`, and it now applies to `remote:`, `branch:`, `rev:`, `ref:`,
+  `name:`, `repository:`, `directory:` and `rg`'s `path:`.
+  [`LLM::Tool::Git::Pull`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Git/Pull.html#call-instance_method)
+  and [`LLM::Tool::Rg`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Rg.html#call-instance_method)
+  also place `--` before theirs, so what follows is operands even if a future
+  check misses one. A revision keeps its place before any `--`, because git
+  reads what follows one as a path.
+
+* **tools: `ls` bounds its glob** <br>
+  [`LLM::Tool::Ls#call`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Ls.html#call-instance_method)
+  passed a model supplied glob to `Dir.glob`, which expands a brace group into
+  the product of its alternatives: about 320 bytes of `{a..z}` repeated was 308
+  million directory reads for a directory holding one file, and the turn that
+  asked for the listing did not come back. A glob that carries `{` or `}` now
+  raises `RuntimeError` before anything is walked, and a listing is streamed and
+  cut at ten thousand entries, which the result reports as `truncated: true`.
+
+* **context: a reply cannot choose the role it is stored under** <br>
+  A completion's message was stored under the role the endpoint named, and any
+  role that was not `assistant`, `model` or `tool` was kept, so an endpoint that
+  answered with `role: "system"` wrote into the channel the operator uses for
+  instructions - replayed on every later turn, restored with the context, and
+  enough to stop
+  [`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html) from injecting
+  its own. `LLM::Message.role` pins a reply to the provider's assistant role, or
+  its tool role when it carries tool results, and `LLM::Context#talk` stores
+  that instead. Whether the instructions are present is now decided by the mark
+  the agent puts on them (`extra[:instructions]`), not by any message having the
+  system role.
+
+### Breaking
+
+#### Migration
+
+| Old | New |
+|-----|-----|
+| `LLM.bedrock`, `LLM::Bedrock` | an OpenAI-compatible endpoint |
+
+### LLM
+
+* **bedrock: the Bedrock provider is removed** <br>
+  [`LLM`](https://r.uby.dev/api-docs/llm.rb/LLM.html) no longer has a `bedrock`
+  method, and `LLM::Bedrock` is gone with its request and response adapters, its
+  error handler, its stream decoder and parser, and `Signature`, the SigV4
+  signer that existed only for it. `LLM::Registry.for(:bedrock)` raises
+  `LLM::NoSuchRegistryError` and `data/bedrock.json` no longer ships. A model
+  Bedrock served is reached through a provider that speaks the same protocol, or
+  not at all.
+
+### LLM::Tool
+
+* **tool: a tool built at runtime is not part of the builtin toolset** <br>
+  [`LLM::Tool.mcp`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#mcp-class_method),
+  [`LLM::Tool.a2a`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#a2a-class_method)
+  and `LLM::Tool.NotFound` each build an anonymous subclass, and every subclass
+  was registered in the process-wide tool and function registries because the
+  `mcp?` and `a2a?` predicates did not exist yet when `inherited` ran. A host
+  that mounted a server per turn accumulated a class and registry entries per
+  tool per turn, and a name a model invented left a phantom tool behind, so
+  `LLM::Tool.registry` and `LLM::Tool.subclasses` - the toolset the CLI sends to
+  a provider - carried every mounted server's tools, duplicated. Each builder
+  now unregisters the class it built and marks it with `LLM::Tool.dynamic!`,
+  which `LLM::Tool.subclasses` skips.
 
 ## v23.0.0
 
