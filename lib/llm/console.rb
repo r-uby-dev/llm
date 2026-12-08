@@ -269,14 +269,16 @@ module LLM
     # by a second thread. The queue is managed or written
     # to by a subclass of {LLM::Stream LLM::Stream}.
     #
-    # A model can stream faster than the UI can paint, and a
-    # chunk is the whole message so far rather than a delta,
-    # so the queue is drained in one go and a run of chunks is
-    # painted once - with the last of the run. The status line
-    # follows the turn, not the backlog: when a terminal message
-    # is in the batch, the status is set from it before the
-    # stream that preceded it is painted, so "Thinking" cannot
-    # outlive the turn that produced it.
+    # A model streams faster than the UI can
+    # paint, and a chunk is the whole message so
+    # far, not a delta, so the queue is drained
+    # in one go and a run of chunks is painted
+    # once, with the last of the run. The status
+    # follows the turn, not the backlog: a
+    # terminal message in the batch sets it
+    # before the stream ahead of it is painted,
+    # so "Thinking" cannot outlive the turn that
+    # produced it.
     # @api private
     def read!
       batch = []

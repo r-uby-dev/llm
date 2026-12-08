@@ -48,8 +48,9 @@ class LLM::Tool
     private
 
     ##
-    # Rejects a range that would walk the file for the sake
-    # of a number a model made up, before the file is opened.
+    # Rejects a range that would walk the file
+    # for the sake of a number a model made up,
+    # before the file is opened.
     # @api private
     def validate!(path:, start:, stop:)
       raise RuntimeError, "path can't be empty" if path.to_s.empty?

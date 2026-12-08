@@ -144,12 +144,13 @@ class LLM::Tool
   ##
   # The characters a tool name may contain.
   #
-  # A name arrives from a remote server (an MCP tool list
-  # or an A2A agent card), so it is data and never source.
-  # Letters and digits are any script, not only ASCII: a
-  # server names its tools in its own language. A space is
-  # not one of them, because a provider turns a tool name
-  # into a function name, and that has no room for one.
+  # A name arrives from a remote server, an MCP tool
+  # list or an A2A agent card, so it is data and never
+  # source. Letters and digits are any script, not only
+  # ASCII: a server names its tools in its own language.
+  # A space is not one of them, because a provider turns
+  # a tool name into a function name, and that has no
+  # room for one.
   # @api private
   NAME = /\A[\p{Alnum}\p{M}._-]+\z/
 

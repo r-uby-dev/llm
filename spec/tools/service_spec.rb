@@ -168,5 +168,25 @@ RSpec.describe LLM::Tool::FreeBSD::Service do
       expect { tool.call(list: true, env: ["rc_conf_files=/etc/rc.conf"]) }
         .to raise_error("env needs a script to run")
     end
+    it "refuses LD_PRELOAD" do
+      expect { tool.call(name: "sshd", command: "status", env: ["LD_PRELOAD=/tmp/x.so"]) }
+        .to raise_error(/an env name must be one of/)
+    end
+
+    it "refuses PATH" do
+      expect { tool.call(name: "sshd", command: "status", env: ["PATH=/tmp"]) }
+        .to raise_error(/an env name must be one of/)
+    end
+
+    it "refuses IFS" do
+      expect { tool.call(name: "sshd", command: "status", env: ["IFS=,"]) }
+        .to raise_error(/an env name must be one of/)
+    end
+
+    it "refuses BASH_ENV" do
+      expect { tool.call(name: "sshd", command: "status", env: ["BASH_ENV=/tmp/x"]) }
+        .to raise_error(/an env name must be one of/)
+    end
+
   end
 end
