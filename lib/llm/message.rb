@@ -7,12 +7,17 @@ module LLM
     # prompt injection (by the server).
     # @param [LLM::Provider] llm
     # @param [String, Symbol, nil] role
+    # @param [String, Symbol, nil] fallback
     # @return [String]
-    def self.role(llm, role)
+    def self.role(llm, role, fallback = nil)
       if role.to_s == llm.tool_role.to_s
         llm.tool_role.to_s
-      else
+      elsif role.to_s == llm.assistant_role.to_s ||
+            role.to_s == "assistant"             ||
+            role.to_s == "model"
         llm.assistant_role.to_s
+      else
+        (fallback || llm.assistant_role).to_s
       end
     end
 

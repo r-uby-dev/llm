@@ -37,6 +37,7 @@
 #   agent.talk "What's happening on GitHub?", tools: mcp.tools
 class LLM::MCP
   require_relative "mcp/error"
+  require_relative "mcp/prompt"
   require_relative "mcp/command"
   require_relative "mcp/mailbox"
   require_relative "mcp/router"
@@ -164,15 +165,7 @@ class LLM::MCP
   def find_prompt(name:, arguments: nil)
     params = {name:}
     params[:arguments] = arguments if arguments
-    res = with_session { call(transport, "prompts/get", params) }
-    res["messages"] = [*res["messages"]].map do |message|
-      LLM::Message.new(
-        message["role"],
-        adapt_content(message["content"]),
-        {original_content: message["content"]}
-      )
-    end
-    LLM::Object.from(res)
+    Prompt.new(with_session { call(transport, "prompts/get", params) })
   end
   alias_method :get_prompt, :find_prompt
 

@@ -80,7 +80,8 @@ class LLM::Context
         id:
       }.compact
       content = returns.nil? ? deserialize_content(payload["content"]) : returns
-      LLM::Message.new(payload["role"], content, extra)
+      role = instructions ? payload["role"] : LLM::Message.role(llm, payload["role"], llm.user_role)
+      LLM::Message.new(role, content, extra)
     end
 
     def deserialize_content(content)

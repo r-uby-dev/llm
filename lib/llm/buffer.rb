@@ -34,6 +34,10 @@ module LLM
     # @param [Array<LLM::Message>] ary
     #  The array to append
     def concat(ary)
+      if defined?(LLM::MCP::Prompt) and
+         LLM::MCP::Prompt === ary
+        ary = ary.to_messages(llm)
+      end
       @messages.concat(ary)
     end
 
@@ -210,5 +214,11 @@ module LLM
     def empty?
       @messages.empty?
     end
+
+    private
+
+    ##
+    # @return [LLM::Provider]
+    attr_reader :llm
   end
 end
