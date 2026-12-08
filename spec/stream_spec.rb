@@ -51,7 +51,7 @@ RSpec.describe LLM::Stream do
 
   describe "#on_tool_return" do
     it "returns nil" do
-      expect(stream.on_tool_return(tool, tool.unavailable)).to be_nil
+      expect(stream.on_tool_return(tool, LLM::Function::Return.new("call_1", "system", {}))).to be_nil
     end
   end
 
@@ -79,22 +79,9 @@ RSpec.describe LLM::Stream do
     end
   end
 
-  describe "LLM::Function#unavailable" do
-    it "returns an in-band error" do
-      expect(tool.unavailable.to_h).to eq(
-        id: "call_1", name: "system",
-        value: {error: true, type: "LLM::NoSuchToolError", message: "tool not found"}
-      )
-    end
-
-    it "marks the return as an error" do
-      expect(tool.unavailable).to be_error
-    end
-  end
-
   describe LLM::Function::Return, "#error?" do
     it "returns true for automatic error returns" do
-      result = tool.unavailable
+      result = LLM::Function::Return.new("call_1", "system", {error: true})
       expect(result.error?).to be(true)
     end
 
@@ -115,12 +102,12 @@ RSpec.describe LLM::Stream do
 
   describe "#wait" do
     before do
-      stream.queue << tool.unavailable
+      stream.queue << LLM::Function::Return.new("call_1", "system", {error: true})
     end
 
     it "forwards to the queue" do
       expect(stream.wait(:thread).map(&:to_h)).to eq(
-        [{id: "call_1", name: "system", value: {error: true, type: "LLM::NoSuchToolError", message: "tool not found"}}]
+        [{id: "call_1", name: "system", value: {error: true}}]
       )
     end
   end
@@ -189,7 +176,7 @@ RSpec.describe LLM::Stream do
     end
 
     it "handles finished tools" do
-      result = tool.unavailable
+      result = LLM::Function::Return.new("call_1", "system", {error: true})
       stream.on_tool_return(tool, result)
       expect(stream.returns).to eq([[tool, result]])
     end
@@ -219,12 +206,12 @@ RSpec.describe LLM::Stream do
     describe "#wait" do
       context "when given queued function returns" do
         before do
-          stream.queue << tool.unavailable
+          stream.queue << LLM::Function::Return.new("call_1", "system", {error: true})
         end
 
         it "returns the queued values" do
           expect(stream.wait(:thread).map(&:to_h)).to eq(
-            [{id: "call_1", name: "system", value: {error: true, type: "LLM::NoSuchToolError", message: "tool not found"}}]
+            [{id: "call_1", name: "system", value: {error: true}}]
           )
         end
       end

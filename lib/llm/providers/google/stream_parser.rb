@@ -181,9 +181,9 @@ class LLM::Google
       return unless complete_tool?(part)
       key = [cindex, pindex]
       return if @emits[:tools].include?(key)
-      function, error = resolve_tool(part, cindex, pindex)
+      function = resolve_tool(part, cindex, pindex)
       @emits[:tools] << key
-      error ? @stream.queue << error : @stream.on_tool_call(function)
+      @stream.on_tool_call(function)
     end
 
     def complete_tool?(part)
@@ -204,7 +204,7 @@ class LLM::Google
         fn.model = @stream.extra[:model]
         fn.intercept = @stream.extra[:intercept]
       end
-      [fn, (registered ? nil : fn.unavailable)]
+      fn
     end
   end
 end

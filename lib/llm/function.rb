@@ -404,14 +404,12 @@ class LLM::Function
   end
 
   ##
-  # Returns an in-band error for an unresolved function call.
-  # @return [LLM::Function::Return]
-  def unavailable
-    Return.new(id, name, {
-      error: true,
-      type: LLM::NoSuchToolError.name,
-      message: "tool not found"
-    })
+  # Returns true when the runner is the stand-in a
+  # request uses for a name it does not carry.
+  # @return [Boolean]
+  def not_found?
+    runner = runner_or_nil
+    runner.respond_to?(:not_found?) and runner.not_found?
   end
 
   ##

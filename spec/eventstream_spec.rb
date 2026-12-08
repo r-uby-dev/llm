@@ -123,6 +123,7 @@ RSpec.describe LLM::EventStream::Parser do
       end
 
       before { LLM::Tool.clear_registry! }
+      before { stream.extra[:tools] = [system] }
       before { system }
 
       before do
@@ -171,16 +172,8 @@ RSpec.describe LLM::EventStream::Parser do
         parser << %(data: {"choices":[{"index":0,"delta":{"tool_calls":[{"index":0,"id":"call_2","type":"function","function":{"name":"missing","arguments":"{\\"command\\":\\"date\\"}"}}]}}]}\n)
       end
 
-      it "enqueues an in-band error for an unresolved tool" do
-        returns = stream.queue.wait
-        expect(returns.size).to eq(1)
-        error = returns.first
-        expect(error.id).to eq("call_2")
-        expect(error.name).to eq("missing")
-        expect(error.to_h).to eq(
-          id: "call_2", name: "missing",
-          value: {error: true, type: "LLM::NoSuchToolError", message: "tool not found"}
-        )
+      it "emits a NotFound tool call for an unresolved tool" do
+        expect(stream.calls.first).to be_not_found
       end
     end
 
@@ -208,6 +201,7 @@ RSpec.describe LLM::EventStream::Parser do
       end
 
       before { LLM::Tool.clear_registry! }
+      before { stream.extra[:tools] = [system] }
       before { system }
 
       before do
@@ -247,6 +241,7 @@ RSpec.describe LLM::EventStream::Parser do
       end
 
       before { LLM::Tool.clear_registry! }
+      before { stream.extra[:tools] = [system] }
       before { system }
 
       before do
@@ -283,6 +278,7 @@ RSpec.describe LLM::EventStream::Parser do
       end
 
       before { LLM::Tool.clear_registry! }
+      before { stream.extra[:tools] = [system] }
       before { system }
 
       before do

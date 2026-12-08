@@ -247,9 +247,9 @@ class LLM::OpenAI
       return unless tool["call_id"] && tool["name"]
       arguments = parse_arguments(tool["arguments"])
       return unless arguments
-      function, error = resolve_tool(tool, arguments)
+      function = resolve_tool(tool, arguments)
       @emits[:tools][index] = true
-      error ? @stream.queue << error : @stream.on_tool_call(function)
+      @stream.on_tool_call(function)
     end
 
     ##
@@ -267,7 +267,7 @@ class LLM::OpenAI
         fn.model = @stream.extra[:model]
         fn.intercept = @stream.extra[:intercept]
       end
-      [fn, (registered ? nil : fn.unavailable)]
+      fn
     end
 
     def parse_arguments(arguments)

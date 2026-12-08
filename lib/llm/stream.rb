@@ -235,10 +235,17 @@ module LLM
     # @group Finders
 
     ##
-    # Resolves a streamed tool call against the current request tools first,
-    # then falls back to the global function registry.
+    # Resolves a streamed tool call against
+    # the tools of this request, and only
+    # those. The request's tool list is the
+    # boundary of what a turn may run, so a
+    # name it does not carry is answered with
+    # {LLM::Tool::NotFound}, which returns the
+    # error in band rather than reading the
+    # process-wide registry for a tool the
+    # operator never granted.
     # @param [String] name
-    # @return [LLM::Function, nil]
+    # @return [LLM::Function]
     def __find__(name)
       tools = extra[:tools] || ctx&.params&.dig(:tools) || []
       tool = tools.find do
@@ -248,7 +255,7 @@ module LLM
       if tool
         tool.respond_to?(:function) ? tool.function : tool
       else
-        LLM::Function.find_by_name(name)
+        LLM::Tool::NotFound(name:)
       end
     end
 

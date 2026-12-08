@@ -77,14 +77,8 @@ RSpec.describe LLM::OpenAI::StreamParser do
         }
       ]
     )
-    returns = stream.queue.wait
-    expect(returns.size).to eq(1)
-    error = returns.first
-    expect(error.id).to eq("call_1")
-    expect(error.name).to eq("missing")
-    expect(error.to_h).to eq(
-      id: "call_1", name: "missing",
-      value: {error: true, type: "LLM::NoSuchToolError", message: "tool not found"}
-    )
+    expect(stream.calls.size).to eq(1)
+    expect(stream.calls.first).to be_not_found
+    expect(stream.calls.first.name).to eq("missing")
   end
 end

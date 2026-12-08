@@ -402,6 +402,14 @@ class LLM::Tool
   end
 
   ##
+  # Returns true when the tool stands in for a name the
+  # request did not carry.
+  # @return [Boolean]
+  def not_found?
+    false
+  end
+
+  ##
   # Returns true if the tool is an A2A tool
   # @return [Boolean]
   def a2a?

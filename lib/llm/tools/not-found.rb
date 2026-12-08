@@ -22,6 +22,10 @@ class LLM::Tool
       def call
         raise LLM::NoSuchToolError, "tool '#{name.to_s.dump[1..-2]}' does not exist"
       end
+
+      def not_found?
+        true
+      end
     STR
     LLM::Tool.unregister(klass)
     klass.dynamic!
