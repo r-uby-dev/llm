@@ -29,6 +29,14 @@ RSpec.describe LLM::Tool::FreeBSD::Service do
       expect(params.properties[:timeout].default).to eq(60)
     end
 
+    it "defines env as an array of pairs" do
+      expect(params.properties[:env]).to be_a(LLM::Schema::Array)
+    end
+
+    it "defaults env to an empty array" do
+      expect(params.properties[:env].default).to eq([])
+    end
+
     it "defaults the max bytes to the class setting" do
       expect(params.properties[:max_bytes].default).to eq(described_class.max_bytes)
     end

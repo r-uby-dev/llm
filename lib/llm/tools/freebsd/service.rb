@@ -71,7 +71,7 @@ class LLM::Tool::FreeBSD
     parameter :enabled, Boolean, "list the services that are enabled (-e)"
     parameter :order, Boolean, "list every script in rcorder order (-r)"
     parameter :restart_all, Boolean, "restart every enabled local service (-R)"
-    parameter :env, Enum[*ENVIRONMENT], "set var=value before the script runs (-E)"
+    parameter :env, Array[String], "one or more var=value pairs, eg rc_conf_files=/etc/rc.conf (-E)"
     parameter :quiet, Boolean, "discard the output of the script (-q)"
     parameter :verbose, Boolean, "print more about what is done (-v)"
     parameter :debug, Boolean, "enable debugging (-d)"
@@ -98,9 +98,8 @@ class LLM::Tool::FreeBSD
     # @param [Boolean] restart_all
     #  Restart every enabled local service
     # @param [Array<String>] env
-    #  One or more var=value pairs to set
-    #  before the script runs, named in
-    #  {ENVIRONMENT}
+    #  One or more var=value pairs to set before
+    #  the script runs, named in {ENVIRONMENT}
     # @param [Boolean] quiet
     #  Discard the output of the script
     # @param [Boolean] verbose
