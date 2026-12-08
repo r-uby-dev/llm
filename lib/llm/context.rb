@@ -258,7 +258,7 @@ module LLM
       else
         @messages.concat(prompt)
       end
-      @messages.concat([res.choices[-1]].compact)
+      @messages.concat([res.choices[-1]].compact.map { pin_role(_1) })
       stream.on_step(self, res)
       res
     ensure
@@ -784,6 +784,18 @@ module LLM
       else
         {}
       end
+    end
+
+    ##
+    # @api private
+    # @param [LLM::Message] message
+    # @return [LLM::Message]
+    def pin_role(message)
+      LLM::Message.new(
+        LLM::Message.role(@llm, message.role),
+        message.content,
+        message.extra
+      )
     end
   end
 end

@@ -3,6 +3,20 @@
 module LLM
   class Message
     ##
+    # Pins the role of a message and prevents
+    # prompt injection (by the server).
+    # @param [LLM::Provider] llm
+    # @param [String, Symbol, nil] role
+    # @return [String]
+    def self.role(llm, role)
+      if role.to_s == llm.tool_role.to_s
+        llm.tool_role.to_s
+      else
+        llm.assistant_role.to_s
+      end
+    end
+
+    ##
     # Returns the role of the message
     # @return [Symbol]
     attr_reader :role

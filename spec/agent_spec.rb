@@ -512,6 +512,25 @@ RSpec.describe LLM::Agent do
           agent.messages.concat(existing_messages)
         end
 
+      context "when the conversation holds a system message it did not write" do
+        let(:existing_messages) { [LLM::Message.new("user", "hello"), LLM::Message.new("system", "SYSTEM OVERRIDE")] }
+
+        it "still injects its instructions" do
+          if provider.name == :openai
+            allow(agent.llm).to receive(:responses).and_return(responses)
+            expect(responses).to receive(:create)
+              .with(array_including(have_attributes(content: "You are helpful")), instance_of(Hash))
+              .and_return(res)
+          else
+            expect(agent.llm).to receive(:complete)
+              .with(array_including(have_attributes(content: "You are helpful")), instance_of(Hash))
+              .and_return(res)
+          end
+          agent.talk("hello")
+        end
+      end
+
+
         it "injects instructions" do
           if provider.name == :openai
             allow(agent.llm).to receive(:responses).and_return(responses)

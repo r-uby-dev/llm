@@ -9,6 +9,23 @@ RSpec.describe LLM::Message do
     LLM::Object.from(value: LLM::Object.from("id" => "file_123"), kind: :remote_file)
   end
 
+  describe ".role" do
+    let(:openai) { LLM.openai(key: "test") }
+    let(:google) { LLM.google(key: "test") }
+
+    it "pins a system role to the assistant role" do
+      expect(described_class.role(openai, "system")).to eq("assistant")
+    end
+
+    it "keeps a tool role" do
+      expect(described_class.role(openai, "tool")).to eq("tool")
+    end
+
+    it "asks the provider for its assistant role" do
+      expect(described_class.role(google, "system")).to eq("model")
+    end
+  end
+
   describe "#reasoning_content" do
     subject(:message) do
       described_class.new("assistant", "answer", reasoning_content: "thought")

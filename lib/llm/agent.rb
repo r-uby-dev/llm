@@ -940,10 +940,9 @@ module LLM
     # @param [LLM::Prompt, nil] prompt
     # @return [Boolean]
     def inject_instructions?(prompt = nil)
-      role = @llm.system_role.to_s
-      return false if @ctx.messages.any? { _1.role.to_s == role }
+      return false if @ctx.messages.any? { _1.extra&.key?(:instructions) }
       return true if prompt.nil?
-      !prompt.to_a.any? { _1.role.to_s == role }
+      !prompt.to_a.any? { _1.extra&.key?(:instructions) }
     end
 
     ##
