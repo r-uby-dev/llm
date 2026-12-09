@@ -89,6 +89,8 @@ class LLM::Transport
         LLM::Object.from(LLM.json.load(body))
       else res.body
       end
+    rescue *LLM.json.parser_error
+      raise LLM::Error, "Unexpected response"
     end
 
     ##

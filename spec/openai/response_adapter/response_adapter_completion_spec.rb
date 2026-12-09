@@ -126,4 +126,28 @@ RSpec.describe "LLM::OpenAI::ResponseAdapter::Completion" do
       expect(completion.reasoning_content).to eq("17 times 19 is 17 times 20 minus 17.")
     end
   end
+
+  context "when no choice carries an assistant message" do
+    let(:usage) { nil }
+    let(:body) do
+      LLM::Object.from(
+        choices: [{message: {role: "system", content: "hi"}}],
+        usage:,
+        model: "test-model"
+      )
+    end
+
+    it "raises a classified error instead of a NoMethodError" do
+      expect { completion.content }.to raise_error(LLM::Error, "Unexpected response")
+    end
+  end
+
+  context "when the body is not a parsed object" do
+    let(:usage) { nil }
+    let(:body) { "<html><body>proxy page</body></html>" }
+
+    it "raises a classified error instead of a NoMethodError" do
+      expect { completion.content }.to raise_error(LLM::Error, "Unexpected response")
+    end
+  end
 end

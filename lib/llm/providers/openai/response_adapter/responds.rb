@@ -134,12 +134,14 @@ module LLM::OpenAI::ResponseAdapter
     private
 
     def adapt_message
+      outputs = body["output"] if LLM::Object === body
+      raise LLM::Error, "Unexpected response" unless outputs.is_a?(Array)
       message = LLM::Message.new(
         "assistant",
         +"",
         {response: self, tool_calls: [], reasoning_content: +""}
       )
-      output.each do |choice|
+      outputs.each do |choice|
         if choice.type == "function_call"
           message.extra[:tool_calls] << adapt_tool(choice)
         elsif choice.type == "reasoning"
