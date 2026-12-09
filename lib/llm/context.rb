@@ -683,15 +683,33 @@ module LLM
     end
 
     ##
+    # The longest one retry waits for a server-supplied delay, in
+    # seconds. A Retry-After is untrusted input from the endpoint, so
+    # it can shorten the library's own backoff but never stretch one
+    # wait past this.
+    # @return [Integer]
+    MAX_RETRY_WAIT = 30
+
+    ##
+    # The longest a turn spends sleeping between retries in total, in
+    # seconds. Bounds the whole retry loop even when the retry budget
+    # is large.
+    # @return [Integer]
+    MAX_TOTAL_RETRY_WAIT = 120
+
+    ##
     #
     # Runs a network call, retrying it when the request is rate limited
     # ({LLM::RateLimitError}) or times out (`Timeout::Error`, which covers
     # `Net::OpenTimeout` and `Net::ReadTimeout`), up to the retry budget.
     # Each retry notifies the stream and sleeps a growing interval
-    # (2s, 4s, 6s, ...) rather than the server's `retry_after`. A 429 is
-    # refused before any content streams, so retrying the same request
-    # loses nothing. The bare `retry` below re-runs the method body while
-    # `attempts ||= 0` keeps the count across attempts.
+    # (2s, 4s, 6s, ...) when the server names no wait. A server-supplied
+    # `retry_after` is honored only up to {MAX_RETRY_WAIT}, and the total
+    # time spent sleeping between retries never passes
+    # {MAX_TOTAL_RETRY_WAIT}: a 429 is refused before any content
+    # streams, so retrying the same request loses nothing. The bare
+    # `retry` below re-runs the method body while `attempts ||= 0`
+    # keeps the count across attempts.
     #
     # The sleep is interruptible, which is the reason it needs nothing
     # else: a cancel that arrives here has no request in flight to close
@@ -703,12 +721,16 @@ module LLM
     # @return [Object]
     def try
       attempts ||= 0
+      waited ||= 0.0
       yield
     rescue *llm.retry_errors => ex
       raise if attempts >= retry_budget
       attempts += 1
       stream.on_retry(ex, attempts)
       wait = (ex.respond_to?(:retry_after) && ex.retry_after) || 2.0 * attempts
+      wait = wait.clamp(0, MAX_RETRY_WAIT)
+      raise if waited + wait > MAX_TOTAL_RETRY_WAIT
+      waited += wait
       sleep(wait)
       retry
     end
