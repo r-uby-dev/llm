@@ -82,11 +82,20 @@ class LLM::Google
     # @api private
     # @return [Integer, nil]
     def retry_after
-      details = body.dig("error", "details") || []
-      detail = details.find { _1["@type"].to_s.end_with?("RetryInfo") } ||
-               details.find { _1["retryDelay"] }
+      details = body.respond_to?(:dig) ? body.dig("error", "details") : nil
+      details = [] unless details.is_a?(Array)
+      detail = details.find { hash_like?(it) && it["@type"].to_s.end_with?("RetryInfo") } ||
+        details.find { hash_like?(it) && it["retryDelay"] }
       delay = detail && detail["retryDelay"]
       delay.to_s[/\A(\d+(?:\.\d+)?)s\z/, 1]&.to_f&.ceil
+    end
+
+    ##
+    # A parsed body nests Hashes as LLM::Objects, so both count here.
+    # Anything else (a String body, a non-object detail) carries no hint.
+    # @return [Boolean]
+    def hash_like?(value)
+      value.is_a?(Hash) || value.is_a?(LLM::Object)
     end
 
     ##

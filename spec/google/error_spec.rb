@@ -103,6 +103,34 @@ RSpec.describe LLM::Google::ErrorHandler do
         expect(error.retry_after).to eq(1)
       end
     end
+
+    context "when the body is HTML" do
+      before { allow(response).to receive(:body).and_return("<html><body>rate limited</body></html>") }
+
+      it "still raises LLM::RateLimitError with no retry hint" do
+        error = begin
+          handler.raise_error!
+        rescue LLM::RateLimitError => ex
+          ex
+        end
+        expect(error.retry_after).to be_nil
+      end
+    end
+
+    context "when error.details holds non-objects" do
+      let(:body) { LLM.json.dump({"error" => {"details" => [1, 2]}}) }
+
+      before { allow(response).to receive(:body).and_return(body) }
+
+      it "still raises LLM::RateLimitError with no retry hint" do
+        error = begin
+          handler.raise_error!
+        rescue LLM::RateLimitError => ex
+          ex
+        end
+        expect(error.retry_after).to be_nil
+      end
+    end
   end
 
   context "when response is a bad request with an invalid API key" do
