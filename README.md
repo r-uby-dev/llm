@@ -1950,7 +1950,7 @@ a large-ish company.
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="r.uby.dev" href="https://www.youtube.com/watch?v=QpcTZoGBx7o"> <img src="palestine.png" width="128" alt="r.uby.dev">
+      <a title="r.uby.dev" href="https://www.youtube.com/watch?v=pFqe2VK5ivY"> <img src="palestine.png" width="128" alt="r.uby.dev">
       </a>
     </td>
   </tr>
