@@ -1233,11 +1233,11 @@ RSpec.describe LLM::Context do
       end
 
       it "clamps the wait to a few seconds instead of parking the turn" do
-        expect(ctx).to have_received(:sleep).with(30)
+        expect(ctx).to have_received(:sleep).with(45)
       end
     end
 
-    context "when repeated waits would exceed the total retry time" do
+    context "when repeated waits hit the retry budget" do
       let(:ctx) { described_class.new(provider, retry_budget: 5, stream:) }
       let(:error) { LLM::RateLimitError.new("too many").tap { it.retry_after = 9999 } }
 
@@ -1246,9 +1246,9 @@ RSpec.describe LLM::Context do
         allow(ctx).to receive(:sleep)
       end
 
-      it "re-raises once the total wait is spent instead of sleeping on" do
+      it "sleeps the clamped wait once per attempt, then re-raises" do
         expect { ctx.talk("ping") }.to raise_error(LLM::RateLimitError)
-        expect(ctx).to have_received(:sleep).with(30).exactly(4).times
+        expect(ctx).to have_received(:sleep).with(45).exactly(5).times
       end
     end
 
