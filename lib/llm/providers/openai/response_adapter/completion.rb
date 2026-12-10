@@ -7,7 +7,7 @@ module LLM::OpenAI::ResponseAdapter
     def messages
       raise LLM::Error, "Unexpected response" unless LLM::Object === body
       choices = body.choices || []
-      raise LLM::Error, "Unexpected response" unless choices.is_a?(Array)
+      raise LLM::Error, "Unexpected response" unless Array === choices
       choices.map.with_index do |choice, index|
         message = choice.message
         extra = {

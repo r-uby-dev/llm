@@ -135,7 +135,7 @@ module LLM::OpenAI::ResponseAdapter
 
     def adapt_message
       outputs = body["output"] if LLM::Object === body
-      raise LLM::Error, "Unexpected response" unless outputs.is_a?(Array)
+      raise LLM::Error, "Unexpected response" unless Array === outputs
       message = LLM::Message.new(
         "assistant",
         +"",
