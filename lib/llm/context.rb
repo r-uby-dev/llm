@@ -797,15 +797,96 @@ module LLM
     end
 
     ##
+    # Pins the role of a message the endpoint answered with.
+    #
+    # A response is the model's turn, so it is an assistant message
+    # whatever role the wire claims: an endpoint that answers with
+    # the tool role would otherwise store a tool message with no
+    # tool_call_id and no preceding assistant tool_calls, a shape no
+    # provider accepts - and the message lives in the history, so
+    # every later turn replays it and the conversation is bricked
+    # from the next turn on, even after save and restore. The one
+    # exception is a message that answers a tool call this context
+    # is still waiting for, which keeps the tool role.
     # @api private
     # @param [LLM::Message] message
     # @return [LLM::Message]
     def pin_role(message)
-      LLM::Message.new(
-        LLM::Message.role(@llm, message.role),
-        message.content,
-        message.extra
-      )
+      role = LLM::Message.role(@llm, message.role)
+      if role == @llm.tool_role.to_s && !answers_outstanding_tool_call?(message, @messages)
+        role = @llm.assistant_role.to_s
+      end
+      LLM::Message.new(role, message.content, message.extra)
+    end
+
+    ##
+    # Whether a tool-role message answers a tool call the given
+    # history is still waiting for.
+    #
+    # A message answers a call only when it names the call - by a
+    # tool_call_id in its extra, or by the id of the tool return it
+    # carries - and that call is still outstanding: asked for by
+    # an assistant message in the history and not yet answered by
+    # a tool message after it.
+    # @param [LLM::Message] message
+    # @param [Array<LLM::Message>] prior_messages
+    # @return [Boolean]
+    def answers_outstanding_tool_call?(message, prior_messages)
+      id = tool_call_id(message)
+      !id.nil? && outstanding_tool_calls(prior_messages).include?(id)
+    end
+
+    ##
+    # Whether a stored tool-role message earns the role back on
+    # restore. It must name the call it answers, and the history
+    # restored before it must not show that call as already
+    # answered. A call the history never recorded is not proof
+    # against it: some providers (Gemini) do not record tool
+    # calls on the assistant message, so a saved conversation
+    # can hold a genuine tool return whose call appears nowhere
+    # in the history - demoting it would corrupt the abstract
+    # roles the conversation was saved with. A stored message
+    # that names no call at all (plain text claiming the tool
+    # role) never earns it.
+    # @param [LLM::Message] message
+    # @param [Array<LLM::Message>] prior_messages
+    # @return [Boolean]
+    def restores_as_tool?(message, prior_messages)
+      id = tool_call_id(message)
+      return false if id.nil?
+      return true if outstanding_tool_calls(prior_messages).include?(id)
+      recorded = prior_messages.flat_map do |prior|
+        prior.tool_call? ? [*prior.extra.tool_calls].map { it[:id] || it["id"] } : []
+      end
+      !recorded.include?(id)
+    end
+
+    ##
+    # The id of the tool call a message answers, if it names one.
+    # @param [LLM::Message] message
+    # @return [String, nil]
+    def tool_call_id(message)
+      message.extra[:tool_call_id] || message.extra["tool_call_id"] ||
+        message.returns.map(&:id).first
+    end
+
+    ##
+    # The ids of the tool calls the given history is still waiting
+    # for: asked for by an assistant message and not yet answered
+    # by a tool message after it.
+    # @param [Array<LLM::Message>] messages
+    # @return [Array<String>]
+    def outstanding_tool_calls(messages)
+      pending = []
+      messages.each do |message|
+        if message.tool_call?
+          [*message.extra.tool_calls].each { pending << (it[:id] || it["id"]) }
+        elsif message.role == @llm.tool_role.to_s
+          pending -= message.returns.map(&:id)
+          pending.delete(tool_call_id(message))
+        end
+      end
+      pending.compact
     end
   end
 end
