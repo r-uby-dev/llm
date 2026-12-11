@@ -5,7 +5,10 @@ module LLM::OpenAI::ResponseAdapter
     ##
     # (see LLM::Contract::Completion#messages)
     def messages
-      [*body.choices].map.with_index do |choice, index|
+      raise LLM::Error, "Unexpected response" unless LLM::Object === body
+      choices = body.choices || []
+      raise LLM::Error, "Unexpected response" unless Array === choices
+      choices.map.with_index do |choice, index|
         message = choice.message
         extra = {
           index:, response: self,

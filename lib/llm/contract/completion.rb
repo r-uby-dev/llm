@@ -87,7 +87,9 @@ module LLM::Contract
     # @return [String]
     #  Returns the LLM response
     def content
-      messages.find(&:assistant?).content
+      message = messages.find(&:assistant?)
+      raise LLM::Error, "Unexpected response" unless message
+      message.content
     end
 
     ##

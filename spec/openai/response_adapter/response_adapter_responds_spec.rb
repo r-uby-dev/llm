@@ -49,4 +49,20 @@ RSpec.describe "LLM::OpenAI::ResponseAdapter::Responds" do
   it "returns 0 for input image tokens" do
     expect(responds.input_image_tokens).to eq(0)
   end
+
+  context "when the body has no output" do
+    let(:body) { LLM::Object.from(model: "test-model") }
+
+    it "raises a classified error instead of a NameError" do
+      expect { responds.content }.to raise_error(LLM::Error, "Unexpected response")
+    end
+  end
+
+  context "when the body is not a parsed object" do
+    let(:body) { "<html><body>proxy page</body></html>" }
+
+    it "raises a classified error instead of a NameError" do
+      expect { responds.content }.to raise_error(LLM::Error, "Unexpected response")
+    end
+  end
 end
