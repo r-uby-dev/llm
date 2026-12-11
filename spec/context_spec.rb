@@ -238,6 +238,24 @@ RSpec.describe LLM::Context do
         end
       end
 
+      context "when the history never recorded the call it answers" do
+        # Gemini does not record tool calls on the assistant
+        # message, so a saved conversation can hold a genuine
+        # tool return whose call appears nowhere in the history.
+        let(:messages) do
+          [
+            {"role" => "user", "content" => "what is the date?"},
+            {"role" => "assistant", "content" => ""},
+            tool_return,
+            {"role" => "assistant", "content" => "2025-08-24"}
+          ]
+        end
+
+        it "keeps the tool role" do
+          expect(restored.messages.map(&:role)).to eq(["user", "assistant", "tool", "assistant"])
+        end
+      end
+
       context "when the call it answers was already answered" do
         let(:messages) { [assistant, tool_return, tool_return] }
 

@@ -827,6 +827,31 @@ module LLM
     end
 
     ##
+    # Whether a stored tool-role message earns the role back on
+    # restore. It must name the call it answers, and the history
+    # restored before it must not show that call as already
+    # answered. A call the history never recorded is not proof
+    # against it: some providers (Gemini) do not record tool
+    # calls on the assistant message, so a saved conversation
+    # can hold a genuine tool return whose call appears nowhere
+    # in the history - demoting it would corrupt the abstract
+    # roles the conversation was saved with. A stored message
+    # that names no call at all (plain text claiming the tool
+    # role) never earns it.
+    # @param [LLM::Message] message
+    # @param [Array<LLM::Message>] prior_messages
+    # @return [Boolean]
+    def restores_as_tool?(message, prior_messages)
+      id = tool_call_id(message)
+      return false if id.nil?
+      return true if outstanding_tool_calls(prior_messages).include?(id)
+      recorded = prior_messages.flat_map do |prior|
+        prior.tool_call? ? [*prior.extra.tool_calls].map { it[:id] || it["id"] } : []
+      end
+      !recorded.include?(id)
+    end
+
+    ##
     # The id of the tool call a message answers, if it names one.
     # @param [LLM::Message] message
     # @return [String, nil]
