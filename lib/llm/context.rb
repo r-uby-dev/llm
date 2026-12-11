@@ -41,6 +41,14 @@ module LLM
     include Deserializer
 
     ##
+    # The longest one retry waits for a server-supplied delay, in
+    # seconds. A Retry-After is untrusted input from the endpoint, so
+    # it can shorten the library's own backoff but never stretch one
+    # wait past this.
+    # @return [Integer]
+    MAX_RETRY_WAIT = 45
+
+    ##
     # Returns the newest payload version this runtime can
     # restore, and the version it writes.
     #
@@ -688,10 +696,11 @@ module LLM
     # ({LLM::RateLimitError}) or times out (`Timeout::Error`, which covers
     # `Net::OpenTimeout` and `Net::ReadTimeout`), up to the retry budget.
     # Each retry notifies the stream and sleeps a growing interval
-    # (2s, 4s, 6s, ...) rather than the server's `retry_after`. A 429 is
+    # (2s, 4s, 6s, ...) when the server names no wait. A server-supplied
+    # `retry_after` is honored only up to {MAX_RETRY_WAIT}. A 429 is
     # refused before any content streams, so retrying the same request
-    # loses nothing. The bare `retry` below re-runs the method body while
-    # `attempts ||= 0` keeps the count across attempts.
+    # loses nothing. The bare `retry` below re-runs the method body
+    # while `attempts ||= 0` keeps the count across attempts.
     #
     # The sleep is interruptible, which is the reason it needs nothing
     # else: a cancel that arrives here has no request in flight to close
@@ -709,6 +718,7 @@ module LLM
       attempts += 1
       stream.on_retry(ex, attempts)
       wait = (ex.respond_to?(:retry_after) && ex.retry_after) || 2.0 * attempts
+      wait = wait.clamp(0, MAX_RETRY_WAIT)
       sleep(wait)
       retry
     end

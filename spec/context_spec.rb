@@ -1222,6 +1222,36 @@ RSpec.describe LLM::Context do
       end
     end
 
+    context "when the rate limit names an unbounded wait" do
+      let(:ctx) { described_class.new(provider, retry_budget: 3, stream:) }
+      let(:error) { LLM::RateLimitError.new("too many").tap { it.retry_after = 999_999_999 } }
+
+      before do
+        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(ctx).to receive(:sleep)
+        ctx.talk("ping")
+      end
+
+      it "clamps the wait to a few seconds instead of parking the turn" do
+        expect(ctx).to have_received(:sleep).with(45)
+      end
+    end
+
+    context "when repeated waits hit the retry budget" do
+      let(:ctx) { described_class.new(provider, retry_budget: 5, stream:) }
+      let(:error) { LLM::RateLimitError.new("too many").tap { it.retry_after = 9999 } }
+
+      before do
+        allow(provider).to receive(:complete).and_raise(error)
+        allow(ctx).to receive(:sleep)
+      end
+
+      it "sleeps the clamped wait once per attempt, then re-raises" do
+        expect { ctx.talk("ping") }.to raise_error(LLM::RateLimitError)
+        expect(ctx).to have_received(:sleep).with(45).exactly(5).times
+      end
+    end
+
     context "when the rate limit names no wait" do
       let(:ctx) { described_class.new(provider, retry_budget: 3, stream:) }
       let(:error) { LLM::RateLimitError.new("too many") }
