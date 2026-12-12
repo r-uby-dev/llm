@@ -99,6 +99,16 @@ registry.
   Bedrock served is reached through a provider that speaks the same protocol, or
   not at all.
 
+* **core: a `200` whose body is not JSON raises `LLM::Error`** <br>
+  Every provider reads a response that says it is JSON through the same
+  transport, which handed the body to the parser, so a `200` whose body was
+  not JSON - an HTML page from a proxy, a document cut short in transit -
+  raised `JSON::ParserError`. That is not an
+  [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html), so a
+  caller that rescues `LLM::Error` let it through, and no retry ran,
+  because a parser error is not one the retry catches. Such a body raises
+  `LLM::Error` ("Unexpected response") now, before an adapter reads it.
+
 ### LLM::Tool
 
 * **tool: a tool built at runtime is not part of the builtin toolset** <br>
@@ -144,6 +154,33 @@ registry.
   described as one or more pairs, while the name a pair carries is still
   checked against the allowlist before the command runs.
 
+### LLM::OpenAI
+
+* **openai: a `200` that is not a completion raises `LLM::Error`** <br>
+  [`LLM::OpenAI`](https://r.uby.dev/api-docs/llm.rb/LLM/OpenAI.html) read a
+  parsed body without checking its shape: a body that was not an object and
+  a `choices` that was not an array raised `NoMethodError`, a responses body
+  without an `output` array raised `NameError`, and
+  [`LLM::Contract::Completion#content`](https://r.uby.dev/api-docs/llm.rb/LLM/Contract/Completion.html#content-instance_method)
+  raised `NoMethodError` where no choice carried an assistant message.
+  None of those is an `LLM::Error`, so the rescue a caller writes for a
+  failed request never matched. The shape is checked first now, and a body
+  that is wrong raises `LLM::Error` ("Unexpected response"), while a body
+  that merely carries no `choices` still yields no messages.
+
+### LLM::Google
+
+* **google: a `429` whose body is not an error object is still a rate limit** <br>
+  [`LLM::Google`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html) dug into
+  a rate-limited body as a hash of hashes, so a `429` whose body was an HTML
+  page raised `NoMethodError`, and a body whose `error.details` held numbers
+  raised `TypeError`, out of the handler that was about to build the error,
+  so no retry fired. A body that cannot be dug into, and a detail that is
+  not an object, are read as no hint now, so a `429` raises
+  `LLM::RateLimitError` and
+  [`LLM::RateLimitError#retry_after`](https://r.uby.dev/api-docs/llm.rb/LLM/RateLimitError.html#retry_after-instance_method)
+  returns `nil` when the body names no delay.
+
 ### LLM::Context
 
 * **context: a restored message cannot choose the role it is given** <br>
@@ -155,6 +192,15 @@ registry.
   `system` included, back as the provider's user role - except the message an
   agent marked as instructions (`instructions: true`), which keeps the role
   it was saved with.
+
+* **context: a wait a server asks for is capped** <br>
+  [`LLM::Context::MAX_RETRY_WAIT`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#MAX_RETRY_WAIT-constant)
+  is 45, the longest one retry sleeps, because a `Retry-After` is untrusted
+  input from the endpoint: a rate limit that named an hour, or a day, parked
+  a turn for as long as it liked, since the wait was slept as the server
+  named it. The wait a rate limit carries is clamped to the ceiling now, so
+  a hint still shortens the growing interval of 2s, 4s, 6s that is the wait
+  when it names none, but no hint stretches one wait past 45 seconds.
 
 ### LLM::MCP
 
