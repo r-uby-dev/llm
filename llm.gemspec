@@ -24,23 +24,8 @@ Gem::Specification.new do |spec|
                   "Anand Biju"].sort
   spec.email = ["robert@r.uby.dev"]
 
-  spec.summary = "An agentic runtime for system programmers - in Ruby."
-  spec.description = <<~DESCRIPTION
-  An agentic runtime for system programmers - in Ruby.
-
-  It supports concurrent and parallel tool execution.
-  13+ providers.
-
-  Parallel execution is provided by Ractor, and the
-  fork system call. Concurrent execution is provided
-  by Thread, Fiber, and the 'async' gem (optional).
-
-  Works with ActiveRecord, and Sequel.
-  Works with and without Rails.
-
-  It requires nothing but Ruby's standard library but it
-  can be extended with optional, opt-in dependencies.
-DESCRIPTION
+  spec.summary = "لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"
+  spec.description = spec.summary
 
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0.0"
