@@ -47,9 +47,9 @@ This version works with older rubies and dependencies (ie: json v2).
 gem install llm.rb -v 17.0.1
 ```
 
-##### Latest (v23)
+##### Latest (v24)
 
-v23 is the recommended release. <br>
+v24 is the recommended release. <br>
 Requires Ruby4+, JSON v3, and the latest versions of 
 ActiveRecord|Sequel (optional).
 

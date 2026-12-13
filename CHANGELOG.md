@@ -1,7 +1,7 @@
 > Changelog <br>
 > [r.uby.dev](https://r.uby.dev) project
 
-This file covers the v22|v23 series. <br> 
+This file covers the v22|v23|v24 series. <br> 
 Older releases:  
 * [changelog/v21.md](changelog/v21.md)
 * [changelog/v20.md](changelog/v20.md)
@@ -15,6 +15,10 @@ Older releases:
 * [changelog/v12.md](changelog/v12.md)
 
 ## What's next
+
+*No unreleased changes yet. Check back after the next release.*
+
+## v24.0.0
 
 Changes since `v23.0.0`.
 
