@@ -29,7 +29,7 @@ class LLM::Agent
     ##
     # @return [LLM::Agent::Registry]
     def initialize
-      @agents = []
+      @agents = Set.new.tap(&:compare_by_identity)
       @mutex  = Mutex.new
     end
 
@@ -48,7 +48,7 @@ class LLM::Agent
     # @return [LLM::Agent]
     #  Returns the agent
     def enter(agent)
-      @mutex.synchronize { @agents << agent unless @agents.any? { it.equal?(agent) } }
+      @mutex.synchronize { @agents << agent }
       agent
     end
 
@@ -62,7 +62,7 @@ class LLM::Agent
     # @param [LLM::Agent] agent
     # @return [void]
     def exit(agent)
-      @mutex.synchronize { @agents.delete_if { it.equal?(agent) } }
+      @mutex.synchronize { @agents.delete(agent) }
     end
 
     ##
@@ -92,9 +92,9 @@ class LLM::Agent
       if (agent.nil? and id.nil?) or (!agent.nil? and !id.nil?)
         raise ArgumentError, "provide an agent or an id, and not both"
       elsif agent
-        @mutex.synchronize { @agents.find { it.equal?(agent) } }
+        @mutex.synchronize { agent if @agents.include?(agent) }
       else
-        @mutex.synchronize { @agents.find { same_id?(identity(it), id) } }
+        @mutex.synchronize { @agents.find { identity(it) == id || identity(it).to_s == id.to_s } }
       end
     end
 
@@ -111,20 +111,6 @@ class LLM::Agent
     # @return [String, Integer]
     def identity(agent)
       agent.record&.id || agent.id
-    end
-
-    ##
-    # Whether two ids name the same turn.
-    #
-    # Compared with `==` first, and then by string form, because a host
-    # holds its id as a string more often than as the record's own type:
-    # a route param is always `"1"`, and it has to find the Integer `1`
-    # the turn registered under.
-    # @param [Object] first
-    # @param [Object] second
-    # @return [Boolean]
-    def same_id?(first, second)
-      first == second || first.to_s == second.to_s
     end
   end
 end
