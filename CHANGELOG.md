@@ -16,7 +16,26 @@ Older releases:
 
 ## What's next
 
-*No unreleased changes yet. Check back after the next release.*
+### LLM::Agent
+
+* **agent: an id a cancel names is compared with `==`, not as a hash key** <br>
+  [`LLM.interrupt`](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method)
+  kept the running turns in a hash keyed by the record's id, where the lookup
+  was `hash`/`eql?`, even though a turn's id "is compared with `==`". A
+  cancel that named the `"1"` a route param always is did not find a turn
+  registered under the Integer `1`, so it silently did nothing. A lookup scans
+  the registered turns in registration order now and returns the first whose
+  id compares equal with `==`, falling back to comparing the string forms so a
+  string finds the number it names.
+
+* **agent: two turns that share an id no longer evict each other** <br>
+  Two records of different classes that share an id - a Chat and a Project
+  that are both 1 - occupied one slot, so a cancel for chat #1 interrupted
+  project #1, and when that turn exited it deleted the entry, leaving chat #1
+  unreachable by id, by string, and by its own agent object. Every agent keeps
+  its own entry now, a turn that exits removes only its own, and a cancel that
+  names a bare id reaches the first turn registered - name the turn by its
+  agent when the id alone is ambiguous.
 
 ## v24.0.0
 
