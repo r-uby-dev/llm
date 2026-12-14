@@ -63,6 +63,43 @@ RSpec.describe LLM::Agent::Registry do
     end
   end
 
+  describe "an agent whose record id is an Integer" do
+    let(:row) { double(id: 1) }
+
+    before { registry.enter(agent) }
+
+    it "is found by the String a route param always is" do
+      expect(registry.find(id: "1")).to equal(agent)
+    end
+  end
+
+  describe "two agents whose records share an id but not a class" do
+    let(:agent) { double(record: Struct.new(:id).new(1), id: "agent-a") }
+    let(:other) { double(record: Struct.new(:id).new(1), id: "agent-b") }
+
+    before do
+      registry.enter(agent)
+      registry.enter(other)
+    end
+
+    it "keeps both turns registered" do
+      expect(registry.find(agent:)).to equal(agent)
+      expect(registry.find(agent: other)).to equal(other)
+    end
+
+    it "answers a bare id with the first turn registered" do
+      expect(registry.find(id: 1)).to equal(agent)
+      expect(registry.find(id: "1")).to equal(agent)
+    end
+
+    it "leaves the first turn reachable when the second one's turn ends" do
+      registry.exit(other)
+      expect(registry.find(agent:)).to equal(agent)
+      expect(registry.find(id: 1)).to equal(agent)
+      expect(registry.find(id: "1")).to equal(agent)
+    end
+  end
+
   describe "a second agent registered under one identity" do
     let(:second) { double(record: double(id: "a-row-id"), id: "another-agent-id") }
 
