@@ -16,6 +16,97 @@ Older releases:
 
 ## What's next
 
+### Breaking
+
+#### Migration
+
+| Old | New |
+|-----|-----|
+| `LLM::ServerTool` | `LLM::Tool.server(name)` |
+| `LLM::Provider#server_tool`, `LLM::Provider#server_tools` | `LLM::Provider#tools` |
+| `LLM::OpenAI#web_search` | `llm.responses.create(query, store: false, tools: llm.tools(:web_search))` |
+| `LLM::Google#web_search` | `llm.complete(query, tools: llm.tools(:google_search))` |
+
+### LLM::Tool
+
+* **tool: add `LLM::Tool.server`** <br>
+  [`LLM::Tool.server`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#server-class_method)
+  builds a [`LLM::Tool`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html) subclass
+  a provider runs rather than the runtime: it carries the name the provider knows
+  the tool by, is marked dynamic and unregistered so it is not part of the
+  builtin toolset, and its `#call` raises
+  [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html) because no code
+  in the runtime executes it. A server tool is a tool class like any other now,
+  where `LLM::ServerTool` was a `Struct` outside the tool hierarchy, so a tool
+  list mixes it with local tools, MCP tools and A2A tools.
+
+* **tool: add `LLM::Tool.server?` and `LLM::Tool#server?`** <br>
+  [`LLM::Tool.server?`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#server?-class_method)
+  returns true for a tool class a provider runs, and
+  [`LLM::Tool#server?`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#server?-instance_method)
+  returns what its class returns, so a request adapter tells a tool the provider
+  runs from a tool the runtime calls without asking which class built it.
+
+### LLM::Provider
+
+* **provider: a server tool is named through `LLM::Provider#tools`** <br>
+  [`LLM::Provider#tools`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#tools-instance_method)
+  returns the tools a provider runs on its side: it takes one or more names and
+  returns a tool class per name, so `llm.tools(:web_search)` asks an OpenAI
+  provider for its web search tool and `llm.tools(:google_search)` asks a Google
+  one. It replaces `server_tool`, which built an `LLM::ServerTool`, and the
+  `server_tools` hash in which a provider listed the names it knew, so a call
+  that named either raises `NoMethodError`.
+
+### LLM::Function
+
+* **function: add `LLM::Function#server?`** <br>
+  [`LLM::Function#server?`](https://r.uby.dev/api-docs/llm.rb/LLM/Function.html#server?-instance_method)
+  returns true when the runner of a function is a class a provider runs, so a
+  function says whether the provider executes its tool or the runtime does.
+
+### LLM::DeepSeek
+
+* **deepseek: a server tool is sent as its type** <br>
+  [`LLM::DeepSeek`](https://r.uby.dev/api-docs/llm.rb/LLM/DeepSeek.html) adapts a
+  tool the provider runs to `{"type" => name}`, where it adapted every tool as a
+  function, so a server tool such as the one `llm.tools(:deepseek_web_search)`
+  returns reaches the request in the shape DeepSeek expects, beside the
+  functions of the same call.
+
+### LLM::OpenAI
+
+* **openai: `web_search` is removed** <br>
+  [`LLM::OpenAI`](https://r.uby.dev/api-docs/llm.rb/LLM/OpenAI.html) no longer
+  implements `web_search`, and the `server_tools` hash that named its platform
+  tools - `web_search`, `file_search`, `image_generation`, `code_interpreter`
+  and `computer_use` - is gone with it. A call to `web_search` raises
+  `NotImplementedError` from the base class and a call to `server_tools` raises
+  `NoMethodError`; a web search is a completion that carries the tool:
+  `llm.responses.create(query, store: false, tools: llm.tools(:web_search))`.
+
+* **openai: a server tool is sent as its type** <br>
+  The OpenAI request adapter sends a tool the provider runs as
+  `{"type" => name}`, where an `LLM::ServerTool` built that hash itself and the
+  adapter passed it through, so a tool class the provider runs reaches the
+  request beside the functions of the same call.
+
+### LLM::Google
+
+* **google: `web_search` is removed** <br>
+  [`LLM::Google`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html) no longer
+  implements `web_search`, and the `server_tools` hash that named its platform
+  tools - `google_search`, `code_execution` and `url_context` - is gone with it.
+  A call to `web_search` raises `NotImplementedError` from the base class and a
+  call to `server_tools` raises `NoMethodError`; a web search is a completion
+  that carries the tool: `llm.complete(query, tools: llm.tools(:google_search))`.
+
+* **google: a server tool is sent as a platform tool** <br>
+  The Gemini request adapter partitions the tools of a call into the ones a
+  provider runs, which it sends as `{name => {}}` platform tools, and the
+  functions of the call, which it sends under `functionDeclarations`, where it
+  picked `LLM::ServerTool` instances out of the tools list.
+
 ### LLM::Agent
 
 * **agent: an id a cancel names is compared with `==`, not as a hash key** <br>
