@@ -49,13 +49,23 @@ class LLM::OpenAI
     end
 
     ##
-    # @param [Array<LLM::Function>] tools
+    # @param [LLM::Function, LLM::Tool, Hash] tool
     # @return [Hash]
+    def adapt_tool(tool)
+      if tool.respond_to?(:server?) and tool.server?
+        {"type" => tool.name}
+      elsif tool.respond_to?(:adapt)
+        tool.adapt(self)
+      else
+        tool
+      end
+    end
+
     def adapt_tools(tools)
       if tools.nil? || tools.empty?
         {}
       else
-        {tools: tools.map { _1.respond_to?(:adapt) ? _1.adapt(self) : _1 }}
+        {tools: tools.map { adapt_tool(_1) }}
       end
     end
   end

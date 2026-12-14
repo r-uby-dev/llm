@@ -404,6 +404,15 @@ class LLM::Function
   end
 
   ##
+  # Returns true when the provider runs the tool, and
+  # not the runtime.
+  # @return [Boolean]
+  def server?
+    runner = runner_or_nil
+    Class === runner && runner.server?
+  end
+
+  ##
   # Returns true when the runner is the stand-in a
   # request uses for a name it does not carry.
   # @return [Boolean]

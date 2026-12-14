@@ -330,30 +330,22 @@ class LLM::Provider
   end
 
   ##
-  # @note
-  #  This method might be outdated, and the {LLM::Provider#server_tool LLM::Provider#server_tool}
-  #  method can be used if a tool is not found here.
-  # Returns all known tools provided by a provider.
-  # @return [String => LLM::ServerTool]
-  def server_tools
-    {}
-  end
-
-  ##
-  # @note
-  #   OpenAI and Gemini provide platform-tools for things
-  #   like web search, and more.
-  # Returns a tool provided by a provider.
+  # Returns the tools the provider runs on
+  # its side.
+  #
+  # A server tool is declared by a provider
+  # and executed by it: the runtime never
+  # calls one, it only asks for it. OpenAI
+  # and Google provide ones for search, code
+  # and more.
   # @example
   #   llm   = LLM.openai(key: ENV["KEY"])
-  #   tools = [llm.server_tool(:web_search)]
-  #   res   = llm.responses.create("Summarize today's news", tools:)
-  #   print res.output_text, "\n"
-  # @param [String, Symbol] name The name of the tool
-  # @param [Hash] options Configuration options for the tool
-  # @return [LLM::ServerTool]
-  def server_tool(name, options = {})
-    LLM::ServerTool.new(name, options, self)
+  #   tools = llm.tools(:web_search)
+  # @param [Array<Symbol>] names
+  # The server tools to return
+  # @return [Array<Class<LLM::Tool>>]
+  def tools(*names)
+    names.map { LLM::Tool.server(_1) }
   end
 
   ##
@@ -568,9 +560,11 @@ class LLM::Provider
   # @return [Array<LLM::Function>]
   def resolve_tools(tools)
     (tools || []).map do |tool|
-      if tool.respond_to?(:function)
+      if tool.respond_to?(:server?) and tool.server?
+        tool
+      elsif tool.respond_to?(:function)
         tool.function
-      elsif [LLM::Function, LLM::ServerTool, Hash].any? { _1 === tool }
+      elsif [LLM::Function, Hash].any? { _1 === tool }
         tool
       else
         raise TypeError, "#{tool.class} given as a tool but it is not recognized"

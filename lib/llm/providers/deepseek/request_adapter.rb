@@ -22,7 +22,14 @@ class LLM::DeepSeek
     # @param [Array<LLM::Function>] tools
     # @return [Hash]
     def adapt_tools(tools)
-      (tools.nil? || tools.empty?) ? {} : {tools: tools.map { _1.adapt(self) }}
+      return {} if tools.nil? || tools.empty?
+      {tools: tools.map do |tool|
+        if tool.respond_to?(:server?) and tool.server?
+          {"type" => tool.name}
+        else
+          tool.adapt(self)
+        end
+      end}
     end
   end
 end

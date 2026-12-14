@@ -39,7 +39,8 @@ class LLM::Google
     # @return [Hash]
     def adapt_tools(tools)
       return {} unless tools&.any?
-      platform, functions = [tools.grep(LLM::ServerTool), tools.grep(LLM::Function)]
+      platform, functions = tools.partition { _1.respond_to?(:server?) and _1.server? }
+      platform = platform.map { {_1.name => {}} }
       {tools: [*platform, {functionDeclarations: functions.map { _1.adapt(self) }}]}
     end
 

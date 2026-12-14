@@ -423,6 +423,27 @@ agent.talk "what's happening on the ruby-lang bug tracker?"
 puts stream.string
 ```
 
+##### server_tools.rb
+
+The 
+[LLM::Provider#tools](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#tools-instance_method) 
+method provides tools that are 
+run server-side (by the provider) on behalf of the runtime. 
+Similar in a way to the Model Context Protocol (MCP) since 
+the implementation is external to the runtime. A server-side tool 
+is still represented as a [LLM::Tool](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html) 
+like all other tools and it can be mixed with your own tools, 
+MCP tools, and A2A tools:
+
+```ruby
+require "llm"
+
+llm   = LLM.deepseek
+tools = [*llm.tools(:deepseek_web_search)]
+agent = LLM::Agent.new(llm, stream: $stdout, tools:)
+agent.talk "summarize the news and include sources"
+```
+
 ##### files.rb
 
 OpenAI, DeepSeek, Google, and a select few other

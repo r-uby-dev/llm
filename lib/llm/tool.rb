@@ -142,9 +142,50 @@ class LLM::Tool
   end
 
   ##
-  # Marks a tool that is built at runtime, for an MCP
-  # server, an A2A card or a name a model invented.
-  # It is never part of the builtin toolset.
+  # Builds a tool the provider runs, not the
+  # runtime.
+  #
+  # A server tool has a name and nothing the
+  # runtime can execute: the provider decides
+  # what it does and answers it. It is
+  # dynamic, so it is not part of the builtin
+  # toolset.
+  # @param [String, Symbol] name
+  # @return [Class<LLM::Tool>]
+  def self.server(name)
+    Class.new(self).tap do |klass|
+      klass.name(name)
+      klass.server!
+      klass.dynamic!
+      unregister(klass)
+      klass.class_eval <<~STR, __FILE__, 1
+        def call(**)
+          raise LLM::Error, "#{name.to_s.dump[1..-2]} is run by the provider"
+        end
+      STR
+    end
+  end
+
+  ##
+  # Marks a tool the provider runs rather
+  # than the runtime.
+  # @api private
+  # @return [void]
+  def self.server!
+    @server = true
+  end
+
+  ##
+  # @return [Boolean]
+  def self.server?
+    !!@server
+  end
+
+  ##
+  # Marks a tool that is built at runtime,
+  # for an MCP server, an A2A card or a name
+  # a model invented. It is never part of the
+  # builtin toolset.
   # @api private
   # @return [void]
   def self.dynamic!
@@ -160,13 +201,15 @@ class LLM::Tool
   ##
   # The characters a tool name may contain.
   #
-  # A name arrives from a remote server, an MCP tool
-  # list or an A2A agent card, so it is data and never
-  # source. Letters and digits are any script, not only
-  # ASCII: a server names its tools in its own language.
-  # A space is not one of them, because a provider turns
-  # a tool name into a function name, and that has no
-  # room for one.
+  # A name arrives from a remote server, an
+  # MCP tool list or an A2A agent card, so it
+  # is data and never source. Letters and
+  # digits are any script, not only ASCII: a
+  # server names its tools in its own
+  # language. A space is not one of them,
+  # because a provider turns a tool name into
+  # a function name, and that has no room
+  # for one.
   # @api private
   NAME = /\A[\p{Alnum}\p{M}._-]+\z/
 
@@ -175,7 +218,7 @@ class LLM::Tool
   # @param [Object] name
   # @param [Class<Exception>] error
   # @raise [Exception]
-  #  When the name is not one a tool can carry
+  #  When a tool cannot carry the name
   # @return [String]
   def self.restrict_name!(name, error)
     name = name.to_s
@@ -393,8 +436,16 @@ class LLM::Tool
   end
 
   ##
-  # Returns true when the tool stands in for a name the
-  # request did not carry.
+  # Returns true when the provider runs the
+  # tool.
+  # @return [Boolean]
+  def server?
+    self.class.server?
+  end
+
+  ##
+  # Returns true when the tool stands in for
+  # a name the request did not carry.
   # @return [Boolean]
   def not_found?
     false

@@ -2,15 +2,16 @@
 
 class LLM::MCP
   ##
-  # The {LLM::MCP::Prompt} class is the answer to a
-  # `prompts/get` call.
+  # The {LLM::MCP::Prompt} class is the
+  # answer to a `prompts/get` call.
   #
-  # It keeps the result the server sent as it is. A
-  # server chooses the roles a prompt carries, and only
-  # the provider knows what its own roles are called -
-  # Google spells the assistant role `model` - so a
-  # prompt is turned into messages where a provider is in
-  # hand, through {LLM::Message.role}.
+  # It keeps the result the server sent as it
+  # is. A server chooses the roles a prompt
+  # carries, and only the provider knows what
+  # its own roles are called - Google spells
+  # the assistant role `model` - so a prompt
+  # is turned into messages where a provider
+  # is in hand, through {LLM::Message.role}.
   class Prompt
     ##
     # @return [LLM::Object]
@@ -44,12 +45,15 @@ class LLM::MCP
     end
 
     ##
-    # Builds the messages this prompt stands for.
+    # Builds the messages this prompt stands
+    # for.
     #
-    # Every role is pinned with {LLM::Message.role}, so a
-    # server that names a role of its own - `system`, or
-    # anything else - cannot put its text in the channel
-    # the operator's instructions live in.
+    # Every role is pinned with
+    # {LLM::Message.role}, so a server that
+    # names a role of its own - `system`, or
+    # anything else - cannot put its text in
+    # the channel the operator's instructions
+    # live in.
     # @param [LLM::Provider] llm
     # @return [Array<LLM::Message>]
     def to_messages(llm)

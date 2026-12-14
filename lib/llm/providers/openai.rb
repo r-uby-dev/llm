@@ -157,38 +157,6 @@ module LLM
       }.compact
     end
 
-    ##
-    # @note
-    #  This method includes certain tools that require configuration
-    #  through a set of options that are easier to set through the
-    #  {LLM::Provider#server_tool LLM::Provider#server_tool} method.
-    # @return (see LLM::Provider#server_tools)
-    def server_tools
-      {
-        web_search: server_tool(:web_search),
-        file_search: server_tool(:file_search),
-        image_generation: server_tool(:image_generation),
-        code_interpreter: server_tool(:code_interpreter),
-        computer_use: server_tool(:computer_use)
-      }
-    end
-
-    ##
-    # A convenience method for performing a web search using the
-    # OpenAI web search tool.
-    # @example
-    #   llm = LLM.openai(key: ENV["KEY"])
-    #   res = llm.web_search(query: "summarize today's news")
-    #   res.search_results.each { |item| print item.title, ": ", item.url, "\n" }
-    # @param query [String] The search query.
-    # @return [LLM::Response] The response from the LLM provider.
-    def web_search(query:)
-      ResponseAdapter.adapt(
-        responses.create(query, store: false, tools: [server_tools[:web_search]]),
-        type: :web_search
-      )
-    end
-
     private
 
     def completions_path

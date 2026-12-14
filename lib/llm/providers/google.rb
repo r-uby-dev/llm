@@ -125,30 +125,6 @@ module LLM
     end
 
     ##
-    # @note
-    #  This method includes certain tools that require configuration
-    #  through a set of options that are easier to set through the
-    #  {LLM::Provider#server_tool LLM::Provider#server_tool} method.
-    # @see https://ai.google.dev/gemini-api/docs/google-search Gemini docs
-    # @return (see LLM::Provider#server_tools)
-    def server_tools
-      {
-        google_search: server_tool(:google_search),
-        code_execution: server_tool(:code_execution),
-        url_context: server_tool(:url_context)
-      }
-    end
-
-    ##
-    # A convenience method for performing a web search using the
-    # Google Search tool.
-    # @param query [String] The search query.
-    # @return [LLM::Response] The response from the LLM provider.
-    def web_search(query:)
-      ResponseAdapter.adapt(complete(query, tools: [server_tools[:google_search]]), type: :web_search)
-    end
-
-    ##
     # @return [Symbol]
     #  Returns the providers user role
     def user_role
