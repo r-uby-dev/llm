@@ -1,10 +1,27 @@
 > Changelog <br>
 > [r.uby.dev](https://r.uby.dev) project
 
-This file covers the v22|v23|v24 series. <br> 
+This file covers the v22|v23|v24|v25 series. <br> 
 Older releases: see [changelog/](changelog/).
 
 ## What's next
+
+*No unreleased changes yet. Check back after the next release.*
+
+## v25.0.0
+
+Changes since `v24.0.0`.
+
+The server-side tool model is unified: `LLM::ServerTool`, a `Struct` outside
+the tool hierarchy, is gone, and a tool a provider runs is an ordinary
+`LLM::Tool` subclass built by `LLM::Tool.server(name)`.
+`LLM::Provider#server_tool` and `#server_tools` are replaced by `#tools`, and
+the `web_search` method of `LLM::OpenAI` and `LLM::Google` is removed in favour
+of a completion that carries the tool, `llm.tools(:web_search)` or
+`llm.tools(:google_search)`. The OpenAI, Google and DeepSeek adapters now send
+a provider-run tool as its type, `LLM::Function#server?` is new, and two
+`LLM.interrupt` fixes match an id with `==` rather than as a hash key and stop
+two turns that share an id from evicting each other.
 
 ### Breaking
 
