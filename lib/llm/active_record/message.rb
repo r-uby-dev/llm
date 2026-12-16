@@ -45,6 +45,24 @@ module LLM::ActiveRecord
     end
 
     ##
+    # @return [Boolean]
+    def system?
+      unwrap!.system?
+    end
+
+    ##
+    # @return [Boolean]
+    def user?
+      unwrap!.user?
+    end
+
+    ##
+    # @return [Boolean]
+    def assistant?
+      unwrap!.assistant?
+    end
+
+    ##
     # @return (see LLM::Message#tool_call?)
     def tool_call?
       unwrap!.tool_call?
