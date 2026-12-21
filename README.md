@@ -396,8 +396,8 @@ mcp = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
 
 ##
 # Let's go
-agent = LLM::Agent.new(llm, stream: $stdout)
-agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators", tools: mcp.tools
+agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
+agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators"
 ```
 
 ##### builtin_tools.rb
