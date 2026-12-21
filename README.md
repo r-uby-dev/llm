@@ -381,6 +381,25 @@ agent = LLM::Agent.new(llm, stream: $stdout)
 agent.talk "List my Floo apps and show the latest deploy for each one", tools: mcp.tools
 ```
 
+Or connect to a public zero-auth remote MCP server with no
+`headers` or API key required — for example,
+[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)
+exposes 12 read-only clinical calculator and public-health
+reference tools over Streamable HTTP (for educational lookup
+only; do not send personal health records):
+
+```ruby
+require "llm"
+
+llm = LLM.deepseek
+mcp = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
+
+##
+# Let's go
+agent = LLM::Agent.new(llm, stream: $stdout)
+agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators", tools: mcp.tools
+```
+
 ##### builtin_tools.rb
 
 <details>
