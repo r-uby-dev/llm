@@ -404,8 +404,8 @@ mcp = LLM::MCP.new(
 
 ##
 # Let's go
-agent = LLM::Agent.new(llm, stream: $stdout)
-agent.talk "Make a square image of a red bicycle in the rain and give me the link", tools: mcp.tools
+agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
+agent.talk "Make a square image of a red bicycle in the rain and give me the link"
 ```
 
 Or connect to a public zero-auth remote MCP server with no
