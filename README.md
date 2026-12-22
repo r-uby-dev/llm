@@ -381,6 +381,33 @@ agent = LLM::Agent.new(llm, stream: $stdout)
 agent.talk "List my Floo apps and show the latest deploy for each one", tools: mcp.tools
 ```
 
+Tools that take minutes need a longer read timeout than the
+default of 30 seconds. For example,
+[Magic Hour](https://docs.magichour.ai/integration/model-context-protocol)
+generates images, video and audio, and its wait tools block
+until a file is ready. Create a key on the
+[developer page](https://magichour.ai/developer) and set it as
+the `MAGIC_HOUR_API_KEY` environment variable. Generating
+spends Magic Hour credits:
+
+```ruby
+require "llm"
+
+llm = LLM.deepseek
+mcp = LLM::MCP.new(
+  http: {
+    url: "https://mcp.magichour.ai/?profile=core",
+    headers: {"Authorization" => "Bearer #{ENV['MAGIC_HOUR_API_KEY']}"}
+  },
+  timeout: 330
+)
+
+##
+# Let's go
+agent = LLM::Agent.new(llm, stream: $stdout)
+agent.talk "Make a square image of a red bicycle in the rain and give me the link", tools: mcp.tools
+```
+
 Or connect to a public zero-auth remote MCP server with no
 `headers` or API key required — for example,
 [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)
