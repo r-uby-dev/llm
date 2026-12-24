@@ -38,15 +38,6 @@ All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
 
 ## Install
 
-##### v17
-
-The v17 series requires Ruby 3.4 or later. <br>
-This version works with older rubies and dependencies (ie: json v2).
-
-```bash
-gem install llm.rb -v 17.0.1
-```
-
 ##### Latest (v25)
 
 v25 is the recommended release. <br>
