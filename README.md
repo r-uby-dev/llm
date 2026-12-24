@@ -2027,6 +2027,19 @@ I'm aware of at least one production Rails deployment at
 a large-ish company.
 </details>
 
+## Sponsors
+
+This project was a huge amount of work. It took over three years
+to get here, and it has been a passion project I poured countless
+hours into. It is not a profitable project. 
+
+If this project has been useful to you then I only ask that you 
+consider a donation to the people suffering in Gaza. You could be 
+their lifeline. There is no virtually no aid entering Gaza, and the 
+little aid that does enter is not enough. 
+
+* [Rahaf Jomah and her family (GoFundMe)](https://gofundme.com/f/support-rahafs-family-in-gazas-crisis/fb/)  
+* [Hiba’s Family (chuffed)](https://chuffed.org/project/178778help-hebas-family-survive-the-gaza-crisis)
 
 ## License
 
