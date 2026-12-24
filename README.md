@@ -460,6 +460,47 @@ agent.talk "what's happening on the ruby-lang bug tracker?"
 puts stream.string
 ```
 
+##### filter_tools.rb
+
+The [LLM::Tool.subclasses](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#subclasses-class_method), 
+[LLM::Tool.registry](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#registry-class_method) and 
+all other methods who return an array of tools are extended 
+by a module that includes an `only` method that lets you select 
+a subset of tools by name and an `except` method that lets you 
+exclude a subset of tools by name. These methods can also be
+chained. This feature is useful when you want to include or exclude 
+certain tools by name rather than by class - which is more verbose 
+and challenging to do. See 
+[LLM::Tool::Filter](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html) 
+to learn more:
+
+
+```ruby
+require "llm"
+require "llm/tools"
+
+##
+# MCP via healthvietnam.com
+# Select: all search tools
+mcp   = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
+tools = mcp.tools.only(/search_/)
+
+##
+# All registered tools
+# Select: all file tools except write-file
+tools = LLM::Tool
+          .subclasses
+          .only(/[a-zA-Z]+-file/)
+          .except("write-file")
+
+##
+# Ditto: all registered tools
+# Select: ls, mkdir, unix-pwd
+tools = LLM::Tool
+          .subclasses
+          .only("ls", "mkdir", "unix-pwd")
+```
+
 ##### server_tools.rb
 
 The 
