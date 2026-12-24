@@ -6,7 +6,33 @@ Older releases: see [changelog/](changelog/).
 
 ## What's next
 
-*No unreleased changes yet. Check back after the next release.*
+### LLM::Context
+
+* **context: a reply is stored under the assistant role** <br>
+  [`LLM::Context#talk`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#talk-instance_method)
+  pinned the reply it stored with `LLM::Message.role`, which returns the tool
+  role when the message it is given carries one, so an endpoint that replied
+  with `role: "tool"` and plain text wrote a tool-role message into the
+  conversation. The reply is built with the provider's assistant role now,
+  whatever role the endpoint names.
+
+* **context: a restored `tool` role survives only with a tool return** <br>
+  [`LLM::Context#deserialize`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#deserialize-instance_method)
+  restored a saved message under the tool role when the payload named it, so a
+  plain-text message a saved context held as `tool` came back under a role the
+  runtime reads tool returns from. A message that names the tool role and holds
+  no `LLM::Function::Return` is restored as the provider's assistant role now,
+  while one that holds a tool return keeps the tool role it was saved with.
+
+### ORM
+
+* **orm: add `#user?`, `#system?` and `#assistant?`** <br>
+  [`LLM::ActiveRecord::Message`](https://r.uby.dev/api-docs/llm.rb/LLM/ActiveRecord/Message.html)
+  returns true from `#user?`, `#system?` and `#assistant?` when a row holds a
+  message of that role, and each predicate delegates to the
+  [`LLM::Message`](https://r.uby.dev/api-docs/llm.rb/LLM/Message.html) that
+  `unwrap!` builds, the way `tool_call?` and `tool_return?` already do, so a
+  row of the derived view is filtered by role without being unwrapped first.
 
 ## v25.0.0
 
