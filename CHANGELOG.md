@@ -24,6 +24,17 @@ Older releases: see [changelog/](changelog/).
   no `LLM::Function::Return` is restored as the provider's assistant role now,
   while one that holds a tool return keeps the tool role it was saved with.
 
+### LLM::Tool
+
+* **tools: add `LLM::Tool::InternetAddress`** <br>
+  [`LLM::Tool::InternetAddress`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/InternetAddress.html)
+  (`internet-address`) returns a hash that holds the internet-facing `IP` address
+  of the machine an agent runs on and an `IsTor` boolean that tells whether that
+  address is a Tor exit node, as `check.torproject.org` reports both, so an agent
+  that reaches the internet through Tor can be told that it does. A response that
+  is not a `200` raises
+  [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html).
+
 ### ORM
 
 * **orm: add `#user?`, `#system?` and `#assistant?`** <br>
