@@ -39,9 +39,10 @@ class LLM::Tool
     def only(*names)
       tools = []
       each do |tool|
+        target = (Class === tool ? tool.name : tool.class.name).to_s
         names.each do |name|
-          matched = tool.name.to_s == name.to_s
-          matched |= Regexp === name && tool.name =~ name
+          matched = target == name.to_s
+          matched |= Regexp === name && target =~ name
           matched ? tools << tool : nil
         end
       end
@@ -64,9 +65,10 @@ class LLM::Tool
       tools = []
       each do |tool|
         matched = false
+        target = (Class === tool ? tool.name : tool.class.name).to_s
         names.each do |name|
-          matched |= tool.name.to_s == name.to_s
-          matched |= Regexp === name && tool.name =~ name
+          matched |= target == name.to_s
+          matched |= Regexp === name && target =~ name
         end
         matched ? nil : tools << tool
       end
