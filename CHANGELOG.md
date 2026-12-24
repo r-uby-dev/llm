@@ -35,6 +35,55 @@ Older releases: see [changelog/](changelog/).
   is not a `200` raises
   [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html).
 
+* **tools: add `LLM::Tool::Filter`** <br>
+  [`LLM::Tool::Filter`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html)
+  mixes `#only` and `#except` into an array of tools, so a toolset names the tools
+  it wants instead of spelling out their classes. `#only` returns the tools whose
+  name matches a name or a `Regexp`, and `#except` returns the tools whose name
+  does not. The tools come back in the order they were defined, and a select
+  returns an array that is itself extended with the module, so selects chain:
+  `LLM::Tool.subclasses.only(/-file/).except("write-file")`.
+
+* **tools: a tool list is extended with `LLM::Tool::Filter`** <br>
+  [`LLM::Tool.subclasses`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#subclasses-class_method)
+  and
+  [`LLM::Tool.registry`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#registry-class_method)
+  return an array extended with `LLM::Tool::Filter`, and so do the namespace
+  helpers
+  [`LLM::Tool.unix`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#unix-class_method),
+  [`LLM::Tool.git`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#git-class_method),
+  [`LLM::Tool.rubylang`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#rubylang-class_method)
+  and
+  [`LLM::Tool.freebsd`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#freebsd-class_method),
+  so the builtin tools are narrowed or trimmed by name without being mapped over
+  by hand.
+
+* **tools: `#only` and `#except` match an instance of a tool** <br>
+  [`LLM::Tool::Filter#only`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html#only-instance_method)
+  and
+  [`LLM::Tool::Filter#except`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html#except-instance_method)
+  compare the name of a tool's class when the array holds an instance rather than
+  a class, so a list of the tools an agent was given - which are instances - is
+  filtered by name the way a list of classes is.
+
+### LLM::MCP
+
+* **mcp: the tool list is extended with `LLM::Tool::Filter`** <br>
+  [`LLM::MCP#tools`](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html#tools-instance_method)
+  returns an array extended with
+  [`LLM::Tool::Filter`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html),
+  so the tools a server lists are narrowed with `#only` or trimmed with `#except`
+  before they are handed to an agent.
+
+### LLM::A2A
+
+* **a2a: the tool list is extended with `LLM::Tool::Filter`** <br>
+  [`LLM::A2A#skills`](https://r.uby.dev/api-docs/llm.rb/LLM/A2A.html#skills-instance_method)
+  (aliased as `#tools`) returns an array extended with
+  [`LLM::Tool::Filter`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html),
+  so the skills an agent card lists are narrowed with `#only` or trimmed with
+  `#except` before they are handed to an agent.
+
 ### ORM
 
 * **orm: add `#user?`, `#system?` and `#assistant?`** <br>
