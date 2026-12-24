@@ -41,7 +41,7 @@ class LLM::Context
       LLM::Context.validate_schema!(version: ctx["schema_version"])
       @id = ctx["id"] || @id
       @created_at = nil
-      [*ctx["messages"]].each { @messages << deserialize_message(_1, @messages) }
+      @messages.concat [*ctx["messages"]].map { deserialize_message(_1) }
       @compacted = !!ctx["compacted"]
       self
     end
@@ -60,21 +60,9 @@ class LLM::Context
     # own, and the agent looks for that mark rather than for a role or a
     # position when it refreshes the instructions in a restored
     # conversation.
-    #
-    # A tool-role message is kept only when it names the call it
-    # answers and that call is not already answered in the messages
-    # restored before it: a payload written before {LLM::Context#pin_role},
-    # or written by hand, must not resurrect a tool message with no
-    # call to answer, or the restored conversation is bricked from
-    # its next turn on. Anything else is stored as the assistant
-    # message it is. A call the history never recorded does not
-    # count against it - Gemini saves hold genuine tool returns
-    # whose calls appear nowhere in the history.
     # @param [Hash] payload
-    # @param [Array<LLM::Message>] prior_messages
-    #  The messages restored before this one
     # @return [LLM::Message]
-    def deserialize_message(payload, prior_messages = [])
+    def deserialize_message(payload)
       tool_calls = deserialize_tool_calls(payload["tools"])
       returns = deserialize_returns(payload["content"]) if returns.nil?
       usage = payload["usage"]
@@ -93,12 +81,8 @@ class LLM::Context
       }.compact
       content = returns.nil? ? deserialize_content(payload["content"]) : returns
       role = instructions ? payload["role"] : LLM::Message.role(llm, payload["role"], llm.user_role)
-      message = LLM::Message.new(role, content, extra)
-      if role == llm.tool_role.to_s && !restores_as_tool?(message, prior_messages)
-        LLM::Message.new(llm.assistant_role.to_s, content, extra)
-      else
-        message
-      end
+      role = llm.assistant_role.to_s if role == llm.tool_role.to_s && returns.nil?
+      LLM::Message.new(role, content, extra)
     end
 
     def deserialize_content(content)
