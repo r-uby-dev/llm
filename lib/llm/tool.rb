@@ -39,6 +39,7 @@ class LLM::Tool
   UNDEFINED = ::Object.new.freeze
   private_constant :UNDEFINED
 
+  require_relative "tool/filter"
   require_relative "tool/param"
   extend LLM::Tool::Param
   extend LLM::Function::Registry
@@ -54,11 +55,17 @@ class LLM::Tool
   end
 
   ##
+  # @return [Array<Class<LLM::Tool>>]
+  def self.subclasses
+    super.reject { _1.abstract? || _1.dynamic? }.extend(Filter)
+  end
+
+  ##
   # Returns all BSD-related tools
   # @return [Array<Class<LLM::Tool::FreeBSD>>]
   def self.freebsd
     require_relative "tools/freebsd" unless defined?(LLM::Tool::FreeBSD)
-    LLM::Tool::FreeBSD.subclasses
+    LLM::Tool::FreeBSD.subclasses.extend(Filter)
   end
 
   ##
@@ -66,7 +73,7 @@ class LLM::Tool
   # @return [LLM::Tool<LLM::Tool::Git>]
   def self.git
     require_relative "tools/git" unless defined?(LLM::Tool::Git)
-    LLM::Tool::Git.subclasses
+    LLM::Tool::Git.subclasses.extend(Filter)
   end
 
   ##
@@ -74,7 +81,7 @@ class LLM::Tool
   # @return [Array<Class<LLM::Tool::RubyLang>>]
   def self.rubylang
     require_relative "tools/ruby-lang" unless defined?(LLM::Tool::RubyLang)
-    LLM::Tool::RubyLang.subclasses
+    LLM::Tool::RubyLang.subclasses.extend(Filter)
   end
 
   ##
@@ -82,7 +89,7 @@ class LLM::Tool
   # @return [Array<Class<LLM::Tool::Unix>>]
   def self.unix
     require_relative "tools/unix" unless defined?(LLM::Tool::Unix)
-    LLM::Tool::Unix.subclasses
+    LLM::Tool::Unix.subclasses.extend(Filter)
   end
 
   ##
@@ -116,12 +123,6 @@ class LLM::Tool
     lock do
       function.tap { _1.params(p, &) }
     end
-  end
-
-  ##
-  # @return [Array<Class<LLM::Tool>>]
-  def self.subclasses
-    super.reject { _1.abstract? || _1.dynamic? }
   end
 
   ##
@@ -381,7 +382,7 @@ class LLM::Tool
   # Returns all registered tool classes with definitions.
   # @return [Array<Class<LLM::Tool>>]
   def self.registry
-    super.select(&:name).reject(&:abstract?)
+    super.select(&:name).reject(&:abstract?).extend(Filter)
   end
 
   ##
