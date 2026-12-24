@@ -2035,7 +2035,7 @@ hours into. It is not a profitable project.
 
 If this project has been useful to you then I only ask that you 
 consider a donation to the people suffering in Gaza. You could be 
-their lifeline. There is no virtually no aid entering Gaza, and the 
+their lifeline. There is virtually no aid entering Gaza, and the 
 little aid that does enter is not enough. 
 
 * [Rahaf Jomah and her family (GoFundMe)](https://gofundme.com/f/support-rahafs-family-in-gazas-crisis/fb/)  
