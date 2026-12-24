@@ -12,15 +12,14 @@ class LLM::Tool
   # node).
   class InternetAddress < self
     name "internet-address"
-    description "returns the Internet Protocol (IP) address of this machine"
+    description "shows the IP address of this machine"
 
     ##
     # @return [{IsTor: Boolean, IP: String}]
     def call
-      res = http.request Net::HTTP::Get.new("/api/ip")
-      case res
-      when Net::HTTPOK then JSON.parse(res.body)
-      else raise(LLM::Error, "unexpected response (#{res.class})")
+      case resp
+      when Net::HTTPOK then JSON.parse(resp.body)
+      else raise(LLM::Error, "unexpected response (#{resp.class})")
       end
     end
 
@@ -34,6 +33,12 @@ class LLM::Tool
         http.use_ssl = true
         http
       end
+    end
+
+    ##
+    # @return [Net::HTTPResponse]
+    def resp
+      @resp ||= http.request Net::HTTP::Get.new("/api/ip")
     end
   end
 end
