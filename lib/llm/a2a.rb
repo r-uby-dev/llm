@@ -156,7 +156,7 @@ class LLM::A2A
   # as the result.
   # @return [Array<Class<LLM::Tool>>]
   def skills
-    @skills ||= card.skills.map { LLM::Tool.a2a(self, _1) }
+    @skills ||= card.skills.map { LLM::Tool.a2a(self, _1) }.extend(LLM::Tool::Filter)
   end
   alias_method :tools, :skills
 

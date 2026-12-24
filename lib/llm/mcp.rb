@@ -146,7 +146,7 @@ class LLM::MCP
   # @return [Array<Class<LLM::Tool>>]
   def tools
     res = with_session { call(transport, "tools/list") }
-    res["tools"].map { LLM::Tool.mcp(self, _1) }
+    res["tools"].map { LLM::Tool.mcp(self, _1) }.extend(LLM::Tool::Filter)
   end
 
   ##
