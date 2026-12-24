@@ -802,7 +802,7 @@ module LLM
     # @return [LLM::Message]
     def pin_role(message)
       LLM::Message.new(
-        LLM::Message.role(@llm, message.role),
+        @llm.assistant_role.to_s,
         message.content,
         message.extra
       )

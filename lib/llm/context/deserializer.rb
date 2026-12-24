@@ -81,6 +81,7 @@ class LLM::Context
       }.compact
       content = returns.nil? ? deserialize_content(payload["content"]) : returns
       role = instructions ? payload["role"] : LLM::Message.role(llm, payload["role"], llm.user_role)
+      role = llm.assistant_role.to_s if role == llm.tool_role.to_s && returns.nil?
       LLM::Message.new(role, content, extra)
     end
 
