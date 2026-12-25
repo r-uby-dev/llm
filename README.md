@@ -418,6 +418,26 @@ agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators"
 ```
 
+A zero-auth server can also be the read-only half of a paid
+one. [MartLLM](https://martllm.com/docs/mcp?ref=agent:r-uby-llm)
+sells image, video, music and speech models, and its public
+server only looks things up: `list_models`, `get_model` and
+`quote` find a model, show the options its requests take and
+price a request without making anything or spending, so an
+agent can compare models before anyone pays:
+
+```ruby
+require "llm"
+
+llm = LLM.deepseek
+mcp = LLM::MCP.http(url: "https://api.martllm.com/mcp/public")
+
+##
+# Let's go
+agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
+agent.talk "Which Kling video models are there, and what does a 5 second 720p clip cost on each?"
+```
+
 ##### builtin_tools.rb
 
 <details>
