@@ -83,6 +83,17 @@ RSpec.describe LLM::Registry do
     end
   end
 
+  context "when given trustedrouter" do
+    let(:provider) { :trustedrouter }
+
+    include_examples "model exists", "deepseek/deepseek-v4-flash"
+
+    it "includes the default model" do
+      model = LLM.trustedrouter(key: "TOKEN").default_model
+      expect(registry.limit(model:).context).to be_a(Integer)
+    end
+  end
+
   context "when given alibaba" do
     let(:provider) { :alibaba }
 

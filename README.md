@@ -15,7 +15,7 @@
 > An agentic runtime for system programmers - in Ruby.
 
 The runtime supports concurrent and parallel tool execution.  
-13+ providers.  
+14+ providers.  
 
 Parallel execution is provided by Ractor, and the
 fork system call.  
@@ -94,7 +94,7 @@ The environment variable
 `$DEEPSEEK_API_KEY` is assumed to have been set and reference
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
-deepseek for any of the other 12 providers as well
+deepseek for any of the other 13 providers as well
 (eg: `llm = LLM.openai`):
 
 ```ruby
@@ -1821,6 +1821,7 @@ every other provider defaults to chat completions.
 * **Moonshot (Kimi)** (`LLM.moonshot`)
 * **Hanzo** (`LLM.hanzo`)
 * **OpenRouter** (`LLM.openrouter`)
+* **TrustedRouter** (`LLM.trustedrouter`)
 * **Alibaba (Qwen3)** (`LLM.alibaba`, also `LLM.aliyun`)
 * **Mistral** (`LLM.mistral`)
 * **Ollama** (`LLM.ollama`)
@@ -1845,6 +1846,7 @@ llm = LLM.xai
 llm = LLM.zai
 llm = LLM.moonshot
 llm = LLM.openrouter
+llm = LLM.trustedrouter
 llm = LLM.alibaba  # also: LLM.aliyun
 llm = LLM.mistral
 ```
@@ -1867,6 +1869,7 @@ llm = LLM.xai(key: ENV["XAI_API_KEY"])
 llm = LLM.zai(key: ENV["ZHIPU_API_KEY"])
 llm = LLM.moonshot(key: ENV["MOONSHOT_API_KEY"])
 llm = LLM.openrouter(key: ENV["OPENROUTER_API_KEY"])
+llm = LLM.trustedrouter(key: ENV["TRUSTEDROUTER_API_KEY"])
 llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"]) # also: LLM.aliyun
 llm = LLM.mistral(key: ENV["MISTRAL_API_KEY"])
 ```
