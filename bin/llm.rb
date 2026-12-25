@@ -146,7 +146,8 @@ def update_data
                    xai
                    zai deepseek
                    deepinfra mistral
-                   alibaba openrouter].to_h { [_1, _1] }
+                   alibaba openrouter
+                   trustedrouter].to_h { [_1, _1] }
     providers["moonshot"] = "moonshotai"
     parent = File.join(__dir__, "..", "data")
     providers.each do |target, source|

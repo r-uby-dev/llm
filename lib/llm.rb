@@ -473,6 +473,19 @@ module LLM
   end
 
   ##
+  # @param key (see LLM::TrustedRouter#initialize)
+  # @param host (see LLM::TrustedRouter#initialize)
+  # @return (see LLM::TrustedRouter#initialize)
+  def trustedrouter(key: UNDEFINED, **)
+    lock(:require) { require_relative "llm/providers/trustedrouter" unless defined?(LLM::TrustedRouter) }
+    if key == UNDEFINED
+      LLM::TrustedRouter.new(key: key(name: __method__), **)
+    else
+      LLM::TrustedRouter.new(key:, **)
+    end
+  end
+
+  ##
   # @param key (see LLM::Alibaba#initialize)
   # @param host (see LLM::Alibaba#initialize)
   # @return (see LLM::Alibaba#initialize)
