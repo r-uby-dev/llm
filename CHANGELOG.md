@@ -94,6 +94,21 @@ Older releases: see [changelog/](changelog/).
   `unwrap!` builds, the way `tool_call?` and `tool_return?` already do, so a
   row of the derived view is filtered by role without being unwrapped first.
 
+### LLM::TrustedRouter
+
+* **providers: add the TrustedRouter provider** <br>
+  [`LLM::TrustedRouter`](https://r.uby.dev/api-docs/llm.rb/LLM/TrustedRouter.html)
+  talks to TrustedRouter through its OpenAI-compatible API, and
+  [`LLM.trustedrouter`](https://r.uby.dev/api-docs/llm.rb/LLM.html#trustedrouter-class_method)
+  builds one. It subclasses `LLM::OpenAI` with the host
+  `api.trustedrouter.com` and the base path `/v1`, takes its key from
+  `TRUSTEDROUTER_API_KEY` when none is given, and returns
+  `trustedrouter/auto` from `#default_model` and
+  `openai/text-embedding-3-small` from `#embed`. The endpoints it
+  does not speak - `#files`, `#images`, `#audio`, `#moderations` and
+  `#vector_stores` - raise `NotImplementedError`, and its model metadata
+  ships in `data/trustedrouter.json` for the registry.
+
 ## v25.0.0
 
 Changes since `v24.0.0`.
