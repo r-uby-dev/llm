@@ -91,45 +91,6 @@ def fatal(ex)
   exit 1
 end
 
-def update_data
-  ##
-  # Requirements
-  require "net/http"
-  require "json"
-
-  ##
-  # Build the client
-  client = Net::HTTP.new "models.dev", 443
-  client.use_ssl = true
-
-  ##
-  # Fire request
-  req = Net::HTTP::Get.new("/api.json")
-  res = client.request(req)
-  case res
-  when Net::HTTPOK
-    models = JSON.parse(res.body)
-    providers = %w[openai google
-                   xai
-                   zai deepseek
-                   deepinfra mistral
-                   alibaba openrouter
-                   trustedrouter].to_h { [_1, _1] }
-    providers["moonshot"] = "moonshotai"
-    parent = File.join(__dir__, "..", "data")
-    providers.each do |target, source|
-      File.binwrite File.join(parent, "#{target}.json"),
-                    JSON.pretty_generate(models[source])
-      print "ok: ", File.join(File.basename(parent), "#{target}.json"), "\n"
-    end
-  else
-    raise RuntimeError, "bad response (#{res.class})"
-    exit 1
-  end
-rescue => ex
-  fatal(ex)
-end
-
 ##
 # @param [String] name
 #  The script name
@@ -156,7 +117,7 @@ def main(argv)
   when "eval"
     spawn("llm-eval", argv[1..])
   when "update-data", "models.dev:download"
-    return update_data
+    spawn("update-data", argv[1..])
   when "-h", "--help"
     help
     exit 0

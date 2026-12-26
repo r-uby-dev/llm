@@ -1,0 +1,84 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "llm"
+require "net/http"
+require "json"
+
+##
+# Variables
+HOST = "models.dev"
+PATH = "/api.json"
+DATA = File.join(__dir__, "..", "data")
+PROVIDERS = {
+  "openai" => "openai",
+  "google" => "google",
+  "xai" => "xai",
+  "zai" => "zai",
+  "deepseek" => "deepseek",
+  "deepinfra" => "deepinfra",
+  "mistral" => "mistral",
+  "alibaba" => "alibaba",
+  "openrouter" => "openrouter",
+  "trustedrouter" => "trustedrouter",
+  "moonshot" => "moonshotai"
+}.freeze
+
+##
+# Ask models.dev for everything it has
+def fetch
+  client = Net::HTTP.new(HOST, 443)
+  client.use_ssl = true
+  res = client.request(Net::HTTP::Get.new(PATH))
+  unless Net::HTTPOK === res
+    raise RuntimeError, "bad response (#{res.class})"
+  end
+  JSON.parse(res.body)
+end
+
+##
+# One file per provider
+def write(models)
+  PROVIDERS.each do |target, source|
+    path = File.join(DATA, "#{target}.json")
+    File.binwrite(path, JSON.pretty_generate(models[source]))
+    print "ok: ", File.join(File.basename(DATA), "#{target}.json"), "\n"
+  end
+end
+
+def usage
+  warn "usage: llm.rb update-data [options]"         \
+       "Downloads the models.dev metadata and "      \
+       "writes the registry that ships with llm.rb " \
+       "into #{File.basename(DATA)}/."
+end
+
+def crash(ex)
+  abort <<~ERROR
+  #{LLM::Paint[ex.class.to_s, :red, :bold]}
+  #{ex.message}
+  #{ex.backtrace.take(7).join("\n")}
+  ERROR
+end
+
+##
+# C-style main
+def main(argv)
+  case argv.first
+  when "-h", "--help"
+    usage
+  when nil
+    write(fetch)
+  else
+    usage
+    exit 1
+  end
+end
+
+begin
+  main(ARGV.dup)
+rescue SystemExit
+  raise $!
+rescue
+  crash($!)
+end
