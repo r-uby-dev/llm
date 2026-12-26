@@ -8,965 +8,6 @@
   "name": "Alibaba",
   "doc": "https://www.alibabacloud.com/help/en/model-studio/models",
   "models": {
-    "qwen3-omni-flash": {
-      "id": "qwen3-omni-flash",
-      "name": "Qwen3-Omni Flash",
-      "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
-      "family": "qwen-omni-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
-      "tool_call": true,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2025-09-15",
-      "last_updated": "2025-09-15",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 65536,
-        "output": 16384
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.43,
-        "output": 1.66,
-        "input_audio": 3.81,
-        "output_audio": 15.11
-      }
-    },
-    "qwen-plus": {
-      "id": "qwen-plus",
-      "name": "Qwen Plus",
-      "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
-      "family": "qwen-plus",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2024-01-25",
-      "last_updated": "2025-09-11",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 32768
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.4,
-        "output": 1.2,
-        "reasoning": 4,
-        "cache_read": 0.08,
-        "cache_write": 0.5,
-        "tiers": [
-          {
-            "input": 1.2,
-            "output": 3.6,
-            "reasoning": 12,
-            "cache_read": 0.24,
-            "cache_write": 1.5,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ],
-        "context_over_200k": {
-          "input": 1.2,
-          "output": 3.6,
-          "reasoning": 12,
-          "cache_read": 0.24,
-          "cache_write": 1.5
-        }
-      }
-    },
-    "qwen-plus-character": {
-      "id": "qwen-plus-character",
-      "name": "Qwen Plus Character",
-      "description": "Qwen role-playing model for character chat with consistent personas and empathetic dialogue",
-      "family": "qwen-plus",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": false,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-01-30",
-      "last_updated": "2026-01-30",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 131072,
-        "output": 32768
-      },
-      "cost": {
-        "input": 0.5,
-        "output": 1.4,
-        "cache_read": 0.1
-      }
-    },
-    "kimi-k3": {
-      "id": "kimi-k3",
-      "name": "Kimi K3",
-      "description": "Multimodal Kimi model with 1M context and always-on thinking for long-horizon agent work",
-      "family": "kimi",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-07-16",
-      "last_updated": "2026-07-16",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "cost": {
-        "input": 3,
-        "output": 15,
-        "cache_read": 0.3
-      },
-      "canonical_model_id": "moonshotai/kimi-k3"
-    },
-    "qwen-mt-plus": {
-      "id": "qwen-mt-plus",
-      "name": "Qwen-MT Plus",
-      "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
-      "family": "qwen-mt-plus",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2025-01",
-      "last_updated": "2025-01",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 16384,
-        "output": 8192
-      },
-      "cost": {
-        "input": 2.46,
-        "output": 7.37
-      }
-    },
-    "qwen3.7-max": {
-      "id": "qwen3.7-max",
-      "name": "Qwen3.7 Max",
-      "description": "Qwen frontier model tuned for agent frameworks, coding assistants, and long tasks",
-      "family": "qwen-max",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-05-21",
-      "last_updated": "2026-05-21",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 2.5,
-        "output": 7.5,
-        "cache_read": 0.5,
-        "cache_write": 3.125
-      }
-    },
-    "qwen3.6-plus": {
-      "id": "qwen3.6-plus",
-      "name": "Qwen3.6 Plus",
-      "description": "Earlier Qwen multimodal workhorse for million-token agent and document tasks",
-      "family": "qwen-plus",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-04-02",
-      "last_updated": "2026-04-02",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0.5,
-        "output": 3,
-        "cache_read": 0.05,
-        "cache_write": 0.625,
-        "tiers": [
-          {
-            "input": 2,
-            "output": 6,
-            "cache_read": 0.2,
-            "cache_write": 2.5,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ],
-        "context_over_200k": {
-          "input": 2,
-          "output": 6,
-          "cache_read": 0.2,
-          "cache_write": 2.5
-        }
-      }
-    },
-    "qwen3.8-flash": {
-      "id": "qwen3.8-flash",
-      "name": "Qwen3.8 Flash",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "xhigh"
-          ]
-        },
-        {
-          "type": "budget_tokens",
-          "max": 262144
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-26",
-      "last_updated": "2026-08-26",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.15,
-        "output": 0.47,
-        "cache_read": 0.016,
-        "cache_write": 0.2
-      },
-      "canonical_model_id": "alibaba/qwen3.8-flash"
-    },
-    "qwen-max": {
-      "id": "qwen-max",
-      "name": "Qwen Max",
-      "description": "Flagship Qwen model for complex reasoning, coding, and agentic workflows",
-      "family": "qwen-max",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2024-04-03",
-      "last_updated": "2025-01-25",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 32768,
-        "output": 8192
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 1.6,
-        "output": 6.4,
-        "cache_read": 0.32
-      }
-    },
-    "qwen-flash": {
-      "id": "qwen-flash",
-      "name": "Qwen Flash",
-      "description": "Efficient Qwen model for fast chat, extraction, and high-volume workloads",
-      "family": "qwen-flash",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2025-07-28",
-      "last_updated": "2025-07-28",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 32768
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.05,
-        "output": 0.4,
-        "cache_read": 0.01,
-        "cache_write": 0.0625,
-        "tiers": [
-          {
-            "input": 0.25,
-            "output": 2,
-            "cache_read": 0.05,
-            "cache_write": 0.3125,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ],
-        "context_over_200k": {
-          "input": 0.25,
-          "output": 2,
-          "cache_read": 0.05,
-          "cache_write": 0.3125
-        }
-      }
-    },
-    "deepseek-v4-flash-0731": {
-      "id": "deepseek-v4-flash-0731",
-      "name": "DeepSeek V4 Flash 0731",
-      "description": "Official DeepSeek V4 Flash release with enhanced agentic capabilities and integrated DSpark speculative decoding",
-      "family": "deepseek-flash",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "knowledge": "2025-05",
-      "release_date": "2026-07-31",
-      "last_updated": "2026-07-31",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1000000,
-        "output": 393216
-      },
-      "cost": {
-        "input": 0.44,
-        "output": 1.32,
-        "cache_read": 0.044
-      },
-      "canonical_model_id": "deepseek/deepseek-v4-flash-0731"
-    },
-    "qwen3-coder-flash": {
-      "id": "qwen3-coder-flash",
-      "name": "Qwen3 Coder Flash",
-      "description": "Qwen coding model for software agents, repository edits, and code reasoning",
-      "family": "qwen-coder-flash",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2025-07-28",
-      "last_updated": "2025-07-28",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 65536
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.3,
-        "output": 1.5,
-        "cache_read": 0.06,
-        "cache_write": 0.375,
-        "tiers": [
-          {
-            "input": 0.5,
-            "output": 2.5,
-            "cache_read": 0.1,
-            "cache_write": 0.625,
-            "tier": {
-              "type": "context",
-              "size": 32000
-            }
-          },
-          {
-            "input": 0.8,
-            "output": 4,
-            "cache_read": 0.16,
-            "cache_write": 1,
-            "tier": {
-              "type": "context",
-              "size": 128000
-            }
-          },
-          {
-            "input": 1.6,
-            "output": 9.6,
-            "cache_read": 0.32,
-            "cache_write": 2,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ]
-      }
-    },
-    "qwen3.5-27b": {
-      "id": "qwen3.5-27b",
-      "name": "Qwen3.5 27B",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-02-23",
-      "last_updated": "2026-02-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.3,
-        "output": 2.4
-      }
-    },
-    "qwen-mt-lite": {
-      "id": "qwen-mt-lite",
-      "name": "Qwen-MT Lite",
-      "description": "Lightweight translation model across 32 languages for real-time, low-cost use",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": true,
-      "release_date": "2025-11-19",
-      "last_updated": "2025-11-19",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 16384,
-        "output": 8192
-      },
-      "cost": {
-        "input": 0.12,
-        "output": 0.36
-      }
-    },
-    "qwen3-vl-30b-a3b": {
-      "id": "qwen3-vl-30b-a3b",
-      "name": "Qwen3-VL 30B-A3B",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen-vl",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "temperature": true,
-      "release_date": "2025-04",
-      "last_updated": "2025-04",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 131072,
-        "output": 32768
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.2,
-        "output": 0.8,
-        "reasoning": 2.4
-      }
-    },
-    "qwen3-asr-flash": {
-      "id": "qwen3-asr-flash",
-      "type": "transcription",
-      "name": "Qwen3-ASR Flash",
-      "description": "Speech transcription model for accurate audio-to-text and captioning workflows",
-      "family": "qwen-asr-flash",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": false,
-      "knowledge": "2024-04",
-      "release_date": "2025-09-08",
-      "last_updated": "2025-09-08",
-      "modalities": {
-        "input": [
-          "audio"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 53248,
-        "output": 4096
-      },
-      "status": "deprecated"
-    },
-    "qwen3.5-35b-a3b": {
-      "id": "qwen3.5-35b-a3b",
-      "name": "Qwen3.5 35B-A3B",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-02-23",
-      "last_updated": "2026-02-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.25,
-        "output": 2
-      }
-    },
-    "glm-5.3-prime": {
-      "id": "glm-5.3-prime",
-      "name": "GLM-5.3 Prime",
-      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
-      "family": "glm",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "temperature": true,
-      "release_date": "2026-08-14",
-      "last_updated": "2026-08-14",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 2.8,
-        "output": 8.8,
-        "cache_read": 0.56
-      },
-      "canonical_model_id": "zhipuai/glm-5.3"
-    },
-    "kimi-k3.1-pro-prime": {
-      "id": "kimi-k3.1-pro-prime",
-      "name": "Kimi K3.1 Pro Prime",
-      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
-      "family": "kimi-pro",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "cost": {
-        "input": 4,
-        "output": 20,
-        "cache_read": 0.2
-      },
-      "canonical_model_id": "moonshotai/kimi-k3.1-pro"
-    },
-    "qwen3.6-flash": {
-      "id": "qwen3.6-flash",
-      "name": "Qwen3.6 Flash",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-04-27",
-      "last_updated": "2026-04-27",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0.25,
-        "output": 1.5,
-        "cache_read": 0.025,
-        "cache_write": 0.3125,
-        "tiers": [
-          {
-            "input": 1,
-            "output": 4,
-            "cache_read": 0.1,
-            "cache_write": 1.25,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ],
-        "context_over_200k": {
-          "input": 1,
-          "output": 4,
-          "cache_read": 0.1,
-          "cache_write": 1.25
-        }
-      }
-    },
-    "kimi-k3.1-pro": {
-      "id": "kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
-      "family": "kimi-pro",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "release_date": "2026-10-23",
-      "last_updated": "2026-10-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 1048576
-      },
-      "cost": {
-        "input": 2,
-        "output": 10,
-        "cache_read": 0.2
-      },
-      "canonical_model_id": "moonshotai/kimi-k3.1-pro"
-    },
     "qwen3.7-flash": {
       "id": "qwen3.7-flash",
       "name": "Qwen3.7 Flash",
@@ -1037,6 +78,162 @@
       },
       "canonical_model_id": "alibaba/qwen3.7-flash"
     },
+    "qwen-flash": {
+      "id": "qwen-flash",
+      "name": "Qwen Flash",
+      "description": "Efficient Qwen model for fast chat, extraction, and high-volume workloads",
+      "family": "qwen-flash",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2025-07-28",
+      "last_updated": "2025-07-28",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 32768
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.05,
+        "output": 0.4,
+        "cache_read": 0.01,
+        "cache_write": 0.0625,
+        "tiers": [
+          {
+            "input": 0.25,
+            "output": 2,
+            "cache_read": 0.05,
+            "cache_write": 0.3125,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.25,
+          "output": 2,
+          "cache_read": 0.05,
+          "cache_write": 0.3125
+        }
+      }
+    },
+    "qwen4-35b-a3b": {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B-A3B",
+      "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
+      "family": "qwen",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "high",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 1,
+          "max": 262144
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-12-04",
+      "last_updated": "2026-12-04",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "input": 991808,
+        "output": 262144
+      },
+      "cost": {
+        "input": 0.06,
+        "output": 0.36,
+        "cache_read": 0.003,
+        "cache_write": 0.075
+      },
+      "canonical_model_id": "alibaba/qwen4-35b-a3b"
+    },
+    "qwen3.5-27b": {
+      "id": "qwen3.5-27b",
+      "name": "Qwen3.5 27B",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-02-23",
+      "last_updated": "2026-02-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.3,
+        "output": 2.4
+      }
+    },
     "qwen-mt-flash": {
       "id": "qwen-mt-flash",
       "name": "Qwen-MT Flash",
@@ -1064,6 +261,496 @@
         "input": 0.16,
         "output": 0.49
       }
+    },
+    "qwen3-asr-flash": {
+      "id": "qwen3-asr-flash",
+      "type": "transcription",
+      "name": "Qwen3-ASR Flash",
+      "description": "Speech transcription model for accurate audio-to-text and captioning workflows",
+      "family": "qwen-asr-flash",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": false,
+      "knowledge": "2024-04",
+      "release_date": "2025-09-08",
+      "last_updated": "2025-09-08",
+      "modalities": {
+        "input": [
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 53248,
+        "output": 4096
+      },
+      "status": "deprecated"
+    },
+    "deepseek-v4-flash-0731": {
+      "id": "deepseek-v4-flash-0731",
+      "name": "DeepSeek V4 Flash 0731",
+      "description": "Official DeepSeek V4 Flash release with enhanced agentic capabilities and integrated DSpark speculative decoding",
+      "family": "deepseek-flash",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-05",
+      "release_date": "2026-07-31",
+      "last_updated": "2026-07-31",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.44,
+        "output": 1.32,
+        "cache_read": 0.044
+      },
+      "canonical_model_id": "deepseek/deepseek-v4-flash-0731"
+    },
+    "qwen-vl-ocr": {
+      "id": "qwen-vl-ocr",
+      "name": "Qwen-VL OCR",
+      "description": "OCR model for extracting structured text from documents and screenshots",
+      "family": "qwen-vl",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2024-10-28",
+      "last_updated": "2025-04-13",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 38192,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0.07,
+        "output": 0.16
+      }
+    },
+    "qwen3.5-122b-a10b": {
+      "id": "qwen3.5-122b-a10b",
+      "name": "Qwen3.5 122B-A10B",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-02-23",
+      "last_updated": "2026-02-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.4,
+        "output": 3.2
+      }
+    },
+    "qwen3-coder-flash": {
+      "id": "qwen3-coder-flash",
+      "name": "Qwen3 Coder Flash",
+      "description": "Qwen coding model for software agents, repository edits, and code reasoning",
+      "family": "qwen-coder-flash",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2025-07-28",
+      "last_updated": "2025-07-28",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.3,
+        "output": 1.5,
+        "cache_read": 0.06,
+        "cache_write": 0.375,
+        "tiers": [
+          {
+            "input": 0.5,
+            "output": 2.5,
+            "cache_read": 0.1,
+            "cache_write": 0.625,
+            "tier": {
+              "type": "context",
+              "size": 32000
+            }
+          },
+          {
+            "input": 0.8,
+            "output": 4,
+            "cache_read": 0.16,
+            "cache_write": 1,
+            "tier": {
+              "type": "context",
+              "size": 128000
+            }
+          },
+          {
+            "input": 1.6,
+            "output": 9.6,
+            "cache_read": 0.32,
+            "cache_write": 2,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ]
+      }
+    },
+    "qwen-mt-plus": {
+      "id": "qwen-mt-plus",
+      "name": "Qwen-MT Plus",
+      "description": "Translation model for multilingual conversion, localization, and cross-language workflows",
+      "family": "qwen-mt-plus",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2025-01",
+      "last_updated": "2025-01",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 16384,
+        "output": 8192
+      },
+      "cost": {
+        "input": 2.46,
+        "output": 7.37
+      }
+    },
+    "glm-5.4": {
+      "id": "glm-5.4",
+      "name": "GLM-5.4",
+      "description": "Multimodal GLM flagship model for coding, agents, and complex project delivery",
+      "family": "glm",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-11-23",
+      "last_updated": "2026-11-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.28
+      },
+      "canonical_model_id": "zhipuai/glm-5.4"
+    },
+    "qwen-plus-character": {
+      "id": "qwen-plus-character",
+      "name": "Qwen Plus Character",
+      "description": "Qwen role-playing model for character chat with consistent personas and empathetic dialogue",
+      "family": "qwen-plus",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": false,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-01-30",
+      "last_updated": "2026-01-30",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      },
+      "cost": {
+        "input": 0.5,
+        "output": 1.4,
+        "cache_read": 0.1
+      }
+    },
+    "qwen3-omni-flash": {
+      "id": "qwen3-omni-flash",
+      "name": "Qwen3-Omni Flash",
+      "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
+      "family": "qwen-omni-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
+      "tool_call": true,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2025-09-15",
+      "last_updated": "2025-09-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 65536,
+        "output": 16384
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.43,
+        "output": 1.66,
+        "input_audio": 3.81,
+        "output_audio": 15.11
+      }
+    },
+    "glm-5.3-prime": {
+      "id": "glm-5.3-prime",
+      "name": "GLM-5.3 Prime",
+      "description": "Flagship GLM model for long-horizon coding, agents, and complex project delivery",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-14",
+      "last_updated": "2026-08-14",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 2.8,
+        "output": 8.8,
+        "cache_read": 0.56
+      },
+      "canonical_model_id": "zhipuai/glm-5.3"
+    },
+    "qwen-plus-character-ja": {
+      "id": "qwen-plus-character-ja",
+      "name": "Qwen Plus Character (Japanese)",
+      "description": "Qwen role-playing model for Japanese character chat with persona instruction following, topic advancement, and empathetic listening",
+      "family": "qwen-plus",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2024-01",
+      "last_updated": "2024-01",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 8192,
+        "output": 512
+      },
+      "cost": {
+        "input": 0.5,
+        "output": 1.4,
+        "cache_read": 0.1
+      }
+    },
+    "kimi-k3": {
+      "id": "kimi-k3",
+      "name": "Kimi K3",
+      "description": "Multimodal Kimi model with 1M context and always-on thinking for long-horizon agent work",
+      "family": "kimi",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-07-16",
+      "last_updated": "2026-07-16",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
+      },
+      "cost": {
+        "input": 3,
+        "output": 15,
+        "cache_read": 0.3,
+        "cache_write": 3
+      },
+      "canonical_model_id": "moonshotai/kimi-k3"
     },
     "qwen4-max": {
       "id": "qwen4-max",
@@ -1113,17 +800,618 @@
         "output": 262144
       },
       "cost": {
-        "input": 1.5,
-        "output": 4.5,
-        "cache_read": 0.075,
-        "cache_write": 1.875
+        "input": 1.413,
+        "output": 4.24,
+        "cache_read": 0.071,
+        "cache_write": 1.767
       },
       "canonical_model_id": "alibaba/qwen4-max"
     },
-    "qwen3.5-397b-a17b": {
-      "id": "qwen3.5-397b-a17b",
-      "name": "Qwen3.5 397B-A17B",
-      "description": "Large open Qwen multimodal MoE for visual agents and long technical tasks",
+    "glm-5.2": {
+      "id": "glm-5.2",
+      "name": "GLM-5.2",
+      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-16",
+      "last_updated": "2026-06-16",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.28,
+        "cache_write": 0
+      },
+      "canonical_model_id": "zhipuai/glm-5.2"
+    },
+    "deepseek-v4.1-flash-1214": {
+      "id": "deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "description": "December 14 update of DeepSeek V4.1 Flash with improved long-horizon agentic tasks, computer use, and project building",
+      "family": "deepseek-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2025-05",
+      "release_date": "2026-12-14",
+      "last_updated": "2026-12-14",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 393216
+      },
+      "cost": {
+        "input": 0.3,
+        "output": 1.2,
+        "cache_read": 0.006
+      },
+      "canonical_model_id": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "qwen3.8-omni-flash": {
+      "id": "qwen3.8-omni-flash",
+      "name": "Qwen3.8 Omni Flash",
+      "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
+      "family": "qwen-omni-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "none",
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-09-17",
+      "last_updated": "2026-09-17",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.15,
+        "output": 0.47,
+        "cache_read": 0.016
+      },
+      "canonical_model_id": "alibaba/qwen3.8-omni-flash"
+    },
+    "qwen-plus": {
+      "id": "qwen-plus",
+      "name": "Qwen Plus",
+      "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
+      "family": "qwen-plus",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "knowledge": "2024-04",
+      "release_date": "2024-01-25",
+      "last_updated": "2025-09-11",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 32768
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.4,
+        "output": 1.2,
+        "reasoning": 4,
+        "cache_read": 0.08,
+        "cache_write": 0.5,
+        "tiers": [
+          {
+            "input": 1.2,
+            "output": 3.6,
+            "reasoning": 12,
+            "cache_read": 0.24,
+            "cache_write": 1.5,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 1.2,
+          "output": 3.6,
+          "reasoning": 12,
+          "cache_read": 0.24,
+          "cache_write": 1.5
+        }
+      }
+    },
+    "qwen-flash-character": {
+      "id": "qwen-flash-character",
+      "name": "Qwen Flash Character",
+      "description": "Fast, low-cost Qwen role-playing model for multilingual character chat",
+      "family": "qwen-flash",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2026-01-13",
+      "last_updated": "2026-01-13",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 32768,
+        "output": 32768
+      },
+      "cost": {
+        "input": 0.05,
+        "output": 0.4,
+        "cache_read": 0.01
+      }
+    },
+    "qwen3.7-max": {
+      "id": "qwen3.7-max",
+      "name": "Qwen3.7 Max",
+      "description": "Qwen frontier model tuned for agent frameworks, coding assistants, and long tasks",
+      "family": "qwen-max",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-05-21",
+      "last_updated": "2026-05-21",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 2.5,
+        "output": 7.5,
+        "cache_read": 0.5,
+        "cache_write": 3.125
+      }
+    },
+    "qwen-mt-lite": {
+      "id": "qwen-mt-lite",
+      "name": "Qwen-MT Lite",
+      "description": "Lightweight translation model across 32 languages for real-time, low-cost use",
+      "attachment": false,
+      "reasoning": false,
+      "tool_call": false,
+      "temperature": true,
+      "release_date": "2025-11-19",
+      "last_updated": "2025-11-19",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 16384,
+        "output": 8192
+      },
+      "cost": {
+        "input": 0.12,
+        "output": 0.36
+      }
+    },
+    "qwen3.5-omni-flash": {
+      "id": "qwen3.5-omni-flash",
+      "name": "Qwen3.5 Omni Flash",
+      "description": "Faster, lower-cost Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
+      "family": "qwen-omni-flash",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": true,
+      "temperature": true,
+      "release_date": "2026-03-30",
+      "last_updated": "2026-03-30",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "input": 196608,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.4,
+        "output": 2.2,
+        "input_audio": 3,
+        "output_audio": 11.9
+      },
+      "canonical_model_id": "alibaba/qwen3.5-omni-flash"
+    },
+    "qwen3-vl-30b-a3b": {
+      "id": "qwen3-vl-30b-a3b",
+      "name": "Qwen3-VL 30B-A3B",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen-vl",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "temperature": true,
+      "release_date": "2025-04",
+      "last_updated": "2025-04",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.2,
+        "output": 0.8,
+        "reasoning": 2.4
+      }
+    },
+    "qwen3.7-plus": {
+      "id": "qwen3.7-plus",
+      "name": "Qwen3.7 Plus",
+      "description": "Multimodal Qwen workhorse for long-context agents, visual inputs, and coding",
+      "family": "qwen-plus",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-02",
+      "last_updated": "2026-06-04",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.276,
+        "output": 1.101,
+        "cache_read": 0.056,
+        "cache_write": 0.344,
+        "tiers": [
+          {
+            "input": 0.826,
+            "output": 3.301,
+            "cache_read": 0.166,
+            "cache_write": 1.032,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 0.826,
+          "output": 3.301,
+          "cache_read": 0.166,
+          "cache_write": 1.032
+        }
+      }
+    },
+    "qwen3.5-omni-plus": {
+      "id": "qwen3.5-omni-plus",
+      "name": "Qwen3.5 Omni Plus",
+      "description": "Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
+      "family": "qwen-omni",
+      "attachment": true,
+      "reasoning": false,
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-03-30",
+      "last_updated": "2026-03-30",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "audio",
+          "video"
+        ],
+        "output": [
+          "text",
+          "audio"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 262144,
+        "input": 196608,
+        "output": 65536
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 8.3,
+        "input_audio": 11,
+        "output_audio": 44
+      },
+      "canonical_model_id": "alibaba/qwen3.5-omni-plus"
+    },
+    "qwen3.8-flash": {
+      "id": "qwen3.8-flash",
+      "name": "Qwen3.8 Flash",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "max": 262144
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-08-26",
+      "last_updated": "2026-08-26",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 0.113,
+        "output": 0.382,
+        "cache_read": 0.014,
+        "cache_write": 0.177
+      },
+      "canonical_model_id": "alibaba/qwen3.8-flash"
+    },
+    "qwen3.6-flash": {
+      "id": "qwen3.6-flash",
+      "name": "Qwen3.6 Flash",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-04-27",
+      "last_updated": "2026-04-27",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.25,
+        "output": 1.5,
+        "cache_read": 0.025,
+        "cache_write": 0.3125,
+        "tiers": [
+          {
+            "input": 1,
+            "output": 4,
+            "cache_read": 0.1,
+            "cache_write": 1.25,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 1,
+          "output": 4,
+          "cache_read": 0.1,
+          "cache_write": 1.25
+        }
+      }
+    },
+    "qwen3.6-35b-a3b": {
+      "id": "qwen3.6-35b-a3b",
+      "name": "Qwen3.6 35B-A3B",
+      "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
       "family": "qwen",
       "attachment": true,
       "reasoning": true,
@@ -1138,8 +1426,48 @@
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-02-15",
-      "last_updated": "2026-02-15",
+      "release_date": "2026-04-17",
+      "last_updated": "2026-04-17",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.375,
+        "output": 2.25
+      }
+    },
+    "qwen3.5-35b-a3b": {
+      "id": "qwen3.5-35b-a3b",
+      "name": "Qwen3.5 35B-A3B",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-02-23",
+      "last_updated": "2026-02-23",
       "modalities": {
         "input": [
           "text",
@@ -1157,9 +1485,57 @@
       },
       "status": "deprecated",
       "cost": {
-        "input": 0.6,
-        "output": 3.6
+        "input": 0.25,
+        "output": 2
       }
+    },
+    "glm-5.2-fast-preview": {
+      "id": "glm-5.2-fast-preview",
+      "name": "GLM-5.2 Fast Preview",
+      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-16",
+      "last_updated": "2026-06-16",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "status": "beta",
+      "cost": {
+        "input": 2.8,
+        "output": 8.8,
+        "cache_read": 0.56
+      },
+      "canonical_model_id": "zhipuai/glm-5.2"
     },
     "qwen3.5-plus": {
       "id": "qwen3.5-plus",
@@ -1220,42 +1596,88 @@
         }
       }
     },
-    "qwen3.5-omni-flash": {
-      "id": "qwen3.5-omni-flash",
-      "name": "Qwen3.5 Omni Flash",
-      "description": "Faster, lower-cost Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
-      "family": "qwen-omni-flash",
-      "attachment": true,
+    "qwen-max": {
+      "id": "qwen-max",
+      "name": "Qwen Max",
+      "description": "Flagship Qwen model for complex reasoning, coding, and agentic workflows",
+      "family": "qwen-max",
+      "attachment": false,
       "reasoning": false,
       "tool_call": true,
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-03-30",
-      "last_updated": "2026-03-30",
+      "knowledge": "2024-04",
+      "release_date": "2024-04-03",
+      "last_updated": "2025-01-25",
       "modalities": {
         "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
+          "text"
         ],
         "output": [
-          "text",
-          "audio"
+          "text"
         ]
       },
       "open_weights": false,
       "limit": {
-        "context": 262144,
-        "input": 196608,
-        "output": 65536
+        "context": 32768,
+        "output": 8192
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 1.6,
+        "output": 6.4,
+        "cache_read": 0.32
+      }
+    },
+    "kimi-k3.1-pro-prime": {
+      "id": "kimi-k3.1-pro-prime",
+      "name": "Kimi K3.1 Pro Prime",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 1048576
       },
       "cost": {
-        "input": 0.4,
-        "output": 2.2,
-        "input_audio": 3,
-        "output_audio": 11.9
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2
       },
-      "canonical_model_id": "alibaba/qwen3.5-omni-flash"
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro"
     },
     "qwen3.6-27b": {
       "id": "qwen3.6-27b",
@@ -1297,42 +1719,11 @@
         "output": 3.6
       }
     },
-    "qwen-plus-character-ja": {
-      "id": "qwen-plus-character-ja",
-      "name": "Qwen Plus Character (Japanese)",
-      "description": "Qwen instruction model for multilingual chat, reasoning, and tool use",
+    "qwen3.6-plus": {
+      "id": "qwen3.6-plus",
+      "name": "Qwen3.6 Plus",
+      "description": "Earlier Qwen multimodal workhorse for million-token agent and document tasks",
       "family": "qwen-plus",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2024-01",
-      "last_updated": "2024-01",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 8192,
-        "output": 512
-      },
-      "cost": {
-        "input": 0.5,
-        "output": 1.4,
-        "cache_read": 0.1
-      }
-    },
-    "qwen3.6-35b-a3b": {
-      "id": "qwen3.6-35b-a3b",
-      "name": "Qwen3.6 35B-A3B",
-      "description": "Open multimodal Qwen MoE for local agents that need vision, audio, and code",
-      "family": "qwen",
       "attachment": true,
       "reasoning": true,
       "reasoning_options": [
@@ -1346,8 +1737,8 @@
       "tool_call": true,
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-04-17",
-      "last_updated": "2026-04-17",
+      "release_date": "2026-04-02",
+      "last_updated": "2026-04-02",
       "modalities": {
         "input": [
           "text",
@@ -1358,77 +1749,42 @@
           "text"
         ]
       },
-      "open_weights": true,
+      "open_weights": false,
       "limit": {
-        "context": 262144,
+        "context": 1000000,
         "output": 65536
       },
       "cost": {
-        "input": 0.375,
-        "output": 2.25
+        "input": 0.5,
+        "output": 3,
+        "cache_read": 0.05,
+        "cache_write": 0.625,
+        "tiers": [
+          {
+            "input": 2,
+            "output": 6,
+            "cache_read": 0.2,
+            "cache_write": 2.5,
+            "tier": {
+              "type": "context",
+              "size": 256000
+            }
+          }
+        ],
+        "context_over_200k": {
+          "input": 2,
+          "output": 6,
+          "cache_read": 0.2,
+          "cache_write": 2.5
+        }
       }
     },
-    "qwen4-35b-a3b": {
-      "id": "qwen4-35b-a3b",
-      "name": "Qwen4 35B-A3B",
-      "description": "Qwen 4 small MoE (35B total, 3B active) with vision, tool calling and reasoning",
-      "family": "qwen",
+    "kimi-k3.1-pro": {
+      "id": "kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "description": "Multimodal Kimi model with a 1M-token context window and always-on reasoning, for coding, 3D creation and financial research",
+      "family": "kimi-pro",
       "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "high",
-            "xhigh"
-          ]
-        },
-        {
-          "type": "budget_tokens",
-          "min": 1,
-          "max": 262144
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-12-04",
-      "last_updated": "2026-12-04",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1000000,
-        "input": 991808,
-        "output": 262144
-      },
-      "cost": {
-        "input": 0.06,
-        "output": 0.36,
-        "cache_read": 0.003,
-        "cache_write": 0.075
-      },
-      "canonical_model_id": "alibaba/qwen4-35b-a3b"
-    },
-    "glm-5.2": {
-      "id": "glm-5.2",
-      "name": "GLM-5.2",
-      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
-      "family": "glm",
-      "attachment": false,
       "reasoning": true,
       "reasoning_options": [
         {
@@ -1437,6 +1793,8 @@
         {
           "type": "effort",
           "values": [
+            "low",
+            "medium",
             "high",
             "max"
           ]
@@ -1447,232 +1805,9 @@
         "field": "reasoning_content"
       },
       "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-06-13",
-      "last_updated": "2026-06-13",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 1.4,
-        "output": 4.4,
-        "cache_read": 0.28,
-        "cache_write": 0
-      },
-      "canonical_model_id": "zhipuai/glm-5.2"
-    },
-    "qwen3.5-flash": {
-      "id": "qwen3.5-flash",
-      "name": "Qwen3.5 Flash",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens",
-          "max": 81920
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-02-23",
-      "last_updated": "2026-02-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 65536
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.1,
-        "output": 0.4,
-        "cache_read": 0.01,
-        "cache_write": 0.125
-      },
-      "canonical_model_id": "alibaba/qwen3.5-flash"
-    },
-    "qwen3.5-122b-a10b": {
-      "id": "qwen3.5-122b-a10b",
-      "name": "Qwen3.5 122B-A10B",
-      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
-      "family": "qwen",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-02-23",
-      "last_updated": "2026-02-23",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 0.4,
-        "output": 3.2
-      }
-    },
-    "qwen3.5-omni-plus": {
-      "id": "qwen3.5-omni-plus",
-      "name": "Qwen3.5 Omni Plus",
-      "description": "Qwen3.5 omni model for text, image, audio and video understanding with text and speech output",
-      "family": "qwen-omni",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-03-30",
-      "last_updated": "2026-03-30",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "output": [
-          "text",
-          "audio"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 262144,
-        "input": 196608,
-        "output": 65536
-      },
-      "cost": {
-        "input": 1.4,
-        "output": 8.3,
-        "input_audio": 11,
-        "output_audio": 44
-      },
-      "canonical_model_id": "alibaba/qwen3.5-omni-plus"
-    },
-    "qwen3.7-plus": {
-      "id": "qwen3.7-plus",
-      "name": "Qwen3.7 Plus",
-      "description": "Multimodal Qwen workhorse for long-context agents, visual inputs, and coding",
-      "family": "qwen-plus",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "budget_tokens"
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-06-02",
-      "last_updated": "2026-06-04",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.4,
-        "output": 1.6,
-        "cache_read": 0.08,
-        "cache_write": 0.5,
-        "tiers": [
-          {
-            "input": 1.2,
-            "output": 4.8,
-            "cache_read": 0.24,
-            "cache_write": 1.5,
-            "tier": {
-              "type": "context",
-              "size": 256000
-            }
-          }
-        ],
-        "context_over_200k": {
-          "input": 1.2,
-          "output": 4.8,
-          "cache_read": 0.24,
-          "cache_write": 1.5
-        }
-      }
-    },
-    "qwen-vl-ocr": {
-      "id": "qwen-vl-ocr",
-      "name": "Qwen-VL OCR",
-      "description": "OCR model for extracting structured text from documents and screenshots",
-      "family": "qwen-vl",
-      "attachment": true,
-      "reasoning": false,
-      "tool_call": false,
-      "temperature": true,
-      "knowledge": "2024-04",
-      "release_date": "2024-10-28",
-      "last_updated": "2025-04-13",
+      "temperature": false,
+      "release_date": "2026-10-23",
+      "last_updated": "2026-10-23",
       "modalities": {
         "input": [
           "text",
@@ -1682,121 +1817,18 @@
           "text"
         ]
       },
-      "open_weights": false,
+      "open_weights": true,
       "limit": {
-        "context": 38192,
-        "output": 8192
+        "context": 1048576,
+        "output": 1048576
       },
       "cost": {
-        "input": 0.07,
-        "output": 0.16
-      }
-    },
-    "qwen3.8-omni-flash": {
-      "id": "qwen3.8-omni-flash",
-      "name": "Qwen3.8 Omni Flash",
-      "description": "Qwen omni model for text, vision, audio, and multimodal agent tasks",
-      "family": "qwen-omni-flash",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "none",
-            "low",
-            "medium",
-            "xhigh"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
+        "input": 1.837,
+        "output": 9.611,
+        "cache_read": 0.184,
+        "cache_write": 1.837
       },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-09-17",
-      "last_updated": "2026-09-17",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "audio",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 0.15,
-        "output": 0.47,
-        "cache_read": 0.016
-      },
-      "canonical_model_id": "alibaba/qwen3.8-omni-flash"
-    },
-    "qwen3.8-max": {
-      "id": "qwen3.8-max",
-      "name": "Qwen3.8 Max",
-      "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
-      "family": "qwen-max",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        },
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "xhigh"
-          ]
-        },
-        {
-          "type": "budget_tokens",
-          "min": 0,
-          "max": 262144
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-08-03",
-      "last_updated": "2026-08-03",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video",
-          "pdf"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": false,
-      "limit": {
-        "context": 1000000,
-        "output": 131072
-      },
-      "cost": {
-        "input": 2,
-        "output": 6,
-        "cache_read": 0.25,
-        "cache_write": 2.5
-      },
-      "canonical_model_id": "alibaba/qwen3.8-max"
+      "canonical_model_id": "moonshotai/kimi-k3.1-pro"
     },
     "qwen3-vl-plus": {
       "id": "qwen3-vl-plus",
@@ -1863,20 +1895,45 @@
         ]
       }
     },
-    "qwen-flash-character": {
-      "id": "qwen-flash-character",
-      "name": "Qwen Flash Character",
-      "description": "Fast, low-cost Qwen role-playing model for multilingual character chat",
-      "family": "qwen-flash",
-      "attachment": false,
-      "reasoning": false,
-      "tool_call": false,
+    "qwen3.8-max": {
+      "id": "qwen3.8-max",
+      "name": "Qwen3.8 Max",
+      "description": "2.4-trillion-parameter MoE flagship for coding, professional work, multimodal understanding, and long-horizon agentic workflows",
+      "family": "qwen-max",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "xhigh"
+          ]
+        },
+        {
+          "type": "budget_tokens",
+          "min": 0,
+          "max": 262144
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
       "temperature": true,
-      "release_date": "2026-01-13",
-      "last_updated": "2026-01-13",
+      "release_date": "2026-08-03",
+      "last_updated": "2026-08-03",
       "modalities": {
         "input": [
-          "text"
+          "text",
+          "image",
+          "video",
+          "pdf"
         ],
         "output": [
           "text"
@@ -1884,18 +1941,109 @@
       },
       "open_weights": false,
       "limit": {
-        "context": 32768,
-        "output": 32768
+        "context": 1000000,
+        "output": 131072
       },
       "cost": {
-        "input": 0.05,
+        "input": 2,
+        "output": 6,
+        "cache_read": 0.25,
+        "cache_write": 2.5
+      },
+      "canonical_model_id": "alibaba/qwen3.8-max"
+    },
+    "qwen3.5-flash": {
+      "id": "qwen3.5-flash",
+      "name": "Qwen3.5 Flash",
+      "description": "Qwen vision-language model for visual reasoning, documents, and agent tasks",
+      "family": "qwen-flash",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens",
+          "max": 81920
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-02-23",
+      "last_updated": "2026-02-23",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": false,
+      "limit": {
+        "context": 1000000,
+        "output": 65536
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.1,
         "output": 0.4,
-        "cache_read": 0.01
+        "cache_read": 0.01,
+        "cache_write": 0.125
+      },
+      "canonical_model_id": "alibaba/qwen3.5-flash"
+    },
+    "qwen3.5-397b-a17b": {
+      "id": "qwen3.5-397b-a17b",
+      "name": "Qwen3.5 397B-A17B",
+      "description": "Large open Qwen multimodal MoE for visual agents and long technical tasks",
+      "family": "qwen",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "budget_tokens"
+        }
+      ],
+      "tool_call": true,
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-02-15",
+      "last_updated": "2026-02-15",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 65536
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 0.6,
+        "output": 3.6
       }
     },
-    "mindlab/macaron-v1.1-coding-venti": {
-      "id": "mindlab/macaron-v1.1-coding-venti",
-      "name": "Macaron V1.1 Coding Venti",
+    "mindlab/macaron-v1.1-venti-ultra": {
+      "id": "mindlab/macaron-v1.1-venti-ultra",
+      "name": "Macaron V1.1 Venti Ultra",
       "description": "GLM-5.3-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
       "family": "macaron-venti",
       "attachment": true,
@@ -1923,7 +2071,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"
@@ -1935,105 +2084,12 @@
         "output": 131072
       },
       "cost": {
-        "input": 1.19,
-        "output": 3.74,
-        "cache_read": 0.22,
-        "cache_write": 0.22
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2,
+        "cache_write": 0.2
       },
       "canonical_model_id": "mindlab/macaron-v1.1-venti"
-    },
-    "mindlab/macaron-v1.1-venti": {
-      "id": "mindlab/macaron-v1.1-venti",
-      "name": "Macaron V1.1 Venti",
-      "description": "GLM-5.3-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
-      "family": "macaron-venti",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-09-22",
-      "last_updated": "2026-09-22",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 1048576,
-        "output": 131072
-      },
-      "cost": {
-        "input": 1.19,
-        "output": 3.74,
-        "cache_read": 0.22,
-        "cache_write": 0.22
-      },
-      "canonical_model_id": "mindlab/macaron-v1.1-venti"
-    },
-    "mindlab/macaron-v1-tall": {
-      "id": "mindlab/macaron-v1-tall",
-      "name": "Macaron V1 Tall",
-      "description": "Qwen3.6-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
-      "family": "macaron-tall",
-      "attachment": false,
-      "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "effort",
-          "values": [
-            "low",
-            "medium",
-            "high",
-            "xhigh",
-            "max"
-          ]
-        }
-      ],
-      "tool_call": true,
-      "structured_output": true,
-      "temperature": true,
-      "release_date": "2026-07-21",
-      "last_updated": "2026-07-21",
-      "modalities": {
-        "input": [
-          "text"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 65536
-      },
-      "cost": {
-        "input": 0.45,
-        "output": 2.6,
-        "cache_read": 0.08,
-        "cache_write": 0.08
-      },
-      "canonical_model_id": "mindlab/macaron-v1-tall"
     },
     "mindlab/macaron-v1.1-venti-pro": {
       "id": "mindlab/macaron-v1.1-venti-pro",
@@ -2084,33 +2140,30 @@
       },
       "canonical_model_id": "mindlab/macaron-v1.1-venti"
     },
-    "ZHIPU/GLM-5.2": {
-      "id": "ZHIPU/GLM-5.2",
-      "name": "GLM-5.2",
-      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
-      "family": "glm",
+    "mindlab/macaron-v1-tall": {
+      "id": "mindlab/macaron-v1-tall",
+      "name": "Macaron V1 Tall",
+      "description": "Qwen3.6-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
+      "family": "macaron-tall",
       "attachment": false,
       "reasoning": true,
       "reasoning_options": [
         {
-          "type": "toggle"
-        },
-        {
           "type": "effort",
           "values": [
+            "low",
+            "medium",
             "high",
+            "xhigh",
             "max"
           ]
         }
       ],
       "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
       "structured_output": true,
       "temperature": true,
-      "release_date": "2026-06-13",
-      "last_updated": "2026-06-13",
+      "release_date": "2026-07-21",
+      "last_updated": "2026-07-21",
       "modalities": {
         "input": [
           "text"
@@ -2121,15 +2174,163 @@
       },
       "open_weights": true,
       "limit": {
-        "context": 1000000,
+        "context": 262144,
+        "output": 65536
+      },
+      "cost": {
+        "input": 0.45,
+        "output": 2.6,
+        "cache_read": 0.08,
+        "cache_write": 0.08
+      },
+      "canonical_model_id": "mindlab/macaron-v1-tall"
+    },
+    "mindlab/macaron-v1.1-venti": {
+      "id": "mindlab/macaron-v1.1-venti",
+      "name": "Macaron V1.1 Venti",
+      "description": "GLM-5.3-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
+      "family": "macaron-venti",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
         "output": 131072
       },
       "cost": {
-        "input": 1.4,
-        "output": 4.4,
-        "cache_read": 0.26
+        "input": 1.19,
+        "output": 3.74,
+        "cache_read": 0.22,
+        "cache_write": 0.22
       },
-      "canonical_model_id": "zhipuai/glm-5.2"
+      "canonical_model_id": "mindlab/macaron-v1.1-venti"
+    },
+    "mindlab/macaron-v1.1-coding-venti": {
+      "id": "mindlab/macaron-v1.1-coding-venti",
+      "name": "Macaron V1.1 Coding Venti",
+      "description": "GLM-5.3-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
+      "family": "macaron-venti",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.19,
+        "output": 3.74,
+        "cache_read": 0.22,
+        "cache_write": 0.22
+      },
+      "canonical_model_id": "mindlab/macaron-v1.1-venti"
+    },
+    "mindlab/macaron-v1.1-venti-max": {
+      "id": "mindlab/macaron-v1.1-venti-max",
+      "name": "Macaron V1.1 Venti Max",
+      "description": "GLM-5.3-based Mixture-of-LoRA model with specialists for chat, personal agents, coding, and generative UI",
+      "family": "macaron-venti",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "effort",
+          "values": [
+            "low",
+            "medium",
+            "high",
+            "xhigh",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-09-22",
+      "last_updated": "2026-09-22",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1048576,
+        "output": 131072
+      },
+      "cost": {
+        "input": 4,
+        "output": 20,
+        "cache_read": 0.2,
+        "cache_write": 0.2
+      },
+      "canonical_model_id": "mindlab/macaron-v1.1-venti"
     },
     "ZHIPU/GLM-5.3": {
       "id": "ZHIPU/GLM-5.3",
@@ -2176,6 +2377,53 @@
       },
       "canonical_model_id": "zhipuai/glm-5.3"
     },
+    "ZHIPU/GLM-5.2": {
+      "id": "ZHIPU/GLM-5.2",
+      "name": "GLM-5.2",
+      "description": "Open flagship GLM for long-horizon coding agents and million-token context work",
+      "family": "glm",
+      "attachment": false,
+      "reasoning": true,
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        },
+        {
+          "type": "effort",
+          "values": [
+            "high",
+            "max"
+          ]
+        }
+      ],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": true,
+      "release_date": "2026-06-16",
+      "last_updated": "2026-06-16",
+      "modalities": {
+        "input": [
+          "text"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 1000000,
+        "output": 131072
+      },
+      "cost": {
+        "input": 1.4,
+        "output": 4.4,
+        "cache_read": 0.26
+      },
+      "canonical_model_id": "zhipuai/glm-5.2"
+    },
     "kimi/kimi-k3": {
       "id": "kimi/kimi-k3",
       "name": "Kimi K3",
@@ -2195,7 +2443,8 @@
       "modalities": {
         "input": [
           "text",
-          "image"
+          "image",
+          "video"
         ],
         "output": [
           "text"

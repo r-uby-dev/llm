@@ -8,6 +8,46 @@
   "name": "Moonshot AI",
   "doc": "https://platform.kimi.ai/docs/api/chat",
   "models": {
+    "kimi-k2.7-code-highspeed": {
+      "id": "kimi-k2.7-code-highspeed",
+      "name": "Kimi K2.7 Code HighSpeed",
+      "description": "Lower-latency Kimi Code variant for interactive edits and coding-agent loops",
+      "family": "kimi-code",
+      "attachment": true,
+      "reasoning": true,
+      "reasoning_options": [],
+      "tool_call": true,
+      "interleaved": {
+        "field": "reasoning_content"
+      },
+      "structured_output": true,
+      "temperature": false,
+      "knowledge": "2025-01",
+      "release_date": "2026-06-12",
+      "last_updated": "2026-06-12",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "open_weights": true,
+      "limit": {
+        "context": 262144,
+        "output": 262144
+      },
+      "status": "deprecated",
+      "cost": {
+        "input": 1.9,
+        "output": 8,
+        "cache_read": 0.38
+      },
+      "canonical_model_id": "moonshotai/kimi-k2.7-code-highspeed"
+    },
     "kimi-k3": {
       "id": "kimi-k3",
       "name": "Kimi K3",
@@ -56,18 +96,14 @@
       },
       "canonical_model_id": "moonshotai/kimi-k3"
     },
-    "kimi-k2.6": {
-      "id": "kimi-k2.6",
-      "name": "Kimi K2.6",
-      "description": "Multimodal Kimi workhorse for agent loops, coding tasks, and visual context",
-      "family": "kimi",
+    "kimi-k2.7-code": {
+      "id": "kimi-k2.7-code",
+      "name": "Kimi K2.7 Code",
+      "description": "Coding-focused Kimi model, stronger on long-horizon repo work with less overthinking",
+      "family": "kimi-code",
       "attachment": true,
       "reasoning": true,
-      "reasoning_options": [
-        {
-          "type": "toggle"
-        }
-      ],
+      "reasoning_options": [],
       "tool_call": true,
       "interleaved": {
         "field": "reasoning_content"
@@ -75,8 +111,8 @@
       "structured_output": true,
       "temperature": false,
       "knowledge": "2025-01",
-      "release_date": "2026-04-20",
-      "last_updated": "2026-04-20",
+      "release_date": "2026-06-12",
+      "last_updated": "2026-06-12",
       "modalities": {
         "input": [
           "text",
@@ -96,9 +132,9 @@
       "cost": {
         "input": 0.95,
         "output": 4,
-        "cache_read": 0.16
+        "cache_read": 0.19
       },
-      "canonical_model_id": "moonshotai/kimi-k2.6"
+      "canonical_model_id": "moonshotai/kimi-k2.7-code"
     },
     "kimi-k3.1-pro-highspeed": {
       "id": "kimi-k3.1-pro-highspeed",
@@ -148,46 +184,6 @@
       },
       "canonical_model_id": "moonshotai/kimi-k3.1-pro-highspeed"
     },
-    "kimi-k2.7-code-highspeed": {
-      "id": "kimi-k2.7-code-highspeed",
-      "name": "Kimi K2.7 Code HighSpeed",
-      "description": "Lower-latency Kimi Code variant for interactive edits and coding-agent loops",
-      "family": "kimi-code",
-      "attachment": true,
-      "reasoning": true,
-      "reasoning_options": [],
-      "tool_call": true,
-      "interleaved": {
-        "field": "reasoning_content"
-      },
-      "structured_output": true,
-      "temperature": false,
-      "knowledge": "2025-01",
-      "release_date": "2026-06-12",
-      "last_updated": "2026-06-12",
-      "modalities": {
-        "input": [
-          "text",
-          "image",
-          "video"
-        ],
-        "output": [
-          "text"
-        ]
-      },
-      "open_weights": true,
-      "limit": {
-        "context": 262144,
-        "output": 262144
-      },
-      "status": "deprecated",
-      "cost": {
-        "input": 1.9,
-        "output": 8,
-        "cache_read": 0.38
-      },
-      "canonical_model_id": "moonshotai/kimi-k2.7-code-highspeed"
-    },
     "kimi-k3.1-pro": {
       "id": "kimi-k3.1-pro",
       "name": "Kimi K3.1 Pro",
@@ -236,14 +232,18 @@
       },
       "canonical_model_id": "moonshotai/kimi-k3.1-pro"
     },
-    "kimi-k2.7-code": {
-      "id": "kimi-k2.7-code",
-      "name": "Kimi K2.7 Code",
-      "description": "Coding-focused Kimi model, stronger on long-horizon repo work with less overthinking",
-      "family": "kimi-code",
+    "kimi-k2.6": {
+      "id": "kimi-k2.6",
+      "name": "Kimi K2.6",
+      "description": "Multimodal Kimi workhorse for agent loops, coding tasks, and visual context",
+      "family": "kimi",
       "attachment": true,
       "reasoning": true,
-      "reasoning_options": [],
+      "reasoning_options": [
+        {
+          "type": "toggle"
+        }
+      ],
       "tool_call": true,
       "interleaved": {
         "field": "reasoning_content"
@@ -251,8 +251,8 @@
       "structured_output": true,
       "temperature": false,
       "knowledge": "2025-01",
-      "release_date": "2026-06-12",
-      "last_updated": "2026-06-12",
+      "release_date": "2026-04-20",
+      "last_updated": "2026-04-20",
       "modalities": {
         "input": [
           "text",
@@ -272,9 +272,9 @@
       "cost": {
         "input": 0.95,
         "output": 4,
-        "cache_read": 0.19
+        "cache_read": 0.16
       },
-      "canonical_model_id": "moonshotai/kimi-k2.7-code"
+      "canonical_model_id": "moonshotai/kimi-k2.6"
     }
   }
 }
