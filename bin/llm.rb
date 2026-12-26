@@ -116,7 +116,7 @@ def main(argv)
     spawn("llm-console", argv[1..])
   when "eval"
     spawn("llm-eval", argv[1..])
-  when "update-data", "models.dev:download"
+  when "update-data"
     spawn("update-data", argv[1..])
   when "-h", "--help"
     help
