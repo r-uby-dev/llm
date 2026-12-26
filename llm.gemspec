@@ -44,8 +44,7 @@ Gem::Specification.new do |spec|
     "data/*.json",
     "CHANGELOG.md",
     "llm.gemspec",
-    "bin/llm.rb",
-    "لاإلهإلااللهمحمدرسولالله.txt"
+    "bin/llm.rb"
   ]
   spec.executables = ["llm.rb"]
   spec.require_paths = ["lib"]
