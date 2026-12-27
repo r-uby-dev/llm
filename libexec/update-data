@@ -4,6 +4,7 @@
 require "llm"
 require "net/http"
 require "json"
+require_relative "utils"
 
 ##
 # Variables
@@ -46,19 +47,15 @@ def write(models)
   end
 end
 
-def usage
-  warn "usage: llm.rb update-data [options]"         \
-       "Downloads the models.dev metadata and "      \
-       "writes the registry that ships with llm.rb " \
-       "into #{File.basename(DATA)}/."
-end
-
-def crash(ex)
-  abort <<~ERROR
-  #{LLM::Paint[ex.class.to_s, :red, :bold]}
-  #{ex.message}
-  #{ex.backtrace.take(7).join("\n")}
-  ERROR
+def help
+  warn ""
+  warn "Usage: llm.rb update-data [options]"
+  warn ""
+  description =
+    "Downloads the models.dev metadata and writes the registry " \
+    "that ships with llm.rb into #{File.basename(DATA)}/."
+  wrap(description, 51).each { warn "  #{_1.lstrip}" }
+  warn ""
 end
 
 ##
@@ -66,11 +63,11 @@ end
 def main(argv)
   case argv.first
   when "-h", "--help"
-    usage
+    help
   when nil
     write(fetch)
   else
-    usage
+    help
     exit 1
   end
 end

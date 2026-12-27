@@ -3,6 +3,7 @@
 
 require "llm"
 require "llm/eval"
+require_relative "utils"
 
 def main(argv)
   rest = []
@@ -32,14 +33,6 @@ def main(argv)
       LLM::Eval.from(llm, model, path, it+1).call
     end
   end
-end
-
-def crash(ex)
-  abort <<~ERROR
-  #{LLM::Paint[ex.class.to_s, :red, :bold]}
-  #{ex.message}
-  #{ex.backtrace.take(7).join("\n")}
-  ERROR
 end
 
 begin
