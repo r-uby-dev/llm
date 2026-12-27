@@ -6,6 +6,14 @@ Older releases: see [changelog/](changelog/).
 
 ## What's next
 
+### Breaking
+
+#### Migration
+
+| Old | New |
+|-----|-----|
+| `llm.rb models.dev:download` | `llm.rb update-data` |
+
 ### LLM::Context
 
 * **context: a reply is stored under the assistant role** <br>
@@ -108,6 +116,69 @@ Older releases: see [changelog/](changelog/).
   does not speak - `#files`, `#images`, `#audio`, `#moderations` and
   `#vector_stores` - raise `NotImplementedError`, and its model metadata
   ships in `data/trustedrouter.json` for the registry.
+
+### LLM::Google
+
+* **google: the thinking tokens a reply spent count as output** <br>
+  [`LLM::Google`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html) returned
+  `candidatesTokenCount` alone from
+  [`LLM::Contract::Completion#output_tokens`](https://r.uby.dev/api-docs/llm.rb/LLM/Contract/Completion.html#output_tokens-instance_method),
+  where the endpoint reports the thoughts a reply wrote in
+  `thoughtsTokenCount` and counts the two separately in `totalTokenCount`.
+  [`LLM::Cost`](https://r.uby.dev/api-docs/llm.rb/LLM/Cost.html) subtracts
+  `reasoning_tokens` from `output_tokens` (`lib/llm/cost.rb:30`), so a reply
+  that thought was priced below the output it wrote, and could come out
+  negative. `#output_tokens` returns the candidates plus the thoughts now,
+  and `#total_tokens` still returns `totalTokenCount`.
+
+* **google: cached prompt tokens come from `cachedContentTokenCount`** <br>
+  `#cache_read_tokens` returned `0`, where the endpoint reports the prompt
+  tokens it served from its cache in `cachedContentTokenCount`, so a reply
+  that hit the cache was priced as if every input token were new: the cost
+  breakdown charges `input_tokens - cache_read_tokens` at the input rate
+  (`lib/llm/cost.rb:31`) and charges the cached count at the cache rate from
+  the same field now.
+
+### LLM::Ollama
+
+* **ollama: a stream keeps the thinking and tool calls of later chunks** <br>
+  [`LLM::Ollama`](https://r.uby.dev/api-docs/llm.rb/LLM/Ollama.html) asks for
+  a stream by default, and after the first chunk its parser appended
+  `content` alone, so a `thinking` or a `tool_calls` that arrived in a later
+  chunk was lost: a model that thought, or wrote text, before it called a
+  tool ended the turn with no tool call at all. Each chunk merges its
+  `thinking` and appends its `tool_calls` now, the NDJSON fallback in the
+  response adapter merges them the same way, and
+  [`LLM::Stream#on_tool_call`](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html#on_tool_call-instance_method)
+  is called for every tool call a chunk carries.
+
+### CLI
+
+* **cli: add the `console` command** <br>
+  `llm.rb console` talks to an agent, and the console runs as its own
+  `libexec/llm-console` script that the executable spawns, the way
+  `llm.rb eval` already does, so the executable keeps the command dispatch
+  and the help alone. A run that names no command stays the console, and the
+  exit status the console returns is the exit status of `llm.rb`.
+
+* **cli: recognize `--help` and `--version`** <br>
+  The executable reads `--help` and `--version` beside the `-h` and `-v` it
+  read before, and prints its help or its version and exits 0 for either
+  spelling.
+
+* **cli: a command prints its own options with `-h` or `--help`** <br>
+  `llm.rb eval -h` prints what the command takes - the provider, the model
+  and `--samples` - where the `-h` was read as a path and handed to a run,
+  and `llm.rb update-data -h` prints its usage and the one option it takes,
+  where the `-h` was ignored and the registry was downloaded. An argument
+  `update-data` does not know prints its usage and exits 1 now, where it was
+  ignored before.
+
+* **cli: `models.dev:download` is removed** <br>
+  `llm.rb update-data` is the only name the registry download has now: the
+  `models.dev:download` alias that shipped beside it is gone, and the old
+  name reaches the console, which warns that the option is unknown and exits
+  1.
 
 ## v25.0.0
 
