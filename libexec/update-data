@@ -56,6 +56,9 @@ def help
     "that ships with llm.rb into #{File.basename(DATA)}/."
   wrap(description, 51).each { warn "  #{_1.lstrip}" }
   warn ""
+  warn "Options:"
+  warn "  -h, --help                Show this help"
+  warn ""
 end
 
 ##
