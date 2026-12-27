@@ -26,4 +26,37 @@ RSpec.describe "LLM::Google::ResponseAdapter::Completion" do
       expect(completion.id).to be_nil
     end
   end
+
+  context "when usage includes thinking tokens" do
+    let(:responseId) { nil }
+    let(:usageMetadata) do
+      {promptTokenCount: 10, candidatesTokenCount: 5, thoughtsTokenCount: 50, totalTokenCount: 65}
+    end
+
+    it "counts thoughts as output tokens" do
+      expect(completion.output_tokens).to eq(55)
+    end
+
+    it "returns the reasoning tokens" do
+      expect(completion.reasoning_tokens).to eq(50)
+    end
+
+    it "keeps the reported total" do
+      expect(completion.total_tokens).to eq(65)
+    end
+
+    it "has a non negative output cost" do
+      ctx = Struct.new(:llm, :model, :usage).new(provider, "gemini-2.5-flash", completion.usage)
+      expect(LLM::Cost.from(ctx).output).to be > 0
+    end
+  end
+
+  context "when usage includes cached tokens" do
+    let(:responseId) { nil }
+    let(:usageMetadata) { {promptTokenCount: 100, cachedContentTokenCount: 80} }
+
+    it "returns the cache read tokens" do
+      expect(completion.cache_read_tokens).to eq(80)
+    end
+  end
 end
