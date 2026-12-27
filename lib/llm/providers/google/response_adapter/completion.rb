@@ -24,7 +24,7 @@ module LLM::Google::ResponseAdapter
     ##
     # (see LLM::Contract::Completion#output_tokens)
     def output_tokens
-      body.usageMetadata.candidatesTokenCount || 0
+      (body.usageMetadata.candidatesTokenCount || 0) + reasoning_tokens
     end
 
     ##
@@ -54,7 +54,7 @@ module LLM::Google::ResponseAdapter
     ##
     # (see LLM::Contract::Completion#cache_read_tokens)
     def cache_read_tokens
-      0
+      body.usageMetadata.cachedContentTokenCount || 0
     end
 
     ##
