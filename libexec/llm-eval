@@ -5,6 +5,18 @@ require "llm"
 require "llm/eval"
 require_relative "utils"
 
+def help
+  warn ""
+  warn "Usage: llm.rb eval [options] [path ...]"
+  warn ""
+  warn "Options:"
+  warn "  -p PROVIDER               Choose a provider"
+  warn "  -m MODEL                  Choose a model"
+  warn "  -n, --samples SAMPLES     How many samples to run"
+  warn "  -h, --help                Show this help"
+  warn ""
+end
+
 def main(argv)
   rest = []
   while option = argv.shift
@@ -12,6 +24,9 @@ def main(argv)
     when "-p" then provider = argv.shift
     when "-m" then model = argv.shift
     when "-n", "--samples" then samples = Integer(argv.shift)
+    when "-h", "--help"
+      help
+      exit 0
     else rest.push(option)
     end
   end
