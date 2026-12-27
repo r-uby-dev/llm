@@ -137,8 +137,15 @@ module LLM::Ollama::ResponseAdapter
           if key == "message" && value.is_a?(Hash)
             if hash.key?("message")
               hash["message"]["content"] << value["content"].to_s
+              if value["thinking"]
+                (hash["message"]["thinking"] ||= +"") << value["thinking"]
+              end
+              if value["tool_calls"]
+                (hash["message"]["tool_calls"] ||= []).concat(value["tool_calls"])
+              end
             else
               hash["message"] = {"role" => value["role"], "content" => value["content"].to_s}
+              hash["message"]["thinking"] = value["thinking"] if value.key?("thinking")
               hash["message"]["tool_calls"] = value["tool_calls"] if value.key?("tool_calls")
             end
           else
