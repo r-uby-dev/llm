@@ -115,13 +115,13 @@ RSpec.describe LLM::Tool do
 
   describe ".function" do
     let(:provider) { LLM.xai(key: "TOKEN") }
-    let(:parameters) { tool.function.adapt(provider)[:function][:parameters] }
+    let(:parameters) { tool.function.adapt(provider.completions)[:function][:parameters] }
 
     context "when given a tool with no arguments" do
       let(:tool) { shell }
 
       it "adapts the tool with a closed object schema" do
-        expect(tool.function.adapt(provider)).to eq(
+        expect(tool.function.adapt(provider.completions)).to eq(
           type: "function",
           function: {
             name: "shell",

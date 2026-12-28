@@ -6,7 +6,7 @@ RSpec.describe "LLM::Moonshot" do
   subject(:provider) { LLM.moonshot(key: "TOKEN") }
 
   it "builds the Moonshot provider with its API defaults" do
-    expect(provider).to be_a(LLM::OpenAI)
+    expect(provider).to be_a(LLM::Provider)
     expect(provider.name).to eq(:moonshot)
     expect(provider.default_model).to eq("kimi-k3")
     expect(provider.instance_variable_get(:@host)).to eq("api.moonshot.ai")
@@ -35,7 +35,7 @@ RSpec.describe "LLM::Moonshot" do
   end
 
   it "does not expose unsupported OpenAI APIs" do
-    %i[images audio moderations responses vector_stores].each do |api|
+    %i[responses].each do |api|
       expect { provider.public_send(api) }.to raise_error(NotImplementedError)
     end
   end

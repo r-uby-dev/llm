@@ -476,8 +476,8 @@ class LLM::Function
 
   ##
   # @return [Hash]
-  def adapt(provider)
-    provider.adapt_function(self)
+  def adapt(dialect)
+    dialect.adapt_function(self)
   end
 
   ##

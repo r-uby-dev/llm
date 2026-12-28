@@ -3,7 +3,7 @@
 require "setup"
 require "llm/providers/google"
 
-RSpec.describe LLM::Google::StreamParser do
+RSpec.describe LLM::Protocol::Google::StreamParser do
   let(:stream) do
     Class.new(LLM::Stream) do
       attr_reader :calls

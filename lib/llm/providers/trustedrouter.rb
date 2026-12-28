@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -14,7 +13,7 @@ module LLM
   #   llm = LLM.trustedrouter(key: ENV["KEY"])
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk "Hello"
-  class TrustedRouter < OpenAI
+  class TrustedRouter < Provider
     HOST = "api.trustedrouter.com"
     BASE_PATH = "/v1"
 
@@ -28,6 +27,12 @@ module LLM
     end
 
     ##
+    # @return [LLM::OpenAI::Models]
+    def models
+      LLM::OpenAI::Models.new(self)
+    end
+
+    ##
     # @return [Symbol]
     #  Returns the provider's name
     def name
@@ -35,44 +40,8 @@ module LLM
     end
 
     ##
-    # Provides an embedding.
-    # @see https://trustedrouter.com/docs TrustedRouter docs
-    # @param input (see LLM::Provider#embed)
-    # @param model (see LLM::Provider#embed)
-    # @param params (see LLM::Provider#embed)
-    # @raise (see LLM::Provider#request)
-    # @return (see LLM::Provider#embed)
-    def embed(input, model: "openai/text-embedding-3-small", **params)
-      super
-    end
-
-    ##
     # @raise [NotImplementedError]
     def files
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def images
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -83,5 +52,6 @@ module LLM
     def default_model
       "trustedrouter/auto"
     end
+
   end
 end

@@ -373,16 +373,18 @@ RSpec.describe LLM::Context do
   context "when configured with responses mode" do
     let(:provider) { LLM.openai(key: "test") }
     let(:model) { "gpt-5.4" }
-    let(:ctx) { LLM::Context.new(provider, model:, mode: :responses) }
-    let(:responses) { double }
+    let(:ctx) { LLM::Context.new(provider, model:, protocol: :responses) }
+    let(:responses) { double(default_params: {}) }
     let(:response) { double(choices: [LLM::Message.new("assistant", "Paris")]) }
 
     it "routes talk through the responses API" do
       allow(provider).to receive(:responses).and_return(responses)
-      expect(responses).to receive(:create).with(
-        array_including(have_attributes(content: "What is the capital of France?")),
-        hash_including(model:)
-      ).and_return(response)
+      expect(responses).to receive(:call).with(
+        "What is the capital of France?",
+        hash_including(model:),
+        anything,
+        anything
+      ).and_return([[], {}, response])
       expect(ctx.talk("What is the capital of France?")).to eq(response)
     end
 
@@ -390,7 +392,7 @@ RSpec.describe LLM::Context do
       compactor = Class.new(LLM::Compactor) { def call(**opts) = nil }
       ctx = described_class.new(provider, model:, compactor:)
       allow(provider).to receive(:responses).and_return(responses)
-      expect(responses).to receive(:create).ordered.and_return(response)
+      expect(responses).to receive(:call).ordered.and_return([[], {}, response])
       ctx.talk("What is the capital of France?")
     end
 
@@ -403,10 +405,12 @@ RSpec.describe LLM::Context do
       end
 
       it "holds the history, not the full messages" do
-        expect(responses).to receive(:create).with(
-          array_including(have_attributes(content: "What is the capital of France?")),
-          hash_including(input: [existing_message])
-        ).and_return(response)
+        expect(responses).to receive(:call).with(
+          "What is the capital of France?",
+          hash_including(model:),
+          [existing_message],
+          anything
+        ).and_return([[], {}, response])
         ctx.talk("What is the capital of France?")
       end
     end
@@ -418,22 +422,22 @@ RSpec.describe LLM::Context do
     let(:options) { {compactor_options: {keep: 2}, filter_options: {drop: 3}, intercept_options: {threshold: 1}} }
     let(:response) { response!(choices: [LLM::Message.new("assistant", "pong")]) }
 
-    context "with mode: :completions" do
-      let(:ctx) { described_class.new(provider, model:, mode: :completions, **options) }
+    context "with protocol: :completions" do
+      let(:ctx) { described_class.new(provider, model:, protocol: :completions, **options) }
 
       it "keeps them out of the request params" do
-        expect(provider).to receive(:complete).with(anything, hash_excluding(*options.keys)).and_return(response)
+        expect(provider.completions).to receive(:create).with(anything, hash_excluding(*options.keys)).and_return(response)
         ctx.talk("ping")
       end
     end
 
-    context "with mode: :responses" do
-      let(:ctx) { described_class.new(provider, model:, mode: :responses, **options) }
-      let(:responses) { double }
+    context "with protocol: :responses" do
+      let(:ctx) { described_class.new(provider, model:, protocol: :responses, **options) }
+      let(:responses) { double(default_params: {}) }
 
       it "keeps them out of the request params" do
         allow(provider).to receive(:responses).and_return(responses)
-        expect(responses).to receive(:create).with(anything, hash_excluding(*options.keys)).and_return(response)
+        expect(responses).to receive(:call).with(anything, hash_excluding(*options.keys), anything, anything).and_return([[], {}, response])
         ctx.talk("ping")
       end
     end
@@ -1207,7 +1211,7 @@ RSpec.describe LLM::Context do
       let(:limited) { proc { raise LLM::RateLimitError.new("too many") } }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(limited, limited, proc { response })
+        allow(provider.completions).to receive(:create).and_invoke(limited, limited, proc { response })
         allow(ctx).to receive(:sleep)
         ctx.talk("ping")
       end
@@ -1230,7 +1234,7 @@ RSpec.describe LLM::Context do
       let(:error) { LLM::RateLimitError.new("too many").tap { _1.retry_after = 7 } }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(provider.completions).to receive(:create).and_invoke(proc { raise error }, proc { response })
         allow(ctx).to receive(:sleep)
         ctx.talk("ping")
       end
@@ -1245,7 +1249,7 @@ RSpec.describe LLM::Context do
       let(:error) { LLM::RateLimitError.new("too many").tap { it.retry_after = 999_999_999 } }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(provider.completions).to receive(:create).and_invoke(proc { raise error }, proc { response })
         allow(ctx).to receive(:sleep)
         ctx.talk("ping")
       end
@@ -1260,7 +1264,7 @@ RSpec.describe LLM::Context do
       let(:error) { LLM::RateLimitError.new("too many").tap { it.retry_after = 9999 } }
 
       before do
-        allow(provider).to receive(:complete).and_raise(error)
+        allow(provider.completions).to receive(:create).and_raise(error)
         allow(ctx).to receive(:sleep)
       end
 
@@ -1275,7 +1279,7 @@ RSpec.describe LLM::Context do
       let(:error) { LLM::RateLimitError.new("too many") }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(proc { raise error }, proc { response })
+        allow(provider.completions).to receive(:create).and_invoke(proc { raise error }, proc { response })
         allow(ctx).to receive(:sleep)
         ctx.talk("ping")
       end
@@ -1289,7 +1293,7 @@ RSpec.describe LLM::Context do
       let(:ctx) { described_class.new(provider, retry_budget: 2) }
 
       before do
-        allow(provider).to receive(:complete).and_raise(LLM::RateLimitError.new("too many"))
+        allow(provider.completions).to receive(:create).and_raise(LLM::RateLimitError.new("too many"))
       end
 
       it "re-raises the rate limit error" do
@@ -1306,7 +1310,7 @@ RSpec.describe LLM::Context do
     end
 
     before do
-      allow(provider).to receive(:complete).and_return(response)
+      allow(provider.completions).to receive(:create).and_return(response)
       ctx.talk("ping")
     end
 
@@ -1323,7 +1327,7 @@ RSpec.describe LLM::Context do
     end
 
     before do
-      allow(provider).to receive(:complete).and_return(response)
+      allow(provider.completions).to receive(:create).and_return(response)
       ctx.talk("ping")
     end
 
@@ -1349,7 +1353,7 @@ RSpec.describe LLM::Context do
       let(:provider) { LLM.openrouter(key: "test") }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(record)
+        allow(provider.completions).to receive(:create).and_invoke(record)
         ctx.talk("ping")
       end
 
@@ -1362,7 +1366,7 @@ RSpec.describe LLM::Context do
       let(:provider) { LLM.deepseek(key: "test") }
 
       before do
-        allow(provider).to receive(:complete).and_invoke(record)
+        allow(provider.completions).to receive(:create).and_invoke(record)
         ctx.talk("ping")
       end
 
@@ -1377,7 +1381,7 @@ RSpec.describe LLM::Context do
 
       before do
         response
-        allow(provider).to receive(:complete).and_invoke(record)
+        allow(provider.completions).to receive(:create).and_invoke(record)
         [ctx, other].map { |c| Thread.new { c.talk("ping") } }.each(&:join)
       end
 

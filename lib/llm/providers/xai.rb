@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -14,15 +13,20 @@ module LLM
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk ["Tell me about this photo", ctx.local_file("/images/photo.png")]
   #   ctx.messages.select(&:assistant?).each { print "[#{_1.role}]", _1.content, "\n" }
-  class XAI < OpenAI
-    require_relative "xai/images"
+  class XAI < Provider
 
     ##
     # @param [String] host A regional host or the default ("api.x.ai")
     # @param key (see LLM::Provider#initialize)
     # @see https://docs.x.ai/docs/key-information/regions Regional endpoints
-    def initialize(host: "api.x.ai", **)
+    def initialize(host: "api.x.ai", base_path: "/v1", **)
       super
+    end
+
+    ##
+    # @return [LLM::OpenAI::Models]
+    def models
+      LLM::OpenAI::Models.new(self)
     end
 
     ##
@@ -39,32 +43,8 @@ module LLM
     end
 
     ##
-    # @return [LLM::XAI::Images]
-    def images
-      LLM::XAI::Images.new(self)
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
     # @raise [NotImplementedError]
     def responses
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -75,5 +55,6 @@ module LLM
     def default_model
       "grok-4.3"
     end
+
   end
 end

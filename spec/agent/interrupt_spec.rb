@@ -76,7 +76,7 @@ RSpec.describe "a turn interrupted between its requests" do
   let(:requests) { [] }
   let(:failing) { false }
 
-  let(:agent) { LLM::Agent.new(provider, model:, mode: :completions) }
+  let(:agent) { LLM::Agent.new(provider, model:, protocol: :completions) }
   let(:ctx) { agent.instance_variable_get(:@ctx) }
 
   before do
@@ -98,7 +98,7 @@ RSpec.describe "a turn interrupted between its requests" do
   describe "when the cancel arrives between two requests" do
     let(:tracer) { BlockingTracer.new(provider, arrived:, gate:) }
     let(:agent) do
-      LLM::Agent.new(provider, model:, mode: :completions, tracer:)
+      LLM::Agent.new(provider, model:, protocol: :completions, tracer:)
     end
     let(:caller) { ctx.instance_variable_get(:@caller) }
 
@@ -152,7 +152,7 @@ RSpec.describe "a turn interrupted between its requests" do
 
   describe "when the cancel arrives before the first request" do
     let(:agent) do
-      LLM::Agent.new(provider, model:, mode: :completions,
+      LLM::Agent.new(provider, model:, protocol: :completions,
                      compactor: BlockingCompactor,
                      compactor_options: {arrived:, gate:})
     end
@@ -179,7 +179,7 @@ RSpec.describe "a turn interrupted between its requests" do
   describe "when the cancel arrives while a retry is being waited out" do
     let(:failing) { true }
     let(:agent) do
-      LLM::Agent.new(provider, model:, mode: :completions,
+      LLM::Agent.new(provider, model:, protocol: :completions,
                      stream: BlockingRetry.new(arrived:, gate:),
                      retry_budget: 1)
     end

@@ -146,7 +146,7 @@ RSpec.describe "LLM::OpenAI::Files" do
   context "when asked to describe the contents of a file",
           vcr: {cassette_name: "openai/files/describe_freebsd.sysctl.pdf"} do
     subject { ctx.messages.find(&:assistant?).content.downcase[0..2] }
-    let(:ctx) { LLM::Context.new(provider, mode: :responses) }
+    let(:ctx) { LLM::Context.new(provider, protocol: :responses) }
     let(:file) { provider.files.create(file: "spec/fixtures/documents/freebsd.sysctl.pdf") }
     let(:prompt) do
       ctx.build_prompt do
@@ -168,7 +168,7 @@ RSpec.describe "LLM::OpenAI::Files" do
   context "when asked to describe the contents of a file",
           vcr: {cassette_name: "openai/files/describe_freebsd.sysctl_2.pdf"} do
     subject { ctx.messages.find(&:assistant?).content.downcase[0..2] }
-    let(:ctx) { LLM::Context.new(provider, mode: :responses) }
+    let(:ctx) { LLM::Context.new(provider, protocol: :responses) }
     let(:file) { provider.files.create(file: "spec/fixtures/documents/freebsd.sysctl.pdf") }
 
     before do

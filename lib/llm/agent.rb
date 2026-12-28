@@ -59,6 +59,7 @@ module LLM
       tools concurrency
       instructions confirm
       intercept intercept_options
+      protocol
     ])
     IVARS  = LLM.share!(%i[
       record name
@@ -467,7 +468,7 @@ module LLM
         else
           (self.class.respond_to?(field) ? self.class.public_send(field) : nil)
         end
-        resolve_symbol = !%i[concurrency].include?(field)
+        resolve_symbol = !%i[concurrency protocol].include?(field)
         resolved = resolvable != nil ? resolve_option(self, resolvable, resolve_symbol:) : resolvable
         resolved = [*resolved].map(&:to_s) if field == :confirm && resolved
         if field == :model
@@ -690,9 +691,10 @@ module LLM
     end
 
     ##
+    # Returns the protocol an agent talks through
     # @return [Symbol]
-    def mode
-      @ctx.mode
+    def protocol
+      @ctx.protocol
     end
 
     ##

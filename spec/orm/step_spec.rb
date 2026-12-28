@@ -31,7 +31,7 @@ RSpec.describe LLM::Step do
     end
     let(:record) { agent.create! }
     let(:reload_record) { ->(row) { row.class.find(row.id) } }
-    let(:ctx) { LLM::Context.new(provider, record:, mode: :completions) }
+    let(:ctx) { LLM::Context.new(provider, record:, protocol: :completions) }
 
     it "writes the conversation onto the record" do
       expect(reload_record.call(record).messages.last.content).to eq("hello")
@@ -55,7 +55,7 @@ RSpec.describe LLM::Step do
     end
     let(:record) { agent.create }
     let(:reload_record) { ->(row) { row.class[row.id] } }
-    let(:ctx) { LLM::Context.new(provider, record:, mode: :completions) }
+    let(:ctx) { LLM::Context.new(provider, record:, protocol: :completions) }
 
     it "writes the conversation onto the record" do
       expect(reload_record.call(record).messages.last.content).to eq("hello")

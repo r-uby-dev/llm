@@ -38,7 +38,7 @@ RSpec.describe "acts_as_agent" do
       end
 
       def set_context
-        {mode: :responses, store: false}
+        {protocol: :responses, store: false}
       end
 
       def described_by_the_model

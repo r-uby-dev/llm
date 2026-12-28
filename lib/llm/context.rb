@@ -101,9 +101,17 @@ module LLM
     attr_reader :llm
 
     ##
-    # Returns the context mode
+    # Returns the protocol a context talks through
+    # @param [Symbol] protocol
+    #  The protocol to talk through: :completions or :responses
     # @return [Symbol]
-    attr_reader :mode
+    def protocol(protocol = UNDEFINED)
+      if protocol.equal?(UNDEFINED)
+        @protocol
+      else
+        @protocol = protocol.to_sym
+      end
+    end
 
     ##
     # Returns the ORM record this context is bound to, or nil.
@@ -125,7 +133,7 @@ module LLM
     #  The parameters to maintain throughout the conversation.
     #  Any parameter the provider supports can be included and
     #  not only those listed here.
-    # @option params [Symbol] :mode
+    # @option params [Symbol] :protocol
     #   Defaults to `:responses` for OpenAI, otherwise it defaults
     #   to `:completions`.
     # @option params [String] :model Defaults to the provider's default model
@@ -155,12 +163,12 @@ module LLM
       @record = params.delete(:record)
       @id = params.delete(:id) || makeid
       raise LLM::Error, "an id must be a UUIDv7 string" unless LLM::Utils.uuidv7?(@id)
-      @mode = params.delete(:mode) || (llm.name == :openai ? :responses : :completions)
+      @protocol = (params.delete(:protocol) || @llm.default_protocol).to_sym
       tools = [*params.delete(:tools)]
-      @params = {model: llm.default_model, schema: nil}.compact.merge!(params)
+      @params = {model: @llm.default_model, schema: nil}.compact.merge!(params)
       @params[:tools] = tools unless tools.empty?
-      @params[:store] ||= false if @mode == :responses
-      @messages = LLM::Buffer.new(llm)
+      @params = proto.default_params.merge(@params)
+      @messages = LLM::Buffer.new(@llm)
       extra = @params.slice(:model, :tools).merge!(ctx: self, tracer:)
       @params[:stream] = LLM::Stream.try(@params[:stream], extra:)
       @compactor = {
@@ -259,7 +267,7 @@ module LLM
       @owner = @llm.request_owner
       @compactor[:klass].new(self).call(**@compactor[:options])
       repair!(@messages, prompt)
-      prompt, params, res = try { mode == :responses ? respond(prompt, params) : complete(prompt, params) }
+      prompt, params, res = try { call(prompt, params) }
       self.compacted = false
       if prompt.all?(&:tool_return?)
         @messages.concat prompt.map { LLM::Message.new(@llm.tool_role, _1.content, _1.extra) }
@@ -304,7 +312,7 @@ module LLM
     # @return [String]
     def inspect
       "#<#{LLM::Utils.object_id(self)} " \
-      "@llm=#{@llm.class}, @mode=#{@mode.inspect}, @params=#{@params.inspect}, " \
+      "@llm=#{@llm.class}, @protocol=#{@protocol.inspect}, @params=#{@params.inspect}, " \
       "@messages=#{@messages.inspect}>"
     end
 
@@ -641,6 +649,37 @@ module LLM
     private
 
     ##
+    # @api private
+    # Delivers a prompt to the provider, through whichever
+    # protocol this context talks, and answers with the
+    # messages that are new, the parameters that were sent,
+    # and the response.
+    # @param [Array<LLM::Message>, String, LLM::Prompt] prompt
+    # @param [Hash] params
+    # @return [Array]
+    def call(prompt, params)
+      @llm.with(**headers) do
+        history = @messages.to_a
+        params = @params.merge(params).reject { self.class.params.include?(_1.to_s) }
+        extra = params.slice(:model, :tools).merge!(ctx: self, tracer:, intercept:)
+        params[:stream] = LLM::Stream.try(params[:stream], extra:)
+        new_messages, params, res = proto.send(:call, prompt, params, history, self)
+        @stream = params[:stream]
+        [new_messages, params, res]
+      end
+    end
+
+    ##
+    # @api private
+    # @return [LLM::Completions, LLM::Protocol::Responses]
+    #  The object that speaks the protocol this context talks
+    #  through. It is `llm.completions` or `llm.responses`, by
+    #  name, with no condition in between.
+    def proto
+      @llm.public_send(@protocol)
+    end
+
+    ##
     # Returns the bound stream queue, if available.
     # @api private
     def queue
@@ -721,42 +760,6 @@ module LLM
       wait = wait.clamp(0, MAX_RETRY_WAIT)
       sleep(wait)
       retry
-    end
-
-    # Executes a turn through the Responses API.
-    # @api private
-    def respond(prompt, params)
-      @llm.with(**headers) do
-        history = @messages.to_a
-        params = @params.merge(params).reject { self.class.params.include?(_1.to_s) }
-        extra = params.slice(:model, :tools).merge!(ctx: self, tracer:, intercept:)
-        params[:stream] = LLM::Stream.try(params[:stream], extra:)
-        res_id = params[:store] == false ? nil : @messages.find(&:assistant?)&.response&.response_id
-        input = res_id ? [] : history
-        params[:input] = input
-        messages = filter_messages(prompt, params, key: :input)
-        @stream = params[:stream]
-        new_messages = messages[input.size..]
-        params = params.merge(previous_response_id: res_id, input:).compact
-        [new_messages, params, @llm.responses.create(messages, params)]
-      end
-    end
-
-    ##
-    # Executes a turn through the chat completions API.
-    # @api private
-    def complete(prompt, params)
-      @llm.with(**headers) do
-        history = @messages.to_a
-        params = params.merge(messages: history)
-        params = @params.merge(params).reject { self.class.params.include?(_1.to_s) }
-        extra = params.slice(:model, :tools).merge!(ctx: self, tracer:, intercept:)
-        params[:stream] = LLM::Stream.try(params[:stream], extra:)
-        messages = filter_messages(prompt, params)
-        @stream = params[:stream]
-        new_messages = messages[history.size..]
-        [new_messages, params, @llm.complete(messages, params)]
-      end
     end
 
     ##

@@ -24,7 +24,7 @@ RSpec.describe LLM::RequestAdapter::Tool do
     ]
   end
 
-  let(:saved) { LLM::Context.new(openai, mode: :responses) }
+  let(:saved) { LLM::Context.new(openai, protocol: :responses) }
 
   let(:file) { Tempfile.open(["llmrb", ".json"]) }
 
@@ -37,7 +37,7 @@ RSpec.describe LLM::RequestAdapter::Tool do
 
   describe "a conversation saved under OpenAI Responses" do
     let(:restored) { LLM::Context.new(llm).deserialize(path: file.path) }
-    let(:payload) { llm.send(:adapt, restored.messages) }
+    let(:payload) { dialect(llm).adapt(restored.messages) }
     let(:llm) { deepseek }
 
     it "restores into DeepSeek with completions-shaped tool calls" do
@@ -75,7 +75,7 @@ RSpec.describe LLM::RequestAdapter::Tool do
 
     let(:saved) { LLM::Context.new(google) }
     let(:restored) { LLM::Context.new(llm).deserialize(path: file.path) }
-    let(:payload) { llm.send(:adapt, restored.messages) }
+    let(:payload) { dialect(llm).adapt(restored.messages) }
     let(:llm) { google }
 
     it "replays the signature after a restore" do
@@ -110,7 +110,7 @@ RSpec.describe LLM::RequestAdapter::Tool do
       LLM::Context.new(google).deserialize(string: LLM.json.dump(document))
     end
 
-    let(:payload) { google.send(:adapt, restored.messages) }
+    let(:payload) { google.google.adapt(restored.messages) }
 
     it "recovers the signature its id carries" do
       expect(payload[1][:parts].first[:thoughtSignature]).to eq("abc123")
@@ -119,5 +119,9 @@ RSpec.describe LLM::RequestAdapter::Tool do
     it "keeps the call itself" do
       expect(payload[1][:parts].first[:functionCall][:name]).to eq("system")
     end
+  end
+
+  def dialect(llm)
+    llm.name == :google ? llm.google : llm.completions
   end
 end

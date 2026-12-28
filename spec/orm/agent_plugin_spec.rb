@@ -32,7 +32,7 @@ RSpec.describe "plugin :agent" do
       end
 
       def set_context
-        {mode: :responses, store: false}
+        {protocol: :responses, store: false}
       end
 
       def described_by_the_model

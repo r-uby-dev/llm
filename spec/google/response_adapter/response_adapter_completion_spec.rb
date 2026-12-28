@@ -2,12 +2,12 @@
 
 require "setup"
 
-RSpec.describe "LLM::Google::ResponseAdapter::Completion" do
+RSpec.describe "LLM::Protocol::Google::ResponseAdapter::Completion" do
   let!(:provider) { LLM.google(key: "test") }
   let(:body) { LLM::Object.from(candidates: [], usageMetadata:, modelVersion: "gemini-2.5-flash", responseId:) }
   let(:http_response) { Struct.new(:body).new(body) }
   let(:response) { LLM::Response.new(http_response) }
-  let(:completion) { LLM::Google::ResponseAdapter.adapt(response, type: :completion) }
+  let(:completion) { LLM::Protocol::Google::ResponseAdapter.adapt(response) }
 
   context "when responseId is present" do
     let(:usageMetadata) { nil }

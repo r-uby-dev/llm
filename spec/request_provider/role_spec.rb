@@ -71,7 +71,7 @@ RSpec.describe LLM::RequestAdapter::Role do
   private
 
   def roles(llm)
-    payload = llm.send(:adapt, messages.dup)
+    payload = llm.completions.adapt(messages.dup)
     payload = payload[:messages] if Hash === payload
     payload.flat_map { Array === it ? it.map { it[:role] } : it[:role] }
   end

@@ -10,7 +10,6 @@ RSpec.describe "LLM::Context: google" do
   let(:params) { {} }
 
   context LLM do
-    include_examples "LLM: web search", :google, match_requests_on: [:method]
   end
 
   context LLM::Context do
@@ -43,12 +42,12 @@ RSpec.describe "LLM::Context: google" do
     describe ".tool_id" do
       it "uses the function call id when given" do
         part = {"functionCall" => {"name" => "system", "id" => "abc123"}}
-        expect(LLM::Google.tool_id(part:, cindex: 0, pindex: 0)).to eq("google_abc123")
+        expect(LLM::Protocol::Google.tool_id(part:, cindex: 0, pindex: 0)).to eq("google_abc123")
       end
 
       it "falls back to candidate and part indexes" do
         part = {"functionCall" => {"name" => "system"}}
-        expect(LLM::Google.tool_id(part:, cindex: 2, pindex: 1)).to eq("google_call_2_1")
+        expect(LLM::Protocol::Google.tool_id(part:, cindex: 2, pindex: 1)).to eq("google_call_2_1")
       end
     end
 

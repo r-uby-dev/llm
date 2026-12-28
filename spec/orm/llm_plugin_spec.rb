@@ -20,7 +20,7 @@ RSpec.describe "plugin :llm" do
       end
 
       def set_context
-        {model: "gpt-5.4-mini", mode: :responses, store: false}
+        {model: "gpt-5.4-mini", protocol: :responses, store: false}
       end
     end
   end

@@ -17,7 +17,7 @@ RSpec.describe LLM::EventStream::Parser do
       end
     end.new
   end
-  let(:handler) { LLM::EventHandler.new(provider.class::StreamParser.new(stream)) }
+  let(:handler) { LLM::EventHandler.new(provider.send(:stream_parser).new(stream)) }
   subject(:parser) do
     described_class.new.tap do |instance|
       instance.register(handler)
@@ -255,7 +255,7 @@ RSpec.describe LLM::EventStream::Parser do
     end
 
     context "when given a streamed OpenAI Responses tool call" do
-      let(:handler) { LLM::EventHandler.new(LLM::OpenAI::Responses::StreamParser.new(stream)) }
+      let(:handler) { LLM::EventHandler.new(LLM::Protocol::Responses::StreamParser.new(stream)) }
       let(:system) do
         Class.new(LLM::Tool) do
           name "system"
@@ -297,7 +297,7 @@ RSpec.describe LLM::EventStream::Parser do
     end
 
     context "when given streamed OpenAI Responses reasoning content" do
-      let(:handler) { LLM::EventHandler.new(LLM::OpenAI::Responses::StreamParser.new(stream)) }
+      let(:handler) { LLM::EventHandler.new(LLM::Protocol::Responses::StreamParser.new(stream)) }
       let(:stream) do
         Class.new(LLM::Stream) do
           attr_reader :content, :reasoning_content

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -17,18 +16,21 @@ module LLM
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk "Hello"
   #   ctx.messages.select(&:assistant?).each { print "[#{_1.role}]", _1.content, "\n" }
-  class DeepSeek < OpenAI
-    require_relative "deepseek/request_adapter"
+  class DeepSeek < Provider
     require_relative "deepseek/response_adapter"
     require_relative "deepseek/files"
-    require_relative "deepseek/images"
-    include DeepSeek::RequestAdapter
 
     ##
     # @param (see LLM::Provider#initialize)
     # @return [LLM::DeepSeek]
-    def initialize(host: "api.deepseek.com", port: 443, ssl: true, **)
+    def initialize(host: "api.deepseek.com", base_path: "/v1", port: 443, ssl: true, **)
       super
+    end
+
+    ##
+    # @return [LLM::OpenAI::Models]
+    def models
+      LLM::OpenAI::Models.new(self)
     end
 
     ##
@@ -47,33 +49,9 @@ module LLM
     end
 
     ##
-    # @raise [LLM::DeepSeek::Images]
-    def images
-      LLM::DeepSeek::Images.new(self)
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def responses
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
-      raise NotImplementedError
+    # @return [LLM::Protocol::Completions]
+    def completions
+      @completions ||= LLM::Protocol::Completions.new(self).extend(LLM::Protocol::Completions::DeepSeek)
     end
 
     ##

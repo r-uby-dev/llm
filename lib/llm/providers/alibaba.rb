@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -23,7 +22,7 @@ module LLM
   #   llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"])
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk "Hello"
-  class Alibaba < OpenAI
+  class Alibaba < Provider
     require_relative "alibaba/error_handler"
 
     HOST = "dashscope-intl.aliyuncs.com"
@@ -54,31 +53,7 @@ module LLM
 
     ##
     # @raise [NotImplementedError]
-    def images
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
     def responses
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -104,5 +79,6 @@ module LLM
     def retry_budget
       8
     end
+
   end
 end

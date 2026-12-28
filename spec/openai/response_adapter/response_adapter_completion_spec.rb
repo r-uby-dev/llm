@@ -2,12 +2,12 @@
 
 require "setup"
 
-RSpec.describe "LLM::OpenAI::ResponseAdapter::Completion" do
+RSpec.describe "LLM::Protocol::Completions::ResponseAdapter::Completion" do
   let!(:provider) { LLM.openai(key: "test") }
   let(:body) { LLM::Object.from(choices: [], usage:, model: "test-model") }
   let(:http_response) { Struct.new(:body).new(body) }
   let(:response) { LLM::Response.new(http_response) }
-  let(:completion) { LLM::OpenAI::ResponseAdapter.adapt(response, type: :completion) }
+  let(:completion) { LLM::Protocol::Completions::ResponseAdapter.adapt(response) }
 
   context "when usage is nil" do
     let(:usage) { nil }

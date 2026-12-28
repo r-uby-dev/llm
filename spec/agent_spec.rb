@@ -35,7 +35,7 @@ RSpec.describe LLM::Agent do
         tracer.define_singleton_method(:stop_trace) { events << [:stop]; self }
       end
     end
-    let(:agent) { described_class.new(provider, mode: :responses, tracer:) }
+    let(:agent) { described_class.new(provider, protocol: :responses, tracer:) }
 
     before do
       allow(provider).to receive(:responses).and_return(responses)
@@ -59,7 +59,7 @@ RSpec.describe LLM::Agent do
     end
 
     context "when only the provider has a tracer" do
-      let(:agent) { described_class.new(provider, mode: :responses) }
+      let(:agent) { described_class.new(provider, protocol: :responses) }
 
       before do
         provider.tracer = tracer
@@ -476,7 +476,9 @@ RSpec.describe LLM::Agent do
 
     describe "#talk" do
       let(:agent) { agent_class.new(provider) }
-      let(:responses) { provider.responses }
+      let(:responses) { LLM::Protocol::Responses.new(provider) }
+
+      before { allow(provider).to receive(:responses).and_return(responses) }
       let(:prompt) do
         LLM::Prompt.new(provider) do
           system "You are helpful"
@@ -492,7 +494,7 @@ RSpec.describe LLM::Agent do
             .with(array_including(have_attributes(content: "hello")), instance_of(Hash))
             .and_return(res)
         else
-          expect(agent.llm).to receive(:complete)
+          expect(agent.llm.public_send(agent.llm.default_protocol)).to receive(:create)
             .with(array_including(have_attributes(content: "hello")), instance_of(Hash))
             .and_return(res)
         end
@@ -522,7 +524,7 @@ RSpec.describe LLM::Agent do
               .with(array_including(have_attributes(content: "You are helpful")), instance_of(Hash))
               .and_return(res)
           else
-            expect(agent.llm).to receive(:complete)
+            expect(agent.llm.public_send(agent.llm.default_protocol)).to receive(:create)
               .with(array_including(have_attributes(content: "You are helpful")), instance_of(Hash))
               .and_return(res)
           end
@@ -538,7 +540,7 @@ RSpec.describe LLM::Agent do
               .with(array_including(have_attributes(content: "hello"), have_attributes(content: "Earlier task context")), instance_of(Hash))
               .and_return(res)
           else
-            expect(agent.llm).to receive(:complete)
+            expect(agent.llm.public_send(agent.llm.default_protocol)).to receive(:create)
               .with(array_including(have_attributes(content: "hello"), have_attributes(content: "Earlier task context")), instance_of(Hash))
               .and_return(res)
           end
@@ -577,8 +579,8 @@ RSpec.describe LLM::Agent do
     end
 
     describe "#mode" do
-      subject { agent.mode }
-      it { is_expected.to eq(ctx.mode) }
+      subject { agent.protocol }
+      it { is_expected.to eq(ctx.protocol) }
     end
 
     describe "#cost" do
@@ -745,7 +747,7 @@ RSpec.describe LLM::Agent do
   end
 
   describe "tool loop concurrency" do
-    let(:agent) { described_class.new(provider, mode: :responses, tools: [tool], concurrency:) }
+    let(:agent) { described_class.new(provider, protocol: :responses, tools: [tool], concurrency:) }
     let(:ctx) { agent.instance_variable_get(:@ctx) }
 
     before do
@@ -835,7 +837,7 @@ RSpec.describe LLM::Agent do
     let(:tools) { [confirmed_tool, plain_tool] }
     let(:agent) do
       described_class.new(
-        provider, mode: :responses, tools:, confirm: ["confirmed"],
+        provider, protocol: :responses, tools:, confirm: ["confirmed"],
                   concurrency:, stream:
       )
     end
@@ -938,7 +940,7 @@ RSpec.describe LLM::Agent do
             klass.confirm("confirmed")
           end
         end
-        let(:agent) { agent_class.new(provider, mode: :responses, concurrency:) }
+        let(:agent) { agent_class.new(provider, protocol: :responses, concurrency:) }
 
         it "still invokes the callback" do
           call_functions
@@ -967,7 +969,7 @@ RSpec.describe LLM::Agent do
       Class.new(described_class) do
         tools tool_class
         tracer { tracer }
-      end.new(provider, mode: :responses)
+      end.new(provider, protocol: :responses)
     end
 
     describe "#talk" do
@@ -1023,7 +1025,7 @@ RSpec.describe LLM::Agent do
         end
       end
     end
-    let(:agent) { described_class.new(provider, mode: :responses, tools: [tool], stream:) }
+    let(:agent) { described_class.new(provider, protocol: :responses, tools: [tool], stream:) }
     let(:ctx) { agent.instance_variable_get(:@ctx) }
     let(:stream) do
       recorder = returned

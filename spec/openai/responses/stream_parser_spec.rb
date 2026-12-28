@@ -3,7 +3,7 @@
 require "setup"
 require "llm/providers/openai"
 
-RSpec.describe LLM::OpenAI::Responses::StreamParser do
+RSpec.describe LLM::Protocol::Responses::StreamParser do
   let(:stream) do
     Class.new(LLM::Stream) do
       attr_reader :content, :reasoning_content, :calls

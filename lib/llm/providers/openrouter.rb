@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -14,7 +13,7 @@ module LLM
   #   llm = LLM.openrouter(key: ENV["KEY"])
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk "Hello"
-  class OpenRouter < OpenAI
+  class OpenRouter < Provider
     HOST = "openrouter.ai"
     BASE_PATH = "/api/v1"
 
@@ -35,44 +34,8 @@ module LLM
     end
 
     ##
-    # Provides an embedding.
-    # @see https://openrouter.ai/docs/api/api-reference/embeddings/create-embeddings OpenRouter docs
-    # @param input (see LLM::Provider#embed)
-    # @param model (see LLM::Provider#embed)
-    # @param params (see LLM::Provider#embed)
-    # @raise (see LLM::Provider#request)
-    # @return (see LLM::Provider#embed)
-    def embed(input, model: "openai/text-embedding-3-small", **params)
-      super
-    end
-
-    ##
     # @raise [NotImplementedError]
     def files
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def images
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -83,5 +46,6 @@ module LLM
     def default_model
       "openrouter/auto"
     end
+
   end
 end

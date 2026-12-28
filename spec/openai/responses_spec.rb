@@ -2,7 +2,7 @@
 
 require "setup"
 
-RSpec.describe "LLM::OpenAI::Responses" do
+RSpec.describe "LLM::Protocol::Responses" do
   let(:key) { ENV["OPENAI_SECRET"] || "TOKEN" }
   let(:provider) { LLM.openai(key:) }
 
@@ -77,7 +77,7 @@ RSpec.describe "LLM::OpenAI::Responses" do
 
   context "when given a function call",
           vcr: {cassette_name: "openai/responses/function_call"} do
-    let(:ctx) { LLM::Context.new(provider, mode: :responses, tools: [tool]) }
+    let(:ctx) { LLM::Context.new(provider, protocol: :responses, tools: [tool]) }
     let(:tool) do
       LLM.function(:system) do |fn|
         fn.description "Runs system commands"
@@ -136,7 +136,7 @@ RSpec.describe "LLM::OpenAI::Responses" do
           vcr: {cassette_name: "openai/responses/bot_text_stream"} do
     let(:params) { {stream:} }
     let(:stream) { StringIO.new }
-    let(:ctx) { LLM::Context.new(provider, params.merge(mode: :responses)) }
+    let(:ctx) { LLM::Context.new(provider, params.merge(protocol: :responses)) }
     let(:system_prompt) do
       "Keep your answers short and concise, and provide three answers to the three questions. " \
       "There should be one answer per line. " \
@@ -168,7 +168,7 @@ RSpec.describe "LLM::OpenAI::Responses" do
   context "when given a context and a tool stream for responses",
           vcr: {cassette_name: "openai/responses/bot_tool_stream"} do
     let(:params) { {stream: true, tools: [tool]} }
-    let(:ctx) { LLM::Context.new(provider, params.merge(mode: :responses)) }
+    let(:ctx) { LLM::Context.new(provider, params.merge(protocol: :responses)) }
     let(:tool) do
       LLM.function(:system) do |fn|
         fn.description "Runs system commands"

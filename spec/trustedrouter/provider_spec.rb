@@ -17,7 +17,7 @@ RSpec.describe "LLM::TrustedRouter" do
   end
 
   it "builds the TrustedRouter provider with its API defaults" do
-    expect(provider).to be_a(LLM::OpenAI)
+    expect(provider).to be_a(LLM::Provider)
     expect(provider.name).to eq(:trustedrouter)
     expect(provider.default_model).to eq("trustedrouter/auto")
     expect(provider.instance_variable_get(:@host)).to eq("api.trustedrouter.com")
@@ -71,28 +71,9 @@ RSpec.describe "LLM::TrustedRouter" do
     expect(models.map(&:id)).to eq(["deepseek/deepseek-v4-flash", "trustedrouter/auto"])
   end
 
-  it "uses a TrustedRouter model ID for embeddings" do
-    request = stub_request(:post, "https://api.trustedrouter.com/v1/embeddings")
-      .with(body: hash_including("model" => "openai/text-embedding-3-small"))
-      .to_return(
-        status: 200,
-        headers: {"Content-Type" => "application/json"},
-        body: JSON.dump(
-          object: "list",
-          model: "openai/text-embedding-3-small",
-          data: [{object: "embedding", index: 0, embedding: [0.1, 0.2]}],
-          usage: {prompt_tokens: 1, total_tokens: 1}
-        )
-      )
-
-    response = provider.embed("ping")
-
-    expect(request).to have_been_requested.once
-    expect(response.embeddings).to eq([[0.1, 0.2]])
-  end
 
   it "does not expose unsupported OpenAI APIs" do
-    %i[files images audio moderations vector_stores].each do |api|
+    %i[files].each do |api|
       expect { provider.public_send(api) }.to raise_error(NotImplementedError)
     end
   end

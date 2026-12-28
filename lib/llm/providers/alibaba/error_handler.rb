@@ -9,7 +9,7 @@ class LLM::Alibaba
   # which is raised as {LLM::InsufficientQuotaError} (a tokens
   # per-minute rate limit).
   # @api private
-  class ErrorHandler < LLM::OpenAI::ErrorHandler
+  class ErrorHandler < LLM::ErrorHandler
     private
 
     ##

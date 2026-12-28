@@ -10,7 +10,7 @@ RSpec.shared_examples "inherited wrapper callbacks" do
       end
 
       def set_context
-        {mode: :responses, store: false}
+        {protocol: :responses, store: false}
       end
     end
   end
@@ -22,7 +22,7 @@ RSpec.shared_examples "inherited wrapper callbacks" do
     let(:wrapped) { wrap.call(Class.new(superclass)) }
 
     it "resolves the provider from the superclass" do
-      expect(row.llm).to be_a(LLM::OpenAI)
+      expect(row.llm).to be_a(LLM::Provider)
     end
 
     it "resolves the context params from the superclass" do

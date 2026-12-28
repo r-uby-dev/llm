@@ -3,7 +3,7 @@
 require "setup"
 require "llm/providers/ollama"
 
-RSpec.describe LLM::Ollama::StreamParser do
+RSpec.describe LLM::Protocol::Ollama::StreamParser do
   let(:stream) do
     Class.new(LLM::Stream) do
       attr_reader :calls
@@ -77,7 +77,7 @@ RSpec.describe LLM::Ollama::StreamParser do
 
     let(:body) do
       response = LLM::Response.new(Struct.new(:body).new(raw))
-      LLM::Ollama::ResponseAdapter.adapt(response, type: :completion).body
+      LLM::Protocol::Ollama::ResponseAdapter.adapt(response).body
     end
 
     it "keeps tool calls and thinking from later lines" do

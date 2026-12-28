@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -13,11 +12,11 @@ module LLM
   #   llm = LLM.zai(key: ENV["KEY"])
   #   ctx = LLM::Context.new(llm, stream: $stdout)
   #   ctx.talk "Hello"
-  class ZAI < OpenAI
+  class ZAI < Provider
     ##
     # @param [String] host A regional host or the default ("api.z.ai")
     # @param key (see LLM::Provider#initialize)
-    def initialize(host: "api.z.ai", **)
+    def initialize(host: "api.z.ai", base_path: "", **)
       super
     end
 
@@ -35,32 +34,8 @@ module LLM
     end
 
     ##
-    # @return [LLM::XAI::Images]
-    def images
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
     # @raise [NotImplementedError]
     def responses
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 

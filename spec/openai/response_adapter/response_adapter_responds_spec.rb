@@ -2,7 +2,7 @@
 
 require "setup"
 
-RSpec.describe "LLM::OpenAI::ResponseAdapter::Responds" do
+RSpec.describe "LLM::Protocol::Responses::ResponseAdapter::Responds" do
   let!(:provider) { LLM.openai(key: "test") }
   let(:body) do
     LLM::Object.from(
@@ -29,7 +29,7 @@ RSpec.describe "LLM::OpenAI::ResponseAdapter::Responds" do
   end
   let(:http_response) { Struct.new(:body).new(body) }
   let(:response) { LLM::Response.new(http_response) }
-  let(:responds) { LLM::OpenAI::ResponseAdapter.adapt(response, type: :responds) }
+  let(:responds) { LLM::Protocol::Responses::ResponseAdapter.adapt(response) }
 
   it "tolerates malformed tool arguments" do
     expect(responds.choices[0].extra[:tool_calls]).to eq(

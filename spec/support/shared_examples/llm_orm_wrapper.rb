@@ -3,7 +3,7 @@
 RSpec.shared_examples "a persisted llm record" do
   it "resolves a provider instance from the record" do
     expect(record.llm).to be_a(LLM::Provider)
-    expect(record.llm).to be_a(LLM::OpenAI)
+    expect(record.llm).to be_a(LLM::Provider)
     expect(record.llm.tracer).to be_a(LLM::Tracer::Logger)
   end
 
@@ -48,7 +48,7 @@ RSpec.shared_examples "a persisted agent record" do
 
   it "restores an LLM::Agent runtime" do
     expect(record.unwrap!).to be_a(LLM::Agent)
-    expect(record.unwrap!.mode).to eq(:responses)
+    expect(record.unwrap!.protocol).to eq(:responses)
   end
 
   it "reads agent defaults from the model class" do

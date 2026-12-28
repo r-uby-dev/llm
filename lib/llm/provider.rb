@@ -128,31 +128,6 @@ class LLM::Provider
   end
 
   ##
-  # Provides an embedding
-  # @param [String, Array<String>] input
-  #  The input to embed
-  # @param [String] model
-  #  The embedding model to use
-  # @param [Hash] params
-  #  Other embedding parameters
-  # @raise [NotImplementedError]
-  #  When the method is not implemented by a subclass
-  # @return [LLM::Response]
-  def embed(input, model: nil, **params)
-    raise NotImplementedError
-  end
-
-  ##
-  # @note
-  #  This feature is not implemented by all providers,
-  #  and it will raise NotImplementedError for providers
-  #  that do not support it.
-  # @return [LLM::Response]
-  def ocr(...)
-    raise NotImplementedError
-  end
-
-  ##
   # Provides an interface to the chat completions API.
   # Most users should use {LLM::Context#talk} or {LLM::Agent#talk} instead.
   #
@@ -175,7 +150,7 @@ class LLM::Provider
   #  When the method is not implemented by a subclass
   # @return [LLM::Response]
   def complete(prompt, params = {})
-    raise NotImplementedError
+    completions.create(prompt, params)
   end
 
   ##
@@ -200,27 +175,27 @@ class LLM::Provider
   end
 
   ##
+  # @return [Symbol]
+  #  The protocol this provider speaks by default
+  def default_protocol
+    :completions
+  end
+
+  ##
+  # @return [LLM::Protocol::Completions]
+  #  Returns an interface to the chat completions API
+  def completions
+    @completions ||= LLM::Protocol::Completions.new(self)
+  end
+
+  ##
   # @note
   # Compared to the chat completions API, the responses API
   # can require less bandwidth on each turn, maintain state
   # server-side, and produce faster responses.
-  # @return [LLM::OpenAI::Responses]
+  # @return [LLM::Protocol::Responses]
   #  Returns an interface to the responses API
   def responses
-    raise NotImplementedError
-  end
-
-  ##
-  # @return [LLM::OpenAI::Images, LLM::Google::Images]
-  #  Returns an interface to the images API
-  def images
-    raise NotImplementedError
-  end
-
-  ##
-  # @return [LLM::OpenAI::Audio]
-  #  Returns an interface to the audio API
-  def audio
     raise NotImplementedError
   end
 
@@ -235,20 +210,6 @@ class LLM::Provider
   # @return [LLM::OpenAI::Models]
   #  Returns an interface to the models API
   def models
-    raise NotImplementedError
-  end
-
-  ##
-  # @return [LLM::OpenAI::Moderations]
-  #  Returns an interface to the moderations API
-  def moderations
-    raise NotImplementedError
-  end
-
-  ##
-  # @return [LLM::OpenAI::VectorStore]
-  #  Returns an interface to the vector stores API
-  def vector_stores
     raise NotImplementedError
   end
 
@@ -346,16 +307,6 @@ class LLM::Provider
   # @return [Array<Class<LLM::Tool>>]
   def tools(*names)
     names.map { LLM::Tool.server(_1) }
-  end
-
-  ##
-  # Provides a web search capability
-  # @param [String] query The search query
-  # @raise [NotImplementedError]
-  #  When the method is not implemented by a subclass
-  # @return [LLM::Response]
-  def web_search(query:)
-    raise NotImplementedError
   end
 
   ##
@@ -507,19 +458,34 @@ class LLM::Provider
 
   private
 
+  ##
+  # @api private
+  # @return [String]
+  #  The path a chat completion is requested from
+  def completions_path
+    path("/chat/completions")
+  end
+
   def path(suffix, base_path: true)
     return suffix if !base_path || @base_path.empty?
     "#{@base_path}#{suffix}"
   end
 
-  attr_reader :base_uri, :timeout, :read_timeout, :connect_timeout, :ssl, :transport
+  attr_reader :base_uri, :timeout, :read_timeout, :connect_timeout, :ssl, :transport, :key
 
   ##
   # The headers to include with a request
   # @raise [NotImplementedError]
   #  (see LLM::Provider#complete)
   def headers
-    raise NotImplementedError
+    lock do
+      (@headers || {})
+      .merge(temporary_headers)
+      .merge(
+        "Content-Type" => "application/json",
+        "Authorization" => "Bearer #{@key}"
+      )
+    end
   end
 
   ##
@@ -528,7 +494,7 @@ class LLM::Provider
   # @raise [NotImplementedError]
   #  (see LLM::Provider#complete)
   def error_handler
-    raise NotImplementedError
+    LLM::ErrorHandler
   end
 
   ##
@@ -541,7 +507,7 @@ class LLM::Provider
   # @return [Class]
   #  Returns the provider-specific Server-Side Events (SSE) parser
   def stream_parser
-    raise NotImplementedError
+    LLM::Protocol::Completions::StreamParser
   end
 
   ##

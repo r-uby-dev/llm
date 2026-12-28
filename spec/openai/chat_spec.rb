@@ -10,7 +10,6 @@ RSpec.describe "LLM::Context: openai" do
   let(:params) { {} }
 
   context LLM do
-    include_examples "LLM: web search", :openai
   end
 
   context LLM::Context do

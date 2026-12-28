@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "../openai/files"
+
 class LLM::DeepSeek
   ##
   # The {LLM::DeepSeek::Files LLM::DeepSeek::Files} class provides a files

@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -19,12 +18,18 @@ module LLM
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk ["Tell me about this photo", ctx.local_file("/images/photo.png")]
   #   ctx.messages.select(&:assistant?).each { print "[#{_1.role}]", _1.content, "\n" }
-  class LlamaCpp < OpenAI
+  class LlamaCpp < Provider
     ##
     # @param (see LLM::Provider#initialize)
     # @return [LLM::LlamaCpp]
-    def initialize(host: "localhost", port: 8013, ssl: false, **)
+    def initialize(host: "localhost", base_path: "/v1", port: 8013, ssl: false, **)
       super
+    end
+
+    ##
+    # @return [LLM::OpenAI::Models]
+    def models
+      LLM::OpenAI::Models.new(self)
     end
 
     ##
@@ -42,31 +47,7 @@ module LLM
 
     ##
     # @raise [NotImplementedError]
-    def images
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def audio
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
     def responses
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -77,5 +58,6 @@ module LLM
     def default_model
       nil
     end
+
   end
 end

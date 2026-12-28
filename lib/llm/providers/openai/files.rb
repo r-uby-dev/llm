@@ -42,7 +42,7 @@ class LLM::OpenAI
       query = URI.encode_www_form(params)
       req = LLM::Transport::Request.get(path("/files?#{query}"), headers)
       res, span, tracer, request_id = execute(request: req, operation: "request")
-      res = ResponseAdapter.adapt(res, type: :enumerable)
+      res = LLM::Protocol::ResponseAdapter.adapt(res, type: :enumerable)
       tracer.on_request_finish(operation: "request", res:, span:, request_id:)
       res
     end
@@ -64,7 +64,7 @@ class LLM::OpenAI
       req["content-type"] = multi.content_type
       transport.set_body_stream(req, multi.body)
       res, span, tracer, request_id = execute(request: req, operation: "request")
-      res = ResponseAdapter.adapt(res, type: :file)
+      res = LLM::Protocol::ResponseAdapter.adapt(res, type: :file)
       tracer.on_request_finish(operation: "request", res:, span:, request_id:)
       res
     end
@@ -85,7 +85,7 @@ class LLM::OpenAI
       query = URI.encode_www_form(params)
       req = LLM::Transport::Request.get(path("/files/#{file_id}?#{query}"), headers)
       res, span, tracer, request_id = execute(request: req, operation: "request")
-      res = ResponseAdapter.adapt(res, type: :file)
+      res = LLM::Protocol::ResponseAdapter.adapt(res, type: :file)
       tracer.on_request_finish(operation: "request", res:, span:, request_id:)
       res
     end

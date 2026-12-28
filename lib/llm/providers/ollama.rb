@@ -17,12 +17,8 @@ module LLM
   #   ctx.messages.select(&:assistant?).each { print "[#{_1.role}]", _1.content, "\n" }
   class Ollama < Provider
     require_relative "ollama/error_handler"
-    require_relative "ollama/request_adapter"
     require_relative "ollama/response_adapter"
-    require_relative "ollama/stream_parser"
     require_relative "ollama/models"
-
-    include RequestAdapter
 
     HOST = "localhost"
 
@@ -40,40 +36,24 @@ module LLM
     end
 
     ##
-    # Provides an embedding
-    # @param input (see LLM::Provider#embed)
-    # @param model (see LLM::Provider#embed)
-    # @param params (see LLM::Provider#embed)
-    # @raise (see LLM::Provider#request)
-    # @return [LLM::Response]
-    def embed(input, model: default_model, **params)
-      params   = {model:}.merge!(params)
-      req      = LLM::Transport::Request.post("/v1/embeddings", headers)
-      req.body = LLM.json.dump({input:}.merge!(params))
-      res, span, tracer, request_id = execute(request: req, operation: "embeddings", model:)
-      res = ResponseAdapter.adapt(res, type: :embedding)
-      tracer.on_request_finish(operation: "embeddings", model:, res:, span:, request_id:)
-      res
+    # @return [Symbol]
+    #  Ollama talks its own chat protocol
+    def default_protocol
+      :ollama
     end
 
     ##
-    # Provides an interface to the chat completions API
-    # @see https://github.com/ollama/ollama/blob/main/docs/api.md#generate-a-chat-completion Ollama docs
+    # @return [LLM::Protocol::Ollama]
+    def ollama
+      @ollama ||= LLM::Protocol::Ollama.new(self)
+    end
+
+    ##
     # @param prompt (see LLM::Provider#complete)
     # @param params (see LLM::Provider#complete)
-    # @example (see LLM::Provider#complete)
-    # @raise (see LLM::Provider#request)
-    # @raise [LLM::PromptError]
-    #  When given an object a provider does not understand
     # @return [LLM::Response]
     def complete(prompt, params = {})
-      params, stream, tools, role = normalize_complete_params(params)
-      req = build_complete_request(prompt, params, role)
-      res, span, tracer, request_id = execute(request: req, stream: stream, operation: "chat", model: params[:model])
-      res = ResponseAdapter.adapt(res, type: :completion)
-        .extend(Module.new { define_method(:__tools__) { tools } })
-      tracer.on_request_finish(operation: "chat", model: params[:model], res:, span:, request_id:)
-      res
+      ollama.create(prompt, params)
     end
 
     ##
@@ -98,17 +78,6 @@ module LLM
       "qwen3:latest"
     end
 
-    ##
-    # @param [LLM::Function] fn
-    # @return [Hash]
-    def adapt_function(fn)
-      params = fn.params.to_h
-      {
-        type: "function", name: fn.name,
-        function: {name: fn.name, description: fn.description, parameters: params}
-      }.compact
-    end
-
     private
 
     def headers
@@ -123,27 +92,12 @@ module LLM
     end
 
     def stream_parser
-      LLM::Ollama::StreamParser
+      LLM::Protocol::Ollama::StreamParser
     end
 
     def error_handler
       LLM::Ollama::ErrorHandler
     end
 
-    def normalize_complete_params(params)
-      params = {role: :user, model: params.delete(:model) || default_model, stream: true}.merge!(params)
-      tools  = resolve_tools(params.delete(:tools))
-      params = [params, {format: params[:schema]}, adapt_tools(tools)].inject({}, &:merge!).compact
-      role, stream = params.delete(:role), LLM::Stream.try(params.delete(:stream))
-      [params.merge!(stream: stream.enabled?), stream, tools, role]
-    end
-
-    def build_complete_request(prompt, params, role)
-      messages = build_messages(prompt, params, role)
-      body = LLM.json.dump({messages: [adapt(messages)].flatten}.merge!(params))
-      req = LLM::Transport::Request.post("/api/chat", headers)
-      transport.set_body_stream(req, StringIO.new(body))
-      req
-    end
   end
 end

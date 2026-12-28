@@ -15,7 +15,7 @@ RSpec.describe "LLM::Mistral tool adaptation" do
   end
 
   describe "#normalize_complete_params" do
-    subject(:normalized) { provider.send(:normalize_complete_params, tools: [tool]) }
+    subject(:normalized) { provider.completions.send(:normalize_params, tools: [tool]) }
 
     it "keeps the nested function payload" do
       params, = normalized
@@ -47,7 +47,7 @@ RSpec.describe "LLM::Mistral tool adaptation" do
     end
 
     it "includes tool name on tool result messages" do
-      payload = provider.send(:adapt, [assistant, LLM::Message.new(:tool, result)], mode: :complete)
+      payload = provider.completions.adapt([assistant, LLM::Message.new(:tool, result)])
       expect(payload.last).to eq(
         role: "tool",
         name: "system",

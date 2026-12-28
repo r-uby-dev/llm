@@ -4,7 +4,6 @@ class LLM::DeepSeek
   ##
   # @private
   module ResponseAdapter
-    require_relative "response_adapter/image"
     module_function
 
     ##
@@ -20,10 +19,7 @@ class LLM::DeepSeek
     ##
     # @api private
     def select(type)
-      case type
-      when :image then LLM::DeepSeek::ResponseAdapter::Image
-      else LLM::OpenAI::ResponseAdapter.select(type)
-      end
+      LLM::Protocol::ResponseAdapter.select(type)
     end
   end
 end

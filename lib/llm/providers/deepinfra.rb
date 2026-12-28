@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require_relative "openai" unless defined?(LLM::OpenAI)
 
 module LLM
   ##
@@ -16,11 +15,9 @@ module LLM
   #   ctx = LLM::Context.new(llm)
   #   ctx.talk "Hello"
   #   ctx.messages.select(&:assistant?).each { print "[#{_1.role}]", _1.content, "\n" }
-  class DeepInfra < OpenAI
+  class DeepInfra < Provider
     HOST = "api.deepinfra.com"
     BASE_PATH = "/v1/openai"
-    require_relative "deepinfra/images"
-    require_relative "deepinfra/audio"
     require_relative "deepinfra/response_adapter"
 
     ##
@@ -40,52 +37,14 @@ module LLM
     end
 
     ##
-    # Provides an interface to DeepInfra's OpenAI-compatible image API.
-    # @see https://deepinfra.com/models/text-to-image DeepInfra image models
-    # @return [LLM::DeepInfra::Images]
-    def images
-      LLM::DeepInfra::Images.new(self)
-    end
-
-    ##
-    # Provides an embedding.
-    # @see https://deepinfra.com/BAAI/bge-m3 BAAI/bge-m3
-    # @param input (see LLM::Provider#embed)
-    # @param model (see LLM::Provider#embed)
-    # @param params (see LLM::Provider#embed)
-    # @raise (see LLM::Provider#request)
-    # @return (see LLM::Provider#embed)
-    def embed(input, model: "BAAI/bge-m3", **params)
-      super
-    end
-
-    ##
     # @raise [NotImplementedError]
     def responses
       raise NotImplementedError
     end
 
     ##
-    # @return [LLM::DeepInfra::Audio]
-    def audio
-      LLM::DeepInfra::Audio.new(self)
-    end
-
-    ##
     # @raise [NotImplementedError]
     def files
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def moderations
-      raise NotImplementedError
-    end
-
-    ##
-    # @raise [NotImplementedError]
-    def vector_stores
       raise NotImplementedError
     end
 
@@ -96,5 +55,6 @@ module LLM
     def default_model
       "zai-org/GLM-5.2"
     end
+
   end
 end

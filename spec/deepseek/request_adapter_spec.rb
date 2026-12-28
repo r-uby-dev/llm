@@ -4,9 +4,9 @@ require "setup"
 require "tempfile"
 require "llm/providers/deepseek"
 
-RSpec.describe "LLM::DeepSeek::RequestAdapter::Completion" do
+RSpec.describe "LLM::Protocol::Completions::Completion" do
   describe "#adapt" do
-    subject(:payload) { LLM::DeepSeek::RequestAdapter::Completion.new(provider, message).adapt }
+    subject(:payload) { provider.completions.adapt([message]).first }
 
     let(:provider) { LLM.deepseek(key: "test") }
 
@@ -152,7 +152,7 @@ RSpec.describe "LLM::DeepSeek::RequestAdapter schema adaptation" do
   end
 
   describe "#normalize_complete_params" do
-    subject(:normalized) { provider.send(:normalize_complete_params, schema:) }
+    subject(:normalized) { provider.completions.send(:normalize_params, schema:) }
 
     it "sets json_object response format" do
       params, = normalized

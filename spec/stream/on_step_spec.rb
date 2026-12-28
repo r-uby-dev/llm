@@ -7,11 +7,11 @@ RSpec.describe "LLM::Stream#on_step" do
   let(:response) { double("response", choices: []) }
   let(:stream) { LLM::Stream.new }
   let(:ctx) do
-    LLM::Context.new(provider, mode: :completions, model: "deepseek-chat", stream: stream)
+    LLM::Context.new(provider, protocol: :completions, model: "deepseek-chat", stream: stream)
   end
 
   before do
-    allow(ctx).to receive(:complete) { |prompt, params| [[], params, response] }
+    allow(ctx).to receive(:call) { |prompt, params| [[], params, response] }
   end
 
   describe ".try" do

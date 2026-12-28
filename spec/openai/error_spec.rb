@@ -3,7 +3,7 @@
 require "setup"
 require "llm/providers/openai"
 
-RSpec.describe LLM::OpenAI::ErrorHandler do
+RSpec.describe LLM::ErrorHandler do
   subject(:handler) { described_class.new(tracer, span, response, request_id) }
   let(:tracer) { LLM::Tracer::Null.new(nil) }
   let(:span) { nil }

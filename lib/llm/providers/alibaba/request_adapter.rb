@@ -7,7 +7,7 @@ class LLM::Alibaba
   # back to `json_object` — Alibaba does not support `json_schema`.
   # @api private
   module RequestAdapter
-    require_relative "../openai/schema"
-    include LLM::OpenAI::Schema
+    require_relative "../../protocol/completions/schema"
+    include LLM::Protocol::Completions::Schema
   end
 end
