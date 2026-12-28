@@ -61,6 +61,12 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+    - name: Install PostgreSQL headers
+      run: |
+        brew install libpq
+        pg_config="$(brew --prefix libpq)/bin/pg_config"
+        echo "PG_CONFIG=$pg_config" >> "$GITHUB_ENV"
+        echo "BUNDLE_BUILD__PG=--with-pg-config=$pg_config" >> "$GITHUB_ENV"
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
