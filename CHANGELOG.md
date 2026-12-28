@@ -13,6 +13,12 @@ Older releases: see [changelog/](changelog/).
 | Old | New |
 |-----|-----|
 | `llm.rb models.dev:download` | `llm.rb update-data` |
+| `LLM::Context#mode`, `LLM::Agent#mode` | `LLM::Context#protocol`, `LLM::Agent#protocol` |
+| `mode:` on a context or an agent | `protocol:` |
+| `LLM::OpenAI::Responses` | `LLM::Protocol::Responses` |
+| `llm.adapt_function(fn)` | `llm.completions.adapt_function(fn)`, or `#adapt_function` on the protocol the provider speaks |
+| `llm.embed`, `llm.ocr` | both are removed |
+| `llm.images`, `llm.audio`, `llm.moderations`, `llm.vector_stores` | all are removed |
 
 ### LLM::Context
 
@@ -108,13 +114,11 @@ Older releases: see [changelog/](changelog/).
   [`LLM::TrustedRouter`](https://r.uby.dev/api-docs/llm.rb/LLM/TrustedRouter.html)
   talks to TrustedRouter through its OpenAI-compatible API, and
   [`LLM.trustedrouter`](https://r.uby.dev/api-docs/llm.rb/LLM.html#trustedrouter-class_method)
-  builds one. It subclasses `LLM::OpenAI` with the host
+  builds one. It subclasses `LLM::Provider` with the host
   `api.trustedrouter.com` and the base path `/v1`, takes its key from
   `TRUSTEDROUTER_API_KEY` when none is given, and returns
-  `trustedrouter/auto` from `#default_model` and
-  `openai/text-embedding-3-small` from `#embed`. The endpoints it
-  does not speak - `#files`, `#images`, `#audio`, `#moderations` and
-  `#vector_stores` - raise `NotImplementedError`, and its model metadata
+  `trustedrouter/auto` from `#default_model`. The endpoint it does not
+  speak, `#files`, raises `NotImplementedError`, and its model metadata
   ships in `data/trustedrouter.json` for the registry.
 
 ### LLM::Google
@@ -179,4 +183,142 @@ Older releases: see [changelog/](changelog/).
   `models.dev:download` alias that shipped beside it is gone, and the old
   name reaches the console, which warns that the option is unknown and exits
   1.
+
+### LLM::Protocol
+
+* **protocol: add `LLM::Protocol::Completions`** <br>
+  [`LLM::Protocol::Completions`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Completions.html)
+  is the chat completions protocol, and it is one object for every provider
+  that speaks it. It is built from a provider and owns the dialect - the
+  request body, the roles, the response shape - where each provider wrote its
+  own. `#create` returns the `LLM::Response` of a completion,
+  `#default_params` returns the parameters a context starts from, and
+  `#adapt_function` returns the chat completions shape of a tool. A caller
+  reaches it by name, so it does not have to know whose chat completions API
+  it is talking to: `llm.completions.create("5 + 5 = X ?")`.
+
+* **protocol: add `LLM::Protocol::Responses`** <br>
+  [`LLM::Protocol::Responses`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Responses.html)
+  is the responses API protocol, and
+  [`LLM::OpenAI#responses`](https://r.uby.dev/api-docs/llm.rb/LLM/OpenAI.html#responses-instance_method)
+  returns one where it returned a `LLM::OpenAI::Responses`. It keeps
+  `#create`, `#get` and `#delete`, and returns `{store: false}` from
+  `#default_params` (`lib/llm/protocol/responses.rb:112`), the parameters a
+  context that talks through it starts from.
+
+* **protocol: add `LLM::Protocol::Google`** <br>
+  [`LLM::Protocol::Google`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Google.html)
+  is the generateContent protocol, and
+  [`LLM::Google#google`](https://r.uby.dev/api-docs/llm.rb/LLM/Google.html#google-instance_method)
+  returns one. It shares the interface of a completions protocol - `#create`,
+  `#default_params` and `#adapt_function` - and its `#create` builds the
+  `contents` body and the generation config of a Gemini request, streaming it
+  through `streamGenerateContent` when a stream is enabled.
+
+* **protocol: add `LLM::Protocol::Ollama`** <br>
+  [`LLM::Protocol::Ollama`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Ollama.html)
+  is the chat protocol Ollama speaks, and
+  [`LLM::Ollama#ollama`](https://r.uby.dev/api-docs/llm.rb/LLM/Ollama.html#ollama-instance_method)
+  returns one. Its `#create` posts to `/api/chat` and returns the
+  `LLM::Response` of the chat, and it asks for a stream unless the caller
+  turns one off (`lib/llm/protocol/ollama.rb:89`).
+
+### LLM::Provider
+
+* **provider: a provider names the protocol it speaks** <br>
+  [`LLM::Provider#default_protocol`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#default_protocol-instance_method)
+  returns `:completions` (`lib/llm/provider.rb:180`), the protocol a provider
+  speaks unless it says otherwise - OpenAI overrides it with `:responses`,
+  Google with `:google` and Ollama with `:ollama` - and
+  [`LLM::Provider#completions`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#completions-instance_method)
+  returns the
+  [`LLM::Protocol::Completions`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Completions.html)
+  interface a provider speaks, built once for the provider.
+
+* **provider: `#complete` delegates to the completions protocol** <br>
+  [`LLM::Provider#complete`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#complete-instance_method)
+  raised `NotImplementedError` where a provider implemented none of its own,
+  and it returns `completions.create(prompt, params)` now
+  (`lib/llm/provider.rb:152`), so every OpenAI-compatible provider implements
+  no `#complete` of its own now.
+
+* **provider: the embedding, OCR, image, audio, moderation and vector store
+  endpoints are removed** <br>
+  [`LLM::Provider`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html) no
+  longer declares `#embed`, `#ocr`, `#images`, `#audio`, `#moderations` or
+  `#vector_stores`, and no provider implements them, so a call to any of them
+  raises `NoMethodError` where it raised `NotImplementedError` or returned a
+  response. The interfaces behind them - the images, audio, moderation,
+  vector store and embedding clients that providers exposed - are removed
+  with them, while `#files` and `#models` remain.
+
+* **provider: a provider no longer inherits the protocol it speaks** <br>
+  [`LLM::Alibaba`](https://r.uby.dev/api-docs/llm.rb/LLM/Alibaba.html),
+  `LLM::DeepInfra`, `LLM::DeepSeek`, `LLM::Hanzo`, `LLM::LlamaCpp`,
+  `LLM::Mistral`, `LLM::Moonshot`, `LLM::OpenRouter`,
+  [`LLM::TrustedRouter`](https://r.uby.dev/api-docs/llm.rb/LLM/TrustedRouter.html),
+  `LLM::XAI` and `LLM::ZAI` subclass `LLM::Provider` now, where each of them
+  inherited the chat completions request, the headers, the stream parser and
+  the error handler of `LLM::OpenAI`. Each keeps its own host and base path,
+  and XAI, LlamaCpp and ZAI take a `base_path:` of their own - `/v1`, `/v1`
+  and `""` by default.
+
+* **provider: `#models` is no longer inherited from `LLM::OpenAI`** <br>
+  `LLM::XAI`, `LLM::LlamaCpp`, `LLM::TrustedRouter` and `LLM::DeepSeek` return
+  their model list from a `#models` of their own now, where they inherited
+  the OpenAI models interface, and `LLM::Alibaba`, `LLM::DeepInfra`,
+  `LLM::Hanzo`, `LLM::Moonshot`, `LLM::OpenRouter` and `LLM::ZAI` raise
+  `NotImplementedError` from it, the way a provider that names no models
+  interface does (`lib/llm/provider.rb:212`).
+
+### LLM::Context
+
+* **context: `#protocol` replaces `#mode`** <br>
+  [`LLM::Context#protocol`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#protocol-instance_method)
+  returns the protocol a context talks through, and sets it when it is given
+  one, where `#mode` was a reader alone. It is set by the `protocol:` option,
+  which replaces `mode:`, and defaults to the `#default_protocol` of the
+  provider (`lib/llm/context.rb:166`) rather than to `:responses` for OpenAI
+  by name, so a Google context talks to Gemini and an Ollama context to Ollama
+  without being told.
+
+### LLM::Agent
+
+* **agent: `#protocol` replaces `#mode`** <br>
+  [`LLM::Agent#protocol`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#protocol-instance_method)
+  returns the protocol its context talks through, and `protocol` is a field
+  of an agent, so `LLM::Agent.new(llm, protocol: :responses)` sets it the way
+  `mode:` did. It is passed through as the symbol it is given rather than
+  resolved as a method call, the way a symbol field is
+  (`lib/llm/agent.rb:471`), so `:completions` stays `:completions`.
+
+### LLM::Function
+
+* **function: `#adapt` takes the protocol, not the provider** <br>
+  [`LLM::Function#adapt`](https://r.uby.dev/api-docs/llm.rb/LLM/Function.html#adapt-instance_method)
+  returns `dialect.adapt_function(self)` now (`lib/llm/function.rb:479`),
+  where it returned `provider.adapt_function(self)`, so a function is shaped
+  by the protocol its turn speaks rather than by the provider it runs
+  through, and a provider that speaks two protocols shapes one tool two ways.
+
+### LLM
+
+* **runtime: add `LLM::ErrorHandler`** <br>
+  [`LLM::ErrorHandler`](https://r.uby.dev/api-docs/llm.rb/LLM/ErrorHandler.html)
+  is the error handler every provider falls back to now, where
+  [`LLM::Provider#error_handler`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#error_handler-instance_method)
+  raised `NotImplementedError`. It reads a `429` as `LLM::RateLimitError`, a
+  `401` as `LLM::UnauthorizedError`, a `404` as `LLM::NotFoundError` and a
+  `5XX` as `LLM::ServerError`, and `#raise_error!`
+  (`lib/llm/error_handler.rb:34`) raises that error, reading
+  `context_length_exceeded` out of an `invalid_request_error` as a
+  `LLM::ContextWindowError`.
+
+### LLM::Registry
+
+* **registry: add `LLM::Registry::Model#reasoning_options`** <br>
+  [`LLM::Registry::Model#reasoning_options`](https://r.uby.dev/api-docs/llm.rb/LLM/Registry/Model.html#reasoning_options-instance_method)
+  returns the reasoning effort values a model accepts - the `values` of the
+  `effort` entry in its `reasoning_options` metadata, as strings - and
+  returns `[]` when the model declares none (`lib/llm/registry/model.rb:105`).
 
