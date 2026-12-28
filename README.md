@@ -1723,69 +1723,6 @@ agent.talk "Hello"
 ```
 </details>
 
-#### Everything else
-
-<details><summary>A2A</summary>
-<br>
-
-The Agent 2 Agent (A2A) protocol has first-class support
-in llm.rb. The http and jsonrpc transports work out of the
-box. A2A skills are translated into subclasses of
-[`LLM::Tool`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html) that can be
-used with
-[`LLM::Context`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html) or
-[`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html).
-
-```ruby
-require "llm"
-
-llm   = LLM.deepseek
-a2a   = LLM::A2A.rest(url: "https://remote-agent.example.com")
-agent = LLM::Agent.new(llm, stream: $stdout, tools: a2a.skills)
-agent.talk "Run the skill"
-```
-</details>
-
-<details><summary>Images</summary>
-<br>
-
-A handful of providers can generate images from a text prompt.
-OpenAI, Google, xAI, and DeepInfra all support it. The API is
-the same across providers:
-
-```ruby
-require "llm"
-
-llm = LLM.openai
-res = llm.images.create(prompt: "a dog on a rocket to the moon")
-IO.copy_stream res.images[0], "rocket.png"
-```
-
-##### DeepSeek
-
-DeepSeek does not have a dedicated image model, but the runtime
-generates SVG vector graphics through its text model. Each
-generation produces a valid SVG document that can be converted
-to PNG with tools like `rsvg-convert`. Pass an existing agent
-to maintain a session across generations:
-
-```ruby
-require "llm"
-llm = LLM.deepseek
-
-##
-# First generation
-res = llm.images.create(prompt: "a rocket on the moon")
-IO.copy_stream res.images[0], "rocket.svg"
-
-##
-# Refine with follow-up prompts (shares context)
-res = llm.images.create(prompt: "add a dog next to the rocket",
-                        agent: res.agent)
-IO.copy_stream res.images[0], "rocket-with-dog.svg"
-```
-</details>
-
 ### Providers
 
 Each provider is constructed with a class-level factory method on
