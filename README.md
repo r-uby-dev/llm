@@ -1746,38 +1746,6 @@ agent.talk "Run the skill"
 ```
 </details>
 
-<details><summary>RAG</summary>
-<br>
-
-Most providers offer an embedding model that can be
-used for semantic search, or similarity search. An
-embedding model can generate embeddings that can then
-be stored in a database that is optimized for storing
-and querying vectors, such as SQLite's [sqlite-vec](https://github.com/asg017/sqlite-vec)
-or PostgreSQL's [pg-vector](https://github.com/pgvector/pgvector).
-
-llm.rb also includes support for OpenAI's vector store API. It
-provides a vector database as a HTTP service but we won't cover
-that here.
-
-```ruby
-require "llm"
-
-llm  = LLM.openai
-body = "llm.rb is Ruby's capable AI runtime."
-embedding = llm.embed([body]).embeddings.first
-
-# Document is your ActiveRecord or Sequel model
-# with a vector column (e.g. sqlite-vec or pgvector)
-Document.create!(
-  title: "llm.rb",
-  body:,
-  embedding:,
-)
-```
-
-</details>
-
 <details><summary>Images</summary>
 <br>
 
