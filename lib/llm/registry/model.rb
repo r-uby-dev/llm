@@ -100,6 +100,14 @@ class LLM::Registry
     end
 
     ##
+    # @return [Array<String>]
+    #  The reasoning effort values this model accepts
+    def reasoning_options
+      option = [*data.reasoning_options].find { _1["type"].to_s == "effort" }
+      option ? [*option["values"]].map(&:to_s) : []
+    end
+
+    ##
     # @return [Boolean]
     def structured_output?
       !!data.structured_output
