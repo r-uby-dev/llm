@@ -21,6 +21,9 @@ It can persist agent memory to the filesystem (no database or external deps need
 It can be extended with database support via both ActiveRecord and Sequel.     
 It can be extended with `curses` for console support.       
   
+It can intercept and modify a tool call before it happens.   
+It can intercept and modify a message before it is sent.   
+
 It supports concurrent **and** parallel tool execution (via `Ractor` and `Kernel.fork`).  
 Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
 
