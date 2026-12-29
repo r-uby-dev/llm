@@ -349,6 +349,8 @@ agent = LLM::Agent.new(llm, stream: $stdout, concurrency:)
 agent.talk "Find me an interesting Ruby project on GitHub", tools: mcp.tools
 ```
 
+<details><summary>Floo: runs production web apps for agents - hosting, Postgres, auth, scheduled jobs and storage</summary><br>
+
 The same HTTP transport can connect to any remote MCP
 server. For example, [Floo](https://getfloo.com/docs/guides/mcp)
 is a platform that runs production web apps for agents
@@ -371,6 +373,10 @@ mcp = LLM::MCP.http(
 agent = LLM::Agent.new(llm, stream: $stdout)
 agent.talk "List my Floo apps and show the latest deploy for each one", tools: mcp.tools
 ```
+
+</details>
+
+<details><summary>Magic Hour: generates images, video and audio, and its wait tools block until a file is ready</summary><br>
 
 Tools that take minutes need a longer read timeout than the
 default of 30 seconds. For example,
@@ -399,6 +405,10 @@ agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "Make a square image of a red bicycle in the rain and give me the link"
 ```
 
+</details>
+
+<details><summary>healthvietnam.com: 12 read-only clinical calculator and public-health reference tools, no auth</summary><br>
+
 Or connect to a public zero-auth remote MCP server with no
 `headers` or API key required — for example,
 [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)
@@ -417,6 +427,10 @@ mcp = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
 agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "List available medical guides and WHO Asia-Pacific clinical calculators"
 ```
+
+</details>
+
+<details><summary>MartLLM: looks up image, video, music and speech models and prices a request without spending</summary><br>
 
 A zero-auth server can also be the read-only half of a paid
 one. [MartLLM](https://martllm.com/docs/mcp?ref=agent:r-uby-llm)
@@ -437,6 +451,8 @@ mcp = LLM::MCP.http(url: "https://api.martllm.com/mcp/public")
 agent = LLM::Agent.new(llm, tools: mcp.tools, stream: $stdout)
 agent.talk "Which Kling video models are there, and what does a 5 second 720p clip cost on each?"
 ```
+
+</details>
 
 ##### builtin_tools.rb
 
