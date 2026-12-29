@@ -49,6 +49,8 @@ It ships builtin tools that are loaded on-demand.
 No doubt [FreeBSD users](lib/llm/tools/freebsd) will feel at home.   
 All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) by default.
 
+Built by a schizophrenic who "thinks different".
+
 Sounds good?  
 The rest of the README explains everything in detail.
 
