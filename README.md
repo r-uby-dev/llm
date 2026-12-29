@@ -21,8 +21,8 @@ It can persist agent memory to the filesystem (no database needed).
 It can be extended with database support via both ActiveRecord and Sequel.     
 It can be extended with 'curses' for console support.       
   
-It supports concurrent **and** parallel tool execution (via Ractor and Kernel.fork).  
-Concurrent execution provided by Fiber, Thread, and 'async' gem (optional).  
+It supports concurrent **and** parallel tool execution (via `Ractor` and `Kernel.fork`).  
+Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
 
 Ruby-first rather than Rails-first.   
 Works good with any Rack-based framework (including Rails).  
