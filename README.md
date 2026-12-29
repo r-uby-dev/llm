@@ -642,7 +642,7 @@ require "llm"
 require "llm/tools"
 
 llm   = LLM.deepseek
-tools = LLM::Tool.subclases.only(/^git-/, "read-file")
+tools = LLM::Tool.subclasses.only(/^git-/, "read-file")
 agent = Agent.new(llm, tools:, effort: "high")
 res   = agent.talk "discover bugs in this repo", stream: $stdout
 
