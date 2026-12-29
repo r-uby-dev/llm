@@ -35,38 +35,29 @@ class LLM::Agent
     ##
     # Stops an agent in its tracks.
     #
-    # When this method is called from
-    # the agent's thread but a different
-    # fiber an interrupt is raised on the
-    # caller's fiber.
-    #
-    # And when it is called from a thread
-    # other than the agent's thread, the
-    # interrupt is raised on the caller's
-    # thread.
+    # Under a scheduler the interrupt is delivered to
+    # the agent's fiber, whoever asks - a scheduler
+    # interrupts a Fiber, and the fiber is what is
+    # waiting on the socket. Without one it falls back
+    # to raising on the agent's thread.
     #
     # @return [void]
     def interrupt!
-      if thread.nil?
+      if fiber
         ##
-        # The agent is not running: nothing
-        # to interrupt, and a late cancel arrives
-        # here more often than one might think.
-        nil
-      elsif thread.equal?(Thread.current)
-        if fiber
-          ##
-          # The owner is an Async::Task when the agent
-          # runs under a scheduler, and a scheduler
-          # interrupts a Fiber.
-          target = fiber.respond_to?(:fiber) ? fiber.fiber : fiber
-          if scheduler
-            scheduler.fiber_interrupt(target, LLM::Interrupt.new("agent interrupted"))
-          else
-            target.raise(LLM::Interrupt, "agent interrupted")
-          end
+        # The owner is an Async::Task when the agent runs
+        # under a scheduler, and a scheduler interrupts a
+        # Fiber - from any thread, which is why this comes
+        # before the thread is asked anything.
+        target = fiber.respond_to?(:fiber) ? fiber.fiber : fiber
+        if scheduler
+          scheduler.fiber_interrupt(target, LLM::Interrupt.new("agent interrupted"))
+        elsif thread.nil? || thread.equal?(Thread.current)
+          target.raise(LLM::Interrupt, "agent interrupted")
+        elsif thread
+          thread.raise(LLM::Interrupt, "agent interrupted")
         end
-      else
+      elsif thread
         thread.raise(LLM::Interrupt, "agent interrupted")
       end
       nil

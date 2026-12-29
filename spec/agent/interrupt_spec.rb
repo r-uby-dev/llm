@@ -2,6 +2,7 @@
 
 require "setup"
 require "timeout"
+require "async"
 
 class BlockingTracer < LLM::Tracer
   attr_reader :interrupt_thread
@@ -240,6 +241,40 @@ RSpec.describe "a turn interrupted between its requests" do
         expect(scheduler).to have_received(:fiber_interrupt)
           .with(fiber, kind_of(LLM::Interrupt))
       end
+    end
+  end
+
+  describe "a turn interrupted under a scheduler" do
+    let(:tracer) { BlockingTracer.new(provider, arrived:, gate:) }
+    let(:agent) do
+      LLM::Agent.new(provider, model:, protocol: :completions, tracer:)
+    end
+    let(:interrupted) { Queue.new }
+    let(:crashed) { Queue.new }
+
+    before do
+      @reactor = Thread.new do
+        Async do |task|
+          result = nil
+          run = task.async { result = run_turn }
+          settle(arrived)
+          Thread.new { agent.interrupt! }.join
+          gate << :go
+          run.wait
+          interrupted << result
+        end
+      rescue Exception => ex
+        crashed << ex
+      end
+      @reactor.join(10)
+    end
+
+    it "interrupts the turn" do
+      expect(interrupted.pop).to be_a(LLM::Interrupt)
+    end
+
+    it "leaves the reactor standing" do
+      expect(crashed).to be_empty
     end
   end
 
