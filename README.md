@@ -19,7 +19,7 @@ It can be extended by optional dependencies that are loaded on-demand.
 
 It can persist agent memory to the filesystem (no database or external deps needed).  
 It can be extended with database support via both ActiveRecord and Sequel.     
-It can be extended with 'curses' for console support.       
+It can be extended with `curses` for console support.       
   
 It supports concurrent **and** parallel tool execution (via `Ractor` and `Kernel.fork`).  
 Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
