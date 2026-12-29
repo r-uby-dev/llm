@@ -14,15 +14,14 @@
 
 > An agentic runtime for system programmers - in Ruby. 
 
-A powerful AI runtime that requires nothing more
-than Ruby's standard library by default.  
-It can be extended with _optional_ dependencies that 
-includes ActiveRecord and Sequel for database support.
-  
+A powerful AI runtime that requires nothing more than Ruby's standard library by default
+but it can be extended by optional dependencies that are loaded on-demand.
+
 It can persist agent memory to the filesystem (no database needed).  
-It can be extended with 'curses' for console support (optional).     
+It can be extended with database support via both ActiveRecord and Sequel.     
+It can be extended with 'curses' for console support.       
   
-Also supports concurrent **and** parallel tool execution (via Ractor and Kernel.fork).  
+It supports concurrent **and** parallel tool execution (via Ractor and Kernel.fork).  
 Concurrent execution provided by Fiber, Thread, and 'async' gem (optional).  
 
 Ruby-first rather than Rails-first.   
