@@ -28,7 +28,7 @@ Its builtin tracers can trace an agent's footsteps from start to finish.
 It can be extended with your own tracer(s) (subclasses of `LLM::Tracer`).  
 
 It has a stream interface that can implement responsive UIs that update in real-time.  
-It can recover an agent who dies due to power failure or other unforseen circumstances.  
+It can recover an agent who dies due to power failure or other unforeseen circumstances.  
 
 It supports concurrent **and** parallel tool execution (via `Ractor` and `Kernel.fork`).  
 Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
