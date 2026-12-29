@@ -10,6 +10,10 @@
   </a>
 </p>
 
+**Badges**
+
+[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
+
 **Welcome**
 
 > An agentic runtime for system programmers - in Ruby. 
@@ -42,10 +46,6 @@ All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org
 
 Sounds good?  
 The rest of the README explains everything in detail.
-
-**Badges**
-
-[![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
 
 ## Install
 
