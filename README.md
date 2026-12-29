@@ -27,7 +27,7 @@ It can intercept and modify a message before it is sent.
 Its builtin tracers can trace an agent's footsteps from start to finish.  
 It can be extended with your own tracer(s) (subclasses of [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)).  
 
-It has a stream interface that can implement responsive UIs that update in real-time.  
+It has a [stream interface](#stream) that can implement responsive UIs that update in real-time.  
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
 
 It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
@@ -671,6 +671,7 @@ puts res.content
 
 <details>
 <summary>Stream</summary>
+<a id="stream" name="stream"></a>
 <br>
 
 A stream can be a simple IO object (eg `$stdout`)
