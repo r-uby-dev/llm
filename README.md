@@ -25,12 +25,12 @@ It can intercept and modify a tool call before it happens.
 It can intercept and modify a message before it is sent.   
 
 Its builtin tracers can trace an agent's footsteps from start to finish.  
-It can be extended with your own tracer(s) (subclasses of `LLM::Tracer`).  
+It can be extended with your own tracer(s) (subclasses of [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)).  
 
 It has a stream interface that can implement responsive UIs that update in real-time.  
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
 
-It supports concurrent **and** parallel tool execution (via `Ractor` and `Kernel.fork`).  
+It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
 Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
 
 Works good with any Rack-based framework (including Rails).  
@@ -38,7 +38,7 @@ Ruby-first rather than Rails-first.
 14+ providers.   
 
 It ships builtin tools that are loaded on-demand.  
-All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
+All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) **by default**.
 
 **Badges**
 
