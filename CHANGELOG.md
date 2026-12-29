@@ -38,6 +38,29 @@ Older releases: see [changelog/](changelog/).
   no `LLM::Function::Return` is restored as the provider's assistant role now,
   while one that holds a tool return keeps the tool role it was saved with.
 
+* **context: `#protocol` replaces `#mode`** <br>
+  [`LLM::Context#protocol`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#protocol-instance_method)
+  returns the protocol a context talks through, and sets it when it is given
+  one, where `#mode` was a reader alone. It is set by the `protocol:` option,
+  which replaces `mode:`, and defaults to the `#default_protocol` of the
+  provider (`lib/llm/context.rb:166`) rather than to `:responses` for OpenAI
+  by name, so a Google context talks to Gemini and an Ollama context to Ollama
+  without being told.
+
+* **context: add the `effort` parameter** <br>
+  [`LLM::Context#talk`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#talk-instance_method)
+  sends the `effort` a context was given - `LLM::Context.new(llm, effort:
+  "high")` - as the reasoning effort a request asks for, so a model that
+  reasons is told how hard to reason. The effort is checked against the
+  registry before the request leaves
+  (`lib/llm/context/validator.rb:56`): a model the registry says does not
+  reason raises
+  [`LLM::Error`](https://r.uby.dev/api-docs/llm.rb/LLM/Error.html), and so
+  does an effort the model's `reasoning_options` does not list. A model the
+  registry does not know is taken at its word, and the `effort` is dropped
+  from the request body once the protocol has spelled it
+  (`lib/llm/context.rb:647`).
+
 ### LLM::Tool
 
 * **tools: add `LLM::Tool::InternetAddress`** <br>
@@ -223,6 +246,17 @@ Older releases: see [changelog/](changelog/).
   `LLM::Response` of the chat, and it asks for a stream unless the caller
   turns one off (`lib/llm/protocol/ollama.rb:89`).
 
+* **protocol: `#effort_params` spells the effort a protocol takes** <br>
+  [`LLM::Protocol::Completions#effort_params`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Completions.html#effort_params-instance_method)
+  returns `{reasoning_effort: "high"}` for an effort, and
+  [`LLM::Protocol::Responses#effort_params`](https://r.uby.dev/api-docs/llm.rb/LLM/Protocol/Responses.html#effort_params-instance_method)
+  returns `{reasoning: {effort: "high"}}`, so the protocol a context talks
+  through settles how an effort is spelled rather than the caller.
+  `LLM::Protocol::Google#effort_params` and
+  `LLM::Protocol::Ollama#effort_params` return `{}` - an empty hash means the
+  protocol takes no effort yet (`lib/llm/protocol/google.rb:46`,
+  `lib/llm/protocol/ollama.rb:43`).
+
 ### LLM::Provider
 
 * **provider: a provider names the protocol it speaks** <br>
@@ -271,17 +305,6 @@ Older releases: see [changelog/](changelog/).
   `NotImplementedError` from it, the way a provider that names no models
   interface does (`lib/llm/provider.rb:212`).
 
-### LLM::Context
-
-* **context: `#protocol` replaces `#mode`** <br>
-  [`LLM::Context#protocol`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#protocol-instance_method)
-  returns the protocol a context talks through, and sets it when it is given
-  one, where `#mode` was a reader alone. It is set by the `protocol:` option,
-  which replaces `mode:`, and defaults to the `#default_protocol` of the
-  provider (`lib/llm/context.rb:166`) rather than to `:responses` for OpenAI
-  by name, so a Google context talks to Gemini and an Ollama context to Ollama
-  without being told.
-
 ### LLM::Agent
 
 * **agent: `#protocol` replaces `#mode`** <br>
@@ -291,6 +314,14 @@ Older releases: see [changelog/](changelog/).
   `mode:` did. It is passed through as the symbol it is given rather than
   resolved as a method call, the way a symbol field is
   (`lib/llm/agent.rb:471`), so `:completions` stays `:completions`.
+
+* **agent: add an `effort` field** <br>
+  [`LLM::Agent.effort`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#effort-class_method)
+  sets the reasoning effort an agent asks its context for, so
+  `set effort: "high"` and `LLM::Agent.new(llm, effort: "high")` both reach
+  the context the agent builds (`lib/llm/agent.rb:211`). The value is passed
+  through as it is given rather than resolved as a method call, the way a
+  symbol field is (`lib/llm/agent.rb:483`), so `:high` stays `:high`.
 
 ### LLM::Function
 
@@ -321,4 +352,22 @@ Older releases: see [changelog/](changelog/).
   returns the reasoning effort values a model accepts - the `values` of the
   `effort` entry in its `reasoning_options` metadata, as strings - and
   returns `[]` when the model declares none (`lib/llm/registry/model.rb:105`).
+
+### LLM::Console
+
+* **console: the console requires only the `curses` gem** <br>
+  [`LLM::Console`](https://r.uby.dev/api-docs/llm.rb/LLM/Console.html) asks
+  for `curses` alone now (`lib/llm/console.rb:15`), where it also required
+  the `kramdown` and `unicode-display_width` gems. The markdown the console
+  renders is parsed by a parser that ships with the gem
+  (`lib/llm/console/markdown.rb`), so `gem install curses` is all a console
+  needs.
+
+* **console: add `LLM::Console::Unicode`** <br>
+  [`LLM::Console::Unicode`](https://r.uby.dev/api-docs/llm.rb/LLM/Console/Unicode.html)
+  measures text in terminal columns: `#width`
+  (`lib/llm/console/unicode.rb:54`) returns two for the wide east asian
+  scripts and emoji, none for combining marks and variation selectors, and
+  one for everything else, and `#slice` (`lib/llm/console/unicode.rb:66`)
+  returns the longest leading piece of a string that fits a width.
 
