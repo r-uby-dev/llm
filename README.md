@@ -40,6 +40,9 @@ Ruby-first rather than Rails-first.
 It ships builtin tools that are loaded on-demand.  
 All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) by default.
 
+Sounds good?  
+The rest of the README explains everything in detail.
+
 **Badges**
 
 [![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
