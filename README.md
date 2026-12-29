@@ -1791,6 +1791,36 @@ rest default to chat completions.
 * **llama.cpp** (`LLM.llamacpp`)
 
 <details>
+<summary>Protocols</summary>
+<br>
+
+Different providers can speak different protocols
+and some providers can speak multiple protocols.
+Generally the defaults should be good enough but
+if for whatever reason you need to choose a protocol
+different than the default there are two main ways
+to do so:
+
+```ruby
+require "llm"
+
+##
+# As usual...
+llm = LLM.deepseek
+
+##
+# First approach
+# Speak the responses API (default = completions)
+agent = LLM::Agent.new(llm, protocol: :responses)
+
+##
+# Ditto: speak the responses API
+agent = LLM::Agent.new(llm)
+agent.protocol(:responses)
+```
+</details>
+
+<details>
 <summary>Implicit</summary>
 <br>
 
