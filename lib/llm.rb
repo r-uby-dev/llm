@@ -103,6 +103,28 @@ module LLM
   @registry = {}
 
   ##
+  # Global settings
+  @settings = LLM::Object.from(
+    database_format: :string,
+    agent_options: {}
+  )
+
+  ##
+  # Returns global default settings that can
+  # reduce duplication and be overriden at the
+  # call-site.
+  #
+  # @example
+  #   LLM.configure do
+  #     it.settings.database_format = :jsonb
+  #     it.settings.agent_options = { concurrency: :async }
+  #   end
+  # @return [LLM::Object]
+  def settings
+    @settings
+  end
+
+  ##
   # Returns the time via a monotonic clock
   # @return [Numeric]
   def now

@@ -89,10 +89,16 @@ module LLM::ActiveRecord
     #  Yields an instance of {LLM::Agent LLM::Agent}.
     # @return [void]
     def acts_as_agent(options = EMPTY_HASH, &block)
-      options = DEFAULTS.merge(options)
-      class_attribute :llm_plugin_options, instance_accessor: false, default: DEFAULTS unless respond_to?(:llm_plugin_options)
+      options = DEFAULTS.merge(format: LLM.settings.database_format).merge(options)
+      class_attribute :llm_plugin_options,
+                      instance_accessor: false,
+                      default: DEFAULTS unless respond_to?(:llm_plugin_options)
       self.llm_plugin_options = options.freeze
       extend Hooks
+      mapping = LLM.settings
+                   .agent_options
+                   .merge(options.except(*DEFAULTS.keys, :tracer))
+      __agent__.set(mapping) unless mapping.empty?
       block_given? ? class_exec(__agent__, &block) : nil
     end
 

@@ -490,7 +490,8 @@ module LLM
         resolvable = if params.key?(field)
           params.delete(field)
         else
-          (self.class.respond_to?(field) ? self.class.public_send(field) : nil)
+          value = self.class.respond_to?(field) ? self.class.public_send(field) : nil
+          value.nil? ? LLM.settings.agent_options[field] : value
         end
         resolve_symbol = !%i[concurrency protocol effort].include?(field)
         resolved = resolvable != nil ? resolve_option(self, resolvable, resolve_symbol:) : resolvable

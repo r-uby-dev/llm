@@ -53,7 +53,7 @@ module LLM::ActiveRecord
     #   Must resolve to an `LLM::Provider` instance for the current record.
     # @return [void]
     def acts_as_llm(options = EMPTY_HASH)
-      options = DEFAULTS.merge(options)
+      options = DEFAULTS.merge(format: LLM.settings.database_format).merge(options)
       class_attribute :llm_plugin_options, instance_accessor: false, default: DEFAULTS unless respond_to?(:llm_plugin_options)
       self.llm_plugin_options = options.freeze
       extend Hooks

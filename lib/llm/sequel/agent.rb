@@ -21,9 +21,14 @@ module LLM::Sequel
     end
 
     def self.configure(model, options = EMPTY_HASH, &block)
-      options = DEFAULTS.merge(options)
+      options = DEFAULTS.merge(format: LLM.settings.database_format).merge(options)
       model.db.extension :pg_json if %i[json jsonb].include?(options[:format])
       model.instance_variable_set(:@llm_agent_options, options.freeze)
+      mapping = LLM
+                .settings
+                .agent_options
+                .merge(options.except(*DEFAULTS.keys, :tracer))
+      model.__agent__.set(mapping) unless mapping.empty?
       block_given? ? model.instance_exec(model.__agent__, &block) : nil
     end
 

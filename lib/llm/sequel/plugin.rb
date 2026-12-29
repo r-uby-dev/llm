@@ -141,7 +141,7 @@ module LLM::Sequel
     #   Must resolve to an `LLM::Provider` instance for the current record.
     # @return [void]
     def self.configure(model, options = EMPTY_HASH)
-      options = DEFAULTS.merge(options)
+      options = DEFAULTS.merge(format: LLM.settings.database_format).merge(options)
       model.db.extension :pg_json if %i[json jsonb].include?(options[:format])
       model.instance_variable_set(:@llm_plugin_options, options.freeze)
     end
