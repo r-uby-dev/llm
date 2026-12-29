@@ -24,9 +24,11 @@ the 'async' gem (optional).
 
 Works with ActiveRecord, and Sequel (optional).   
 Works with and without Rails (optional).  
+Works with the 'curses' gem to provide a console for your agents (optional).
 
 It requires nothing but Ruby's standard library by default.   
 It can be extended with optional, opt-in dependencies.
+
 
 It ships builtin tools that are loaded on-demand.  
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
