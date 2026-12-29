@@ -674,6 +674,67 @@ puts res.reasoning_content
 puts res.content
 ```
 
+##### activerecord.rb
+
+So you can avoid duplication and repeating yourself again and again
+it is common to define an initializer that configures common defaults
+that will be shared by _all_ ActiveRecord-based agents. This feature also
+works with Sequel and even plain 
+[LLM::Agent](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html) 
+objects but was originally envisioned in a Rails application. Defaults can
+still be overriden on a case-by-case basis at the call site:
+
+###### config/initializers/llm.rb
+
+```ruby
+LLM.configure do
+  ##
+  # Configure all agents to persist to a PostgreSQL jsonb column by default
+  it.settings.database_format = :jsonb
+
+  ##
+  # Configure all agents to use 'async' for concurrency by default.
+  # Other agent-specific options can go here too.
+  it.settings.agent_options = { concurrency: :async }
+end
+```
+
+###### app/agents/david.rb
+
+```ruby
+class David < ApplicationRecord
+  ##
+  # From LLM.settings the 'jsonb' database format
+  # and the 'async' concurrency strategy are inherited.
+  acts_as_agent do |agent|
+    agent.set name: "david",
+              tools: :toolset
+  end
+
+  private
+
+  ##
+  # @return [LLM::Tool]
+  def toolset
+    [
+       *LLM::Tool.rubylang, 
+       *LLM::Tool.git,
+       LLM::Tool::ReadFile, 
+       LLM::Tool::EditFile, 
+       LLM::Tool::WriteFile
+    ]
+  end
+
+  ##
+  # This method must be defined.
+  # It can return any provider as long as it inherits from LLM::Provider.
+  # @return [LLM::Provider]
+  def set_provider
+    LLM.deepseek
+  end
+end
+```
+
 #### Essentials
 
 <details>
