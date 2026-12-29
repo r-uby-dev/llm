@@ -42,6 +42,7 @@ Ruby-first rather than Rails-first.
 14+ providers.   
 
 It ships builtin tools that are loaded on-demand.  
+[FreeBSD users](lib/llm/tools/freebsd) will feel at home.   
 All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) by default.
 
 Sounds good?  
