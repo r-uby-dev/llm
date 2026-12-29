@@ -714,7 +714,7 @@ class David < ApplicationRecord
   private
 
   ##
-  # @return [LLM::Tool]
+  # @return [Array<LLM::Tool>]
   def toolset
     [
        *LLM::Tool.rubylang, 
