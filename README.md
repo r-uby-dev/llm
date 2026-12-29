@@ -36,6 +36,8 @@ It can recover an agent who dies due to power failure or other unforeseen circum
 
 It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
 Concurrent execution provided by Fiber, Thread, and the optional [`async`](https://rubygems.org/gems/async) gem.  
+The abstraction is such that you can switch between Ractor, Kernel.fork, Thread, Fiber, and Async with
+one line of code. The runtime handles the hard parts.  
 
 Works good with any Rack-based framework (including Rails).  
 Ruby-first rather than Rails-first.   
