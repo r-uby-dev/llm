@@ -13,6 +13,13 @@
 #   llm = LLM.openai(key: ENV["KEY"])
 #   llm.completions.create("5 + 5 = X ?")
 class LLM::Protocol::Completions
+  require_relative "completions/request_adapter"
+  require_relative "completions/response_adapter"
+  require_relative "completions/schema"
+  require_relative "completions/stream_parser"
+  require_relative "completions/deepseek"
+  require_relative "completions/mistral"
+
   include RequestAdapter
 
   ##

@@ -13,6 +13,10 @@
 #   res2 = llm.responses.create "5 + 5 = X ?", role: :user, previous_response_id: res1.id
 #   [res1, res2].each { llm.responses.delete(_1) }
 class LLM::Protocol::Responses
+  require_relative "responses/request_adapter"
+  require_relative "responses/response_adapter"
+  require_relative "responses/stream_parser"
+
   include RequestAdapter
 
   ##
