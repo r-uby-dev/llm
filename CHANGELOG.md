@@ -6,7 +6,44 @@ Older releases: see [changelog/](changelog/).
 
 ## What's next
 
-*No unreleased changes yet. Check back after the next release.*
+### LLM
+
+* **core: add `LLM.settings`** <br>
+  [`LLM.settings`](https://r.uby.dev/api-docs/llm.rb/LLM.html#settings-class_method)
+  returns the [`LLM::Object`](https://r.uby.dev/api-docs/llm.rb/LLM/Object.html)
+  that holds the defaults a process sets once (`lib/llm.rb:107`):
+  `database_format`, `:string` by default, and `agent_options`, `{}` by
+  default. `LLM.configure` sets both, so `it.settings.database_format =
+  :jsonb` is the format a model stores a context in when it names none
+  (`lib/llm/active_record/acts_as_agent.rb:92`), and
+  `it.settings.agent_options = {concurrency: :async}` is the value an
+  agent field falls back to when its class names none
+  (`lib/llm/agent.rb:494`).
+
+### LLM::Agent
+
+* **agent: add a `metadata` slot** <br>
+  [`LLM::Agent.metadata`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#metadata-class_method)
+  sets a hash an application carries and llm.rb never reads, and a `Hash`
+  it is given is wrapped in an
+  [`LLM::Object`](https://r.uby.dev/api-docs/llm.rb/LLM/Object.html) so a
+  key reads as a method (`lib/llm/agent.rb:396`). The slot is set with
+  `set metadata: {tenant: "acme"}` or `LLM::Agent.new(llm, metadata:
+  {tenant: "acme"})`, and
+  [`LLM::Agent#metadata`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#metadata-instance_method)
+  returns it from an agent - an empty object when none was set.
+
+* **agent: an interrupt under a scheduler reaches the agent's fiber** <br>
+  [`LLM::Agent#interrupt!`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html#interrupt!-instance_method)
+  raised
+  [`LLM::Interrupt`](https://r.uby.dev/api-docs/llm.rb/LLM/Interrupt.html)
+  on the agent's thread when the caller was another thread, so under a
+  scheduler the raise landed on the thread an `Async::Reactor` runs in -
+  taking the reactor, and the process with it, down - rather than on the
+  fiber that was waiting on the socket. The fiber the turn recorded is the
+  target whenever there is one (`lib/llm/agent/interrupt.rb:46`): a
+  scheduler interrupts it with `fiber_interrupt`, whoever asks, and only
+  an agent with no fiber falls back to a raise on the thread.
 
 ## v26.0.0
 
