@@ -5,23 +5,32 @@ require "./lib/llm/version"
 Gem::Specification.new do |spec|
   spec.name = "llm.rb"
   spec.version = LLM::VERSION
-  spec.authors = ["Robert Gleeson",
+  spec.authors = ["AL Global",
+                  "Abhishek Acharya",
+                  "Anand Biju",
                   "Antar Azri",
-                  "Rodrigo Serrano",
                   "Azmi Muwahid",
+                  "Badri Vishal Pandey",
                   "George Pickett",
+                  "Joseph Perla",
+                  "Madhavi Dayma",
                   "Mika Mikasuki",
                   "Nikulin Nikita",
-                  "pttydou",
-                  "Samad Mahmood",
+                  "Robert Gleeson",
+                  "Rodrigo Serrano",
                   "Rohan Sharma",
-                  "erSpell",
-                  "Madhavi Dayma",
-                  "Vamsi-2581",
+                  "Runbo Li",
+                  "S;Co",
+                  "Samad Mahmood",
                   "Shahada",
+                  "Tuan Nguyen",
+                  "Vamsi-2581",
+                  "erSpell",
                   "jihtsan",
-                  "Badri Vishal Pandey",
-                  "Anand Biju"].sort
+                  "joo00der",
+                  "pdonohoe02",
+                  "pttydou",
+                  "w3lld1"].sort
   spec.email = ["robert@r.uby.dev"]
 
   spec.summary = "A powerful AI runtime that requires nothing more     "  \
@@ -31,7 +40,7 @@ Gem::Specification.new do |spec|
                  "Also supports concurrent AND parallel tool execution "  \
                  "(via Ractor and Kernel.fork). Ruby-first rather than "  \
                  "Rails-first."
-                 
+
   spec.description = spec.summary
 
   spec.license = "MIT"
