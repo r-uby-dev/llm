@@ -31,7 +31,7 @@ It has a stream interface that can implement responsive UIs that update in real-
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
 
 It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
-Concurrent execution provided by Fiber, Thread, and the optional `async` gem.  
+Concurrent execution provided by Fiber, Thread, and the optional [`async`](https://rubygems.org/gems/async) gem.  
 
 Works good with any Rack-based framework (including Rails).  
 Ruby-first rather than Rails-first.   
