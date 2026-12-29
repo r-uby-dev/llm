@@ -38,8 +38,9 @@ Gem::Specification.new do |spec|
                  "extended with optional dependencies that includes    "  \
                  "ActiveRecord, Sequel and 'curses' (console support). "  \
                  "Also supports concurrent AND parallel tool execution "  \
-                 "(via Ractor and Kernel.fork). Ruby-first rather than "  \
-                 "Rails-first."
+                 "(via Ractor and Kernel.fork). Concurrent execution   "  \
+                 "provided by Fiber, Thread, and async gem (optional). "  \
+                 "Ruby-first rather than Rails-first."
 
   spec.description = spec.summary
 

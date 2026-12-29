@@ -12,22 +12,19 @@
 
 **Welcome**
 
-> An agentic runtime for system programmers - in Ruby.
+> An agentic runtime for system programmers - in Ruby. 
+
+A powerful AI runtime that requires nothing more    
+than Ruby's standard library by default. It can be   
+extended with _optional_ dependencies that includes    
+ActiveRecord, Sequel and 'curses' (console support). 
+Also supports concurrent AND parallel tool execution 
+(via Ractor and Kernel.fork). Concurrent execution   
+provided by Fiber, Thread, and async gem (optional). 
+Ruby-first rather than Rails-first.
 
 The runtime supports concurrent and parallel tool execution.  
-14+ providers.  
-
-Parallel execution is provided by Ractor, and the
-fork system call  
-Concurrent execution is provided by Thread, Fiber, and 
-the 'async' gem (optional)  
-
-Works with ActiveRecord, and Sequel (optional)  
-Works with Rails and other Rack frameworks (optional)  
-Works with the 'curses' gem to provide a console for your agents (optional)  
-
-It requires only Ruby's standard library by default.    
-It can be extended with optional, opt-in dependencies.  
+14+ providers. 
 
 It ships builtin tools that are loaded on-demand.  
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
