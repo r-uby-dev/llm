@@ -18,8 +18,9 @@ A powerful AI runtime that requires nothing more
 than Ruby's standard library by default.  
 It can be extended with _optional_ dependencies that 
 includes ActiveRecord and Sequel for database support.  
-It can be extended with 'curses' for console support (optional).   
 It can persist agent memory to the filesystem (no database needed).  
+It can be extended with 'curses' for console support (optional).     
+  
 Also supports concurrent **and** parallel tool execution (via Ractor and Kernel.fork).  
 Concurrent execution provided by Fiber, Thread, and 'async' gem (optional).  
 
