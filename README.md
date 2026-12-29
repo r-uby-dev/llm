@@ -25,8 +25,8 @@ It can persist agent memory to the filesystem (no database or external deps need
 It can be extended with database support via both ActiveRecord and Sequel.     
 It can be extended with [`curses`](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
   
-It can intercept and modify a tool call before it happens (see [`LLM::Intercept`](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html)).  
-It can intercept and modify a message before it is sent (see [`LLM::MessageFilter`](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html)).  
+It can intercept and modify a tool call before it happens via [`LLM::Intercept`](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html).  
+It can intercept and modify a message before it is sent via [`LLM::MessageFilter`](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html)).  
 
 Its builtin tracers can trace an agent's footsteps from start to finish.  
 It can be extended with your own tracer(s) (subclasses of [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)).  
