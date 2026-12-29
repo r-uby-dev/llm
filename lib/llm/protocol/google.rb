@@ -37,6 +37,15 @@ class LLM::Protocol::Google
   end
 
   ##
+  # @param [String, Symbol] effort
+  # @return [Hash]
+  #  The request parameters that ask for this effort - this
+  #  protocol does not take one yet
+  def effort_params(effort)
+    {}
+  end
+
+  ##
   # Create a response
   # @param prompt (see LLM::Provider#complete)
   # @param params (see LLM::Provider#complete)

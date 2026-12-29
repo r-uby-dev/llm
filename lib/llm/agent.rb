@@ -59,7 +59,7 @@ module LLM
       tools concurrency
       instructions confirm
       intercept intercept_options
-      protocol
+      effort protocol
     ])
     IVARS  = LLM.share!(%i[
       record name
@@ -201,6 +201,18 @@ module LLM
         @concurrency
       else
         @concurrency = concurrency
+      end
+    end
+
+    ##
+    # Set or get the reasoning effort an agent asks for
+    # @param [String, Symbol, nil] effort
+    # @return [String, Symbol, nil]
+    def self.effort(effort = UNDEFINED)
+      if effort.equal?(UNDEFINED)
+        @effort
+      else
+        @effort = effort
       end
     end
 
@@ -468,7 +480,7 @@ module LLM
         else
           (self.class.respond_to?(field) ? self.class.public_send(field) : nil)
         end
-        resolve_symbol = !%i[concurrency protocol].include?(field)
+        resolve_symbol = !%i[concurrency protocol effort].include?(field)
         resolved = resolvable != nil ? resolve_option(self, resolvable, resolve_symbol:) : resolvable
         resolved = [*resolved].map(&:to_s) if field == :confirm && resolved
         if field == :model

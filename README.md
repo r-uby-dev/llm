@@ -619,6 +619,38 @@ agent = LLM::Agent.new(llm, tools:, stream: Stream.new)
 agent.talk("what's happening on r-uby-dev/llm?")
 ```
 
+##### reasoning.rb
+
+For models that can reason the `effort` parameter can
+be given to define how much effort the model will use
+when reasoning. The higher the effort the longer you can
+expect for a response because the model will spend more
+time "thinking" about the task at hand. The model's thought
+process can be obtained through 
+[LLM::Response#reasoning_content](https://r.uby.dev/api-docs/llm.rb/LLM/Contract/Completion.html#reasoning_content-instance_method)
+across all providers. This feature is not available across
+all models:
+
+
+```ruby
+require "llm"
+require "llm/tools"
+
+llm   = LLM.deepseek
+tools = LLM::Tool.subclases.only(/^git-/, "read-file")
+agent = Agent.new(llm, tools:, effort: "high")
+res   = agent.talk "discover bugs in this repo", stream: $stdout
+
+##
+# The thought process behind the response
+puts res.reasoning_content
+
+##
+# The model's standard response
+# (whatever was written to $stdout)
+puts res.content
+```
+
 #### Essentials
 
 <details>

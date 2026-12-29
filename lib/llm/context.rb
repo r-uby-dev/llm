@@ -36,9 +36,11 @@ module LLM
   class Context
     require_relative "context/serializer"
     require_relative "context/deserializer"
+    require_relative "context/validator"
 
     include Serializer
     include Deserializer
+    include Validator
 
     ##
     # The longest one retry waits for a server-supplied delay, in
@@ -58,26 +60,6 @@ module LLM
     # @return [Integer]
     def self.schema_version
       2
-    end
-
-    ##
-    # Asserts that a payload can be restored by this runtime.
-    #
-    # A payload is readable when it carries a version no newer
-    # than this runtime writes, so a payload from version 1 is
-    # still readable. A payload written by a newer runtime is
-    # refused, and one that carries no version at all is
-    # refused too.
-    # @param [Integer, nil] version
-    #  The version a payload carries
-    # @raise [LLM::Error]
-    #  When the payload cannot be restored
-    # @return [void]
-    def self.validate_schema!(version:)
-      return if version and version <= schema_version
-      raise LLM::Error, "the payload was written by another version of " \
-                        "llm.rb (schema_version #{version.inspect}, this " \
-                        "runtime reads up to #{schema_version})"
     end
 
     ##
@@ -661,6 +643,8 @@ module LLM
       @llm.with(**headers) do
         history = @messages.to_a
         params = @params.merge(params).reject { self.class.params.include?(_1.to_s) }
+        validate_effort!(params)
+        params.merge!(proto.effort_params(params.delete(:effort))) if params[:effort]
         extra = params.slice(:model, :tools).merge!(ctx: self, tracer:, intercept:)
         params[:stream] = LLM::Stream.try(params[:stream], extra:)
         new_messages, params, res = proto.send(:call, prompt, params, history, self)
@@ -730,7 +714,6 @@ module LLM
     end
 
     ##
-    #
     # Runs a network call, retrying it when the request is rate limited
     # ({LLM::RateLimitError}) or times out (`Timeout::Error`, which covers
     # `Net::OpenTimeout` and `Net::ReadTimeout`), up to the retry budget.

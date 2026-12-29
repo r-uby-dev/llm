@@ -29,6 +29,14 @@ class LLM::Protocol::Responses
   end
 
   ##
+  # @param [String, Symbol] effort
+  # @return [Hash]
+  #  The request parameters that ask for this effort
+  def effort_params(effort)
+    {reasoning: {effort: effort.to_s}}
+  end
+
+  ##
   # Create a response
   # @see https://platform.openai.com/docs/api-reference/responses/create OpenAI docs
   # @param prompt (see LLM::Provider#complete)

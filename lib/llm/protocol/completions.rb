@@ -40,6 +40,14 @@ class LLM::Protocol::Completions
   end
 
   ##
+  # @param [String, Symbol] effort
+  # @return [Hash]
+  #  The request parameters that ask for this effort
+  def effort_params(effort)
+    {reasoning_effort: effort.to_s}
+  end
+
+  ##
   # Create a completion
   # @param prompt (see LLM::Provider#complete)
   # @param params (see LLM::Provider#complete)
