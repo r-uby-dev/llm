@@ -461,7 +461,7 @@ agent.talk "Which Kling video models are there, and what does a 5 second 720p cl
 
 </details>
 
-##### builtin_tools.rb
+##### tools.rb
 
 <details>
 <summary>Show GIF</summary>
@@ -503,7 +503,7 @@ agent.talk "what's happening on the ruby-lang bug tracker?"
 puts stream.string
 ```
 
-##### filter_tools.rb
+###### tools.rb: filter
 
 The [LLM::Tool.subclasses](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#subclasses-class_method), 
 [LLM::Tool.registry](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#registry-class_method) and 
@@ -544,7 +544,7 @@ tools = LLM::Tool
           .only("ls", "mkdir", "unix-pwd")
 ```
 
-##### server_tools.rb
+###### tools.rb: server-side
 
 The 
 [LLM::Provider#tools](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#tools-instance_method) 
