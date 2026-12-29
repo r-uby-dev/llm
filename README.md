@@ -29,10 +29,10 @@ It can intercept and modify a tool call before it happens via [`LLM::Intercept`]
 It can intercept and modify a message before it is sent via [`LLM::MessageFilter`](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html).  
 
 Its builtin tracers can trace an agent's footsteps from start to finish.  
-It can be extended with your own tracer(s) (subclasses of [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)).  
+It can be extended with your own tracer(s) via [`LLM::Tracer`](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html).  
 
 Its builtin compactors can reclaim space in the context window before it becomes full.   
-It can be extended with your own compactor(s) (subclasses of [`LLM::Compactor`](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html)).  
+It can be extended with your own compactor(s) via [`LLM::Compactor`](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html).  
 
 It has a [stream interface](#stream) that can implement responsive UIs that update in real-time.  
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
