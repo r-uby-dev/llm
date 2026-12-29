@@ -21,10 +21,10 @@ includes ActiveRecord, Sequel and 'curses' (console support).
   
 Also supports concurrent **and** parallel tool execution (via Ractor and Kernel.fork).  
 Concurrent execution provided by Fiber, Thread, and 'async' gem (optional).  
-Ruby-first rather than Rails-first.
 
-The runtime supports concurrent and parallel tool execution.  
-14+ providers. 
+Ruby-first rather than Rails-first.   
+Works good with any Rack-based framework (including Rails).  
+14+ providers.  
 
 It ships builtin tools that are loaded on-demand.  
 All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
