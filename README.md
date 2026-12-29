@@ -19,7 +19,7 @@ It can be extended by optional dependencies that are loaded on-demand.
 
 It can persist agent memory to the filesystem (no database or external deps needed).  
 It can be extended with database support via both ActiveRecord and Sequel.     
-It can be extended with `curses` for console support.       
+It can be extended with [`curses`](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
   
 It can intercept and modify a tool call before it happens.   
 It can intercept and modify a message before it is sent.   
