@@ -17,7 +17,8 @@
 A powerful AI runtime that requires nothing more
 than Ruby's standard library by default.  
 It can be extended with _optional_ dependencies that 
-includes ActiveRecord and Sequel for database support.  
+includes ActiveRecord and Sequel for database support.
+  
 It can persist agent memory to the filesystem (no database needed).  
 It can be extended with 'curses' for console support (optional).     
   
