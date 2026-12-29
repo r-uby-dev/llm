@@ -38,9 +38,9 @@ All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
 
 ## Install
 
-##### Latest (v25)
+##### Latest (v26)
 
-v25 is the recommended release. <br>
+v26 is the recommended release. <br>
 Requires Ruby4+, JSON v3, and the latest versions of 
 ActiveRecord|Sequel (optional).
 
@@ -1768,9 +1768,10 @@ Each provider is constructed with a class-level factory method on
 or
 [`LLM::Agent`](https://r.uby.dev/api-docs/llm.rb/LLM/Agent.html). The
 same API drives every one of them, so switching providers is a one-line
-change. One default differs: an OpenAI context speaks the Responses API
-(`mode: :responses`) unless it is built with `mode: :completions`, while
-every other provider defaults to chat completions.
+change. Some defaults differ: an OpenAI context speaks the Responses API
+(`protocol: :responses`) unless it is built with `protocol: :completions`, a
+Google context speaks Gemini and an Ollama context speaks Ollama, while the
+rest default to chat completions.
 
 #### What providers does llm.rb support?
 

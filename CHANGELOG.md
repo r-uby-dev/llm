@@ -1,10 +1,31 @@
 > Changelog <br>
 > [r.uby.dev](https://r.uby.dev) project
 
-This file covers the unreleased series. <br> 
+This file covers the v26 series. <br> 
 Older releases: see [changelog/](changelog/).
 
 ## What's next
+
+*No unreleased changes yet. Check back after the next release.*
+
+## v26.0.0
+
+Changes since `v25.0.0`.
+
+A chat dialect is a protocol object now: the chat completions, responses, Gemini
+and Ollama dialects are `LLM::Protocol::*` objects a provider returns, `#mode`
+became `#protocol` on a context and an agent, `LLM::OpenAI::Responses` is gone,
+and eleven providers in the `LLM::Provider` section inherit `LLM::Provider` and
+the completions protocol where they inherited `LLM::OpenAI`. The same section
+removes the embedding, OCR, image, audio, moderation and vector store endpoints.
+`LLM::Tool::Filter`, added across the `LLM::Tool`, `LLM::MCP` and `LLM::A2A`
+sections, narrows a tool list with `#only` and `#except`, and the
+`LLM::TrustedRouter` section adds a provider. A reasoning effort reaches a
+request through the `LLM::Context`, `LLM::Agent`, `LLM::Protocol` and
+`LLM::Registry` sections, `LLM::ErrorHandler` is the default error handler in
+the `LLM` section, the `CLI` and `LLM::Console` sections add `llm.rb console`,
+and the `LLM::Context` section reworks the role a reply and a restored message
+are stored under.
 
 ### Breaking
 
