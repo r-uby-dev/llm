@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
 ##
-# The {LLM::Protocol::Responses LLM::Protocol::Responses} class provides
+# The
+# {LLM::Protocol::Responses LLM::Protocol::Responses}
+# class provides
 # an interface for [OpenAI's response API](https://platform.openai.com/docs/guides/conversation-state?api-mode=responses).
 #
 # @example example #1
@@ -21,7 +23,7 @@ class LLM::Protocol::Responses
 
   ##
   # @return [LLM::Provider]
-  #  The provider this dialect talks to
+  # The provider this dialect talks to
   attr_reader :llm
 
   ##
@@ -35,7 +37,7 @@ class LLM::Protocol::Responses
   ##
   # @param [String, Symbol] effort
   # @return [Hash]
-  #  The request parameters that ask for this effort
+  # The request parameters that ask for this effort
   def effort_params(effort)
     {reasoning: {effort: effort.to_s}}
   end
@@ -47,7 +49,7 @@ class LLM::Protocol::Responses
   # @param params (see LLM::Provider#complete)
   # @raise (see LLM::Provider#request)
   # @raise [LLM::PromptError]
-  #  When given an object a provider does not understand
+  # When given an object a provider does not understand
   # @return [LLM::Response]
   def create(prompt, params = {})
     params = {}.merge!(params)
@@ -63,9 +65,10 @@ class LLM::Protocol::Responses
     messages = @llm.build_messages(prompt, params, role, key: :input)
     @llm.tracer.set_request_metadata(user_input: extract_user_input(messages, fallback: prompt))
     ##
-    # The input is derived from `prompt`/`messages` above; a
-    # stale `:input` passed in params (eg by LLM::Context) must
-    # not overwrite it in the request body.
+    # The input is derived from `prompt`/`messages`
+    # above; a stale `:input` passed in params (eg by
+    # LLM::Context) must not overwrite it in the
+    # request body.
     params.delete(:input)
     body = LLM.json.dump({input: [adapt(messages)].flatten}.merge!(params))
     transport.set_body_stream(req, StringIO.new(body))
@@ -119,8 +122,8 @@ class LLM::Protocol::Responses
 
   ##
   # @return [Hash]
-  #  The parameters a context starts from when it talks
-  #  through this protocol
+  # The parameters a context starts from when it talks
+  # through this protocol
   def default_params
     {store: false}
   end
@@ -132,9 +135,9 @@ class LLM::Protocol::Responses
   end
 
   ##
-  # Delivers a prompt to the provider and answers with the
-  # messages that are new, the parameters that were sent, and
-  # the response.
+  # Sends a prompt to the provider and returns the
+  # messages that are new, the params that were sent,
+  # and the response.
   # @param [Array<LLM::Message>, String] prompt
   # @param [Hash] params
   # @param [Array<LLM::Message>] history

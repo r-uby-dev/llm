@@ -2,11 +2,12 @@
 
 class LLM::Protocol::Completions
   ##
-  # Fallback schema handling for OpenAI-compatible providers whose APIs
-  # do not support the `json_schema` response format. Falls back to
-  # `json_object` and injects a system message describing the schema —
-  # which also satisfies the "messages must contain the word json"
-  # requirement.
+  # Fallback schema handling for OpenAI-compatible
+  # providers whose APIs do not support the
+  # `json_schema` response format. Falls back to
+  # `json_object` and injects a system message
+  # describing the schema — which also satisfies the
+  # "messages must contain the word json" requirement.
   # @api private
   module Schema
     private
@@ -24,7 +25,8 @@ class LLM::Protocol::Completions
     end
 
     ##
-    # Build the system prompt that describes the schema.
+    # Build the system prompt that describes the
+    # schema.
     # @param [#to_s] schema
     # @return [String]
     def adapt_prompt(schema)

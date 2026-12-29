@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 ##
-# The {LLM::Protocol::Ollama LLM::Protocol::Ollama} class is the
-# chat protocol Ollama speaks.
+# The {LLM::Protocol::Ollama LLM::Protocol::Ollama}
+# class is the chat protocol Ollama speaks.
 #
-# It is built from a provider, the same way {LLM::Protocol::Completions}
-# is, and answers the same interface: {#create}, {#call}, {#default_params}
-# and {#adapt_function}.
+# It is built from a provider, the same way
+# {LLM::Protocol::Completions} is, and has the same
+# interface: {#create}, {#call}, {#default_params} and
+# {#adapt_function}.
 class LLM::Protocol::Ollama
   require_relative "ollama/request_adapter"
   require_relative "ollama/response_adapter"
@@ -16,7 +17,7 @@ class LLM::Protocol::Ollama
 
   ##
   # @return [LLM::Provider]
-  #  The provider this protocol talks to
+  # The provider this protocol talks to
   attr_reader :llm
 
   ##
@@ -28,8 +29,8 @@ class LLM::Protocol::Ollama
 
   ##
   # @return [Hash]
-  #  The parameters a context starts from when it talks
-  #  through this protocol
+  # The parameters a context starts from when it talks
+  # through this protocol
   def default_params
     {}
   end
@@ -37,8 +38,8 @@ class LLM::Protocol::Ollama
   ##
   # @param [String, Symbol] effort
   # @return [Hash]
-  #  The request parameters that ask for this effort - this
-  #  protocol does not take one yet
+  # The request parameters that ask for this effort -
+  # this protocol does not take one yet
   def effort_params(effort)
     {}
   end
@@ -64,7 +65,7 @@ class LLM::Protocol::Ollama
   ##
   # @param [LLM::Function] fn
   # @return [Hash]
-  #  The chat shape of a tool Ollama takes
+  # The chat shape of a tool Ollama takes
   def adapt_function(fn)
     params = fn.params.to_h
     {
@@ -76,9 +77,9 @@ class LLM::Protocol::Ollama
   private
 
   ##
-  # Delivers a prompt to the provider and answers with the
-  # messages that are new, the parameters that were sent, and
-  # the response.
+  # Sends a prompt to the provider and returns the
+  # messages that are new, the params that were sent,
+  # and the response.
   # @param [Array<LLM::Message>, String] prompt
   # @param [Hash] params
   # @param [Array<LLM::Message>] history

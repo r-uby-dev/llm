@@ -26,7 +26,8 @@ class LLM::Protocol::Google
     end
 
     ##
-    # Frees internal parser state used during streaming.
+    # Frees internal parser state used during
+    # streaming.
     # @return [void]
     def free
       @emits.clear
@@ -99,14 +100,15 @@ class LLM::Protocol::Google
 
     ##
     # @note
-    #  Gemini can send a signature in a chunk of its own, after
-    #  the part it belongs to. It is folded into that part so a
-    #  streamed reply carries the same shape as a whole one, and
-    #  a function call keeps the signature it needs on replay.
+    # Gemini can send a signature in a chunk of its
+    # own, after the part it belongs to. It is folded
+    # into that part so a streamed reply carries the
+    # same shape as a whole one, and a function call
+    # keeps the signature it needs on replay.
     #
-    #  A delta that carries a signature beside other content is
-    #  appended whole instead, which keeps the signature on the
-    #  content it was sent with.
+    # A delta that carries a signature beside other
+    # content is appended whole instead, which keeps
+    # the signature on the content it was sent with.
     def merge_signature!(parts, delta)
       last_existing_part = parts.last
       if Hash === last_existing_part
@@ -131,14 +133,15 @@ class LLM::Protocol::Google
     end
 
     ##
-    # Carries the keys a delta was sent with alongside the key
-    # that decided where it goes, so nothing is dropped when a
-    # delta is merged into the part before it.
+    # Carries the keys a delta was sent with alongside
+    # the key that decided where it goes, so nothing is
+    # dropped when a delta is merged into the part
+    # before it.
     #
     # @param [Hash] target
     # @param [Hash] delta
     # @param [String] key
-    #  The key the delta was merged by
+    # The key the delta was merged by
     # @return [Hash]
     def merge_extra_keys!(target, delta, key)
       delta.each do |name, value|
@@ -166,10 +169,11 @@ class LLM::Protocol::Google
       delta_id = delta_call["id"].to_s
       return previous_id == delta_id unless previous_id.empty? || delta_id.empty?
       return false if previous_call["name"] && delta_call["name"] && previous_call["name"] != delta_call["name"]
-      # Two calls merge when they share an id, or when either of them
-      # is incomplete; two complete calls with different - or absent -
-      # ids stay separate, even when the same function is called twice
-      # with different arguments.
+      # Two calls merge when they share an id, or when
+      # either of them is incomplete; two complete
+      # calls with different - or absent - ids stay
+      # separate, even when the same function is called
+      # twice with different arguments.
       !complete_call?(previous_call) || !complete_call?(delta_call)
     end
 

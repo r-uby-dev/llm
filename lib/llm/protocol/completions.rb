@@ -1,14 +1,15 @@
 # frozen_string_literal: true
 
 ##
-# The {LLM::Protocol::Completions LLM::Protocol::Completions}
-# class is the chat completions protocol, and it is the same
-# object for every provider that speaks it.
+# The
+# {LLM::Protocol::Completions LLM::Protocol::Completions}
+# class is the chat completions protocol, and it is the
+# same object for every provider that speaks it.
 #
 # It owns the dialect: the request body, the roles, the
-# response shape. It is built from a provider, so a caller
-# does not have to know whose chat completions API it is
-# talking to:
+# response shape. It is built from a provider, so a
+# caller does not have to know whose chat completions
+# API it is talking to:
 #
 #   llm = LLM.openai(key: ENV["KEY"])
 #   llm.completions.create("5 + 5 = X ?")
@@ -24,7 +25,7 @@ class LLM::Protocol::Completions
 
   ##
   # @return [LLM::Provider]
-  #  The provider this protocol talks to
+  # The provider this protocol talks to
   attr_reader :llm
 
   ##
@@ -37,7 +38,7 @@ class LLM::Protocol::Completions
   ##
   # @param [LLM::Function] fn
   # @return [Hash]
-  #  The chat completions shape of a tool
+  # The chat completions shape of a tool
   def adapt_function(fn)
     params = LLM::Schema::Utils.close(fn.params)
     {
@@ -49,7 +50,7 @@ class LLM::Protocol::Completions
   ##
   # @param [String, Symbol] effort
   # @return [Hash]
-  #  The request parameters that ask for this effort
+  # The request parameters that ask for this effort
   def effort_params(effort)
     {reasoning_effort: effort.to_s}
   end
@@ -74,8 +75,8 @@ class LLM::Protocol::Completions
 
   ##
   # @return [Hash]
-  #  The parameters a context starts from when it talks
-  #  through this protocol
+  # The parameters a context starts from when it talks
+  # through this protocol
   def default_params
     {}
   end
@@ -83,9 +84,9 @@ class LLM::Protocol::Completions
   private
 
   ##
-  # Delivers a prompt to the provider and answers with the
-  # messages that are new, the parameters that were sent, and
-  # the response.
+  # Sends a prompt to the provider and returns the
+  # messages that are new, the params that were sent,
+  # and the response.
   # @param [Array<LLM::Message>, String] prompt
   # @param [Hash] params
   # @param [Array<LLM::Message>] history

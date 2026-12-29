@@ -2,15 +2,16 @@
 
 class LLM::Protocol::Completions
   ##
-  # DeepSeek speaks the chat completions protocol, with a couple of
-  # differences: it echoes the reasoning content back on a tool call
-  # message, and its models read text and images only.
+  # DeepSeek speaks the chat completions protocol, with
+  # a couple of differences: it echoes the reasoning
+  # content back on a tool call message, and its models
+  # read text and images only.
   module DeepSeek
     include Schema
 
     ##
     # @param [Array<LLM::Message>] messages
-    #  The messages to adapt
+    # The messages to adapt
     # @return [Array<Hash>]
     def adapt(messages)
       messages.filter_map do |message|
@@ -50,8 +51,8 @@ class LLM::Protocol::Completions
     private
 
     ##
-    # DeepSeek echoes the reasoning content back, and takes an image
-    # url as a string
+    # DeepSeek echoes the reasoning content back, and
+    # takes an image url as a string
     # @param [Hash] payload
     # @param [LLM::Message] message
     # @return [Hash]

@@ -10,7 +10,7 @@ module LLM::Protocol::Responses::RequestAdapter
     ##
     # @param [LLM::Provider] llm
     # @param [LLM::Message] message
-    #  The message to format
+    # The message to format
     def initialize(llm, message)
       @llm = llm
       @message = message
@@ -32,7 +32,8 @@ module LLM::Protocol::Responses::RequestAdapter
 
     ##
     # @return [Array<Hash>]
-    #  The tool calls a message carries, in Responses form
+    # The tool calls a message carries, in Responses
+    # form
     def adapt_tool_calls
       tool_calls.filter_map do |call|
         next unless call[:id] and call[:name]

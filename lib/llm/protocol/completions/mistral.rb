@@ -2,9 +2,9 @@
 
 class LLM::Protocol::Completions
   ##
-  # Mistral speaks the chat completions protocol, with a couple of
-  # differences: a tool return carries the name of the tool, and it
-  # spells its own errors.
+  # Mistral speaks the chat completions protocol, with
+  # a couple of differences: a tool return carries the
+  # name of the tool, and it spells its own errors.
   module Mistral
     ##
     # @param [LLM::Function] fn

@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 ##
-# The {LLM::Protocol::Google LLM::Protocol::Google} class is the
-# generateContent protocol, the dialect Google speaks.
+# The {LLM::Protocol::Google LLM::Protocol::Google}
+# class is the generateContent protocol, the dialect
+# Google speaks.
 #
-# It is built from a provider, the same way {LLM::Protocol::Completions}
-# is, and answers the same interface: {#create}, {#call}, {#default_params}
-# and {#adapt_function}.
+# It is built from a provider, the same way
+# {LLM::Protocol::Completions} is, and has the same
+# interface: {#create}, {#call}, {#default_params} and
+# {#adapt_function}.
 class LLM::Protocol::Google
   require_relative "google/request_adapter"
   require_relative "google/response_adapter"
@@ -18,7 +20,7 @@ class LLM::Protocol::Google
 
   ##
   # @return [LLM::Provider]
-  #  The provider this protocol talks to
+  # The provider this protocol talks to
   attr_reader :llm
 
   ##
@@ -30,8 +32,8 @@ class LLM::Protocol::Google
 
   ##
   # @return [Hash]
-  #  The parameters a context starts from when it talks
-  #  through this protocol
+  # The parameters a context starts from when it talks
+  # through this protocol
   def default_params
     {}
   end
@@ -39,8 +41,8 @@ class LLM::Protocol::Google
   ##
   # @param [String, Symbol] effort
   # @return [Hash]
-  #  The request parameters that ask for this effort - this
-  #  protocol does not take one yet
+  # The request parameters that ask for this effort -
+  # this protocol does not take one yet
   def effort_params(effort)
     {}
   end
@@ -66,7 +68,7 @@ class LLM::Protocol::Google
   ##
   # @param [LLM::Function] fn
   # @return [Hash]
-  #  The generateContent shape of a tool
+  # The generateContent shape of a tool
   def adapt_function(fn)
     {name: fn.name, description: fn.description, parameters: fn.params}.compact
   end
@@ -74,9 +76,9 @@ class LLM::Protocol::Google
   private
 
   ##
-  # Delivers a prompt to the provider and answers with the
-  # messages that are new, the parameters that were sent, and
-  # the response.
+  # Sends a prompt to the provider and returns the
+  # messages that are new, the params that were sent,
+  # and the response.
   # @param [Array<LLM::Message>, String] prompt
   # @param [Hash] params
   # @param [Array<LLM::Message>] history

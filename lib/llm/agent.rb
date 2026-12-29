@@ -776,10 +776,8 @@ module LLM
     # Start an agent console.
     #
     # @note
-    # This method requires the following gems
-    # to be installed and available to require:
-    # 'unicode-display_width', 'kramdown',
-    # 'curses', 'test-cmd.rb', and 'xchan.rb'.
+    # This method requires the 'curses' gem to be
+    # installed and available to require.
     #
     # @param [String] name
     #  The agent's name.

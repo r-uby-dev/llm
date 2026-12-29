@@ -2,22 +2,23 @@
 
 class LLM::Console
   ##
-  # This class maintains conversation state that includes
-  # the conversation itself, and metadata associated with
-  # the conversation.
+  # This class maintains conversation state that
+  # includes the conversation itself, and metadata
+  # associated with the conversation.
   #
   # Internally it maintains an array where each element
-  # represents a row, and each element in a row is a Hash
-  # that describes a piece of text and any styles that might
-  # be applied to it by the UI thread.
+  # represents a row, and each element in a row is a
+  # Hash that describes a piece of text and any styles
+  # that might be applied to it by the UI thread.
   #
-  # It also maintains a cursor that tracks the active row
-  # by its index number. The streaming path reuses a single
-  # row by overwriting its contents repeatedly.
+  # It also maintains a cursor that tracks the active
+  # row by its index number. The streaming path reuses
+  # a single row by overwriting its contents
+  # repeatedly.
   class Buffer
     ##
     # @param [LLM::Console] repl
-    #  An instance of {LLM::Console LLM::Console}.
+    # An instance of {LLM::Console LLM::Console}.
     # @return [LLM::Console::Buffer]
     def initialize(repl)
       @repl   = repl
@@ -100,9 +101,9 @@ class LLM::Console
     end
 
     ##
-    # The width of the centered content area -
-    # with 20% on each side. The rest makes up
-    # the width of the buffer.
+    # The width of the centered content area - with 20%
+    # on each side. The rest makes up the width of the
+    # buffer.
     # @return [Integer]
     def width
       (Curses.cols * 0.6).floor
@@ -127,7 +128,7 @@ class LLM::Console
     ##
     # Appends a new row
     # @param [Array<Node>] chunks
-    #  One or more chunks.
+    # One or more chunks.
     # @return [void]
     def append(chunks)
       chunks.each { wrap(_1, @rows) }
@@ -136,7 +137,7 @@ class LLM::Console
     ##
     # Replaces the content of the active row
     # @param [Array<Node>] chunks
-    #  One or more chunks.
+    # One or more chunks.
     # @return [void]
     def replace(chunks)
       @rows = @snapshot ? @snapshot.map(&:dup) : @rows
@@ -144,37 +145,49 @@ class LLM::Console
     end
 
     ##
-    # Given a chunk this method wraps text to the buffer's
-    # width. The text is split into words; a word that does
-    # not fit on the current row moves to the next. Only a
-    # single word longer than the whole width is hard-broken,
-    # so text is never clipped by the window.
+    # Given a chunk this method wraps text to the
+    # buffer's width. The text is split into words; a
+    # word that does not fit on the current row moves
+    # to the next. Only a single word longer than the
+    # whole width is hard-broken, so text is never
+    # clipped by the window.
     def wrap(chunk, rows)
       attrs = chunk[:attrs]
+      used = sum(rows.last)
       chunk[:text].to_s.scan(/\n|[^\s]+|\s+/) do |token|
         if token == "\n"
           rows << []
+          used = 0
         elsif token.match?(/\s/)
-          if sum(rows.last) + Node.width(token) <= width
+          columns = Node.width(token)
+          if used + columns <= width
             rows.last << Node.new(token, attrs)
-          end
-        elsif sum(rows.last) + Node.width(token) > width
-          if sum(rows.last) == 0
-            ##
-            # A single word wider than the row: break it
-            # every width columns.
-            slices(token, width).each do |piece|
-              rows.last << Node.new(piece, attrs)
-              if sum(rows.last) >= width
-                rows << []
-              end
-            end
-          else
-            rows << []
-            rows.last << Node.new(token, attrs)
+            used += columns
           end
         else
-          rows.last << Node.new(token, attrs)
+          columns = Node.width(token)
+          if used + columns > width
+            if used == 0
+              ##
+              # A single word wider than the row: break
+              # it every width columns.
+              slices(token, width).each do |piece|
+                rows.last << Node.new(piece, attrs)
+                used += Node.width(piece)
+                if used >= width
+                  rows << []
+                  used = 0
+                end
+              end
+            else
+              rows << []
+              rows.last << Node.new(token, attrs)
+              used = columns
+            end
+          else
+            rows.last << Node.new(token, attrs)
+            used += columns
+          end
         end
       end
     end
@@ -184,11 +197,11 @@ class LLM::Console
     def rows
       @rows.dup.tap do |rows|
         ##
-        # Discard empty rows that would otherwise
-        # be rendered as newlines by the UI thread.
-        # It's not the most elegant way to deal with
-        # this and we probably shouldn't allow it to
-        # happen in the first place.
+        # Discard empty rows that would otherwise be
+        # rendered as newlines by the UI thread. It's
+        # not the most elegant way to deal with this
+        # and we probably shouldn't allow it to happen
+        # in the first place.
         while rows.size > 1 and rows.last.empty?
           rows.pop
         end
@@ -202,8 +215,9 @@ class LLM::Console
     end
 
     ##
-    # Splits a single word into pieces that each fit within the
-    # buffer's width, measured in display columns.
+    # Splits a single word into pieces that each fit
+    # within the buffer's width, measured in display
+    # columns.
     # @api private
     def slices(token, width)
       pieces = []

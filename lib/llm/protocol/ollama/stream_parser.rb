@@ -25,7 +25,8 @@ class LLM::Protocol::Ollama
     end
 
     ##
-    # Frees internal parser state used during streaming.
+    # Frees internal parser state used during
+    # streaming.
     # @return [void]
     def free
     end

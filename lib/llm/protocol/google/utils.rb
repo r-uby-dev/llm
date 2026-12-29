@@ -3,20 +3,21 @@
 class LLM::Protocol::Google
   module Utils
     ##
-    # Returns a stable internal tool-call ID for a call.
+    # Returns a stable internal tool-call ID for a
+    # call.
     #
-    # Gemini responses may omit a direct tool-call ID, but
-    # llm.rb expects one for matching a pending call with
-    # its return. The call's own ID is preferred, then the
-    # candidate and part indexes, which are stable within
-    # a response.
+    # Gemini responses may omit a direct tool-call ID,
+    # but llm.rb expects one for matching a pending
+    # call with its return. The call's own ID is
+    # preferred, then the candidate and part indexes,
+    # which are stable within a response.
     #
     # @param part [Hash]
-    #  A content part that holds a `functionCall`
+    # A content part that holds a `functionCall`
     # @param cindex [Integer]
-    #  The candidate index
+    # The candidate index
     # @param pindex [Integer]
-    #  The part index within the candidate
+    # The part index within the candidate
     # @return [String]
     def tool_id(part:, cindex:, pindex:)
       id = part.dig("functionCall", "id").to_s

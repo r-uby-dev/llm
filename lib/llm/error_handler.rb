@@ -3,23 +3,23 @@
 class LLM::ErrorHandler
   ##
   # @return [LLM::Transport::Response]
-  #  Non-2XX response from the server
+  # Non-2XX response from the server
   attr_reader :res
 
   ##
   # @return [Object, nil]
-  #  The span
+  # The span
   attr_reader :span
 
   ##
   # @param [LLM::Tracer] tracer
-  #  The tracer
+  # The tracer
   # @param [Object, nil] span
-  #  The span
+  # The span
   # @param [LLM::Transport::Response, Net::HTTPResponse] res
-  #  The response from the server
+  # The response from the server
   # @param [String] request_id
-  #  The id of the request that failed
+  # The id of the request that failed
   # @return [LLM::ErrorHandler]
   def initialize(tracer, span, res, request_id)
     @tracer = tracer
@@ -30,7 +30,7 @@ class LLM::ErrorHandler
 
   ##
   # @raise [LLM::Error]
-  #  Raises a subclass of {LLM::Error LLM::Error}
+  # Raises a subclass of {LLM::Error LLM::Error}
   def raise_error!
     ex = error
     @tracer.on_request_error(ex:, span:, request_id: @request_id)

@@ -9,14 +9,15 @@ module LLM::Protocol::Ollama::RequestAdapter
     ##
     # @param [LLM::Provider] llm
     # @param [LLM::Message] message
-    #  The message to format
+    # The message to format
     def initialize(llm, message)
       @llm = llm
       @message = message
     end
 
     ##
-    # Adapts the message for the Ollama chat completions API
+    # Adapts the message for the Ollama chat
+    # completions API
     # @return [Hash]
     def adapt
       catch(:abort) do

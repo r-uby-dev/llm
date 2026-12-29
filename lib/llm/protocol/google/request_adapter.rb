@@ -8,7 +8,7 @@ class LLM::Protocol::Google
 
     ##
     # @param [Array<LLM::Message>] messages
-    #  The messages to adapt
+    # The messages to adapt
     # @return [Array<Hash>]
     def adapt(messages, mode: nil)
       messages.filter_map do |message|

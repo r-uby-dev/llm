@@ -10,8 +10,9 @@ module LLM::Protocol::Ollama::ResponseAdapter
     alias_method :choices, :messages
 
     ##
-    # Returns the response body, parsing NDJSON when the
-    # transport returned a raw string (non-streaming path).
+    # Returns the response body, parsing NDJSON when
+    # the transport returned a raw string
+    # (non-streaming path).
     # @return [LLM::Object]
     def body
       raw = super
@@ -38,19 +39,22 @@ module LLM::Protocol::Ollama::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#input_audio_tokens)
+    # (see
+    # LLM::Contract::Completion#input_audio_tokens)
     def input_audio_tokens
       super
     end
 
     ##
-    # (see LLM::Contract::Completion#output_audio_tokens)
+    # (see
+    # LLM::Contract::Completion#output_audio_tokens)
     def output_audio_tokens
       super
     end
 
     ##
-    # (see LLM::Contract::Completion#input_image_tokens)
+    # (see
+    # LLM::Contract::Completion#input_image_tokens)
     def input_image_tokens
       super
     end
@@ -62,7 +66,8 @@ module LLM::Protocol::Ollama::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#cache_write_tokens)
+    # (see
+    # LLM::Contract::Completion#cache_write_tokens)
     def cache_write_tokens
       0
     end
@@ -122,10 +127,11 @@ module LLM::Protocol::Ollama::ResponseAdapter
 
     ##
     # Parses a raw NDJSON string into an LLM::Object.
-    # Ollama's streaming API returns application/x-ndjson,
-    # but the transport only parses application/json. When
-    # the response body arrives as a raw string, we merge
-    # the NDJSON lines here.
+    # Ollama's streaming API returns
+    # application/x-ndjson, but the transport only
+    # parses application/json. When the response body
+    # arrives as a raw string, we merge the NDJSON
+    # lines here.
     # @param [String] raw
     # @return [LLM::Object]
     def parse_ndjson(raw)

@@ -632,10 +632,10 @@ module LLM
 
     ##
     # @api private
-    # Delivers a prompt to the provider, through whichever
-    # protocol this context talks, and answers with the
-    # messages that are new, the parameters that were sent,
-    # and the response.
+    # Sends a prompt to the provider, through whichever
+    # protocol this context talks, and returns the messages
+    # that are new, the params that were sent, and the
+    # response.
     # @param [Array<LLM::Message>, String, LLM::Prompt] prompt
     # @param [Hash] params
     # @return [Array]

@@ -10,7 +10,7 @@ class LLM::Protocol::Completions
 
     ##
     # @param [Array<LLM::Message>] messages
-    #  The messages to adapt
+    # The messages to adapt
     # @return [Array<Hash>]
     def adapt(messages)
       messages.filter_map { Completion.new(llm, _1, self).adapt }

@@ -9,17 +9,19 @@ class LLM::Protocol::Completions
 
     ##
     # @param [LLM::Provider] llm
-    #  The provider the message is adapted for
+    # The provider the message is adapted for
     # @param [LLM::Message, Hash] message
-    #  The message to format
+    # The message to format
     # @param [LLM::Protocol::Completions] dialect
-    #  The dialect this message is adapted in. It is the protocol
-    #  object a provider answers with - {LLM::Protocol::Completions}
-    #  itself, or that object extended by a provider's dialect module
-    #  ({LLM::Protocol::Completions::DeepSeek},
-    #  {LLM::Protocol::Completions::Mistral}) - and it answers the
-    #  few decisions that differ between them: {#adapt_return},
-    #  {#adapt_local_file}, {#adapt_remote_file} and {#prompt_error!}
+    # The dialect this message is adapted in. It is the
+    # protocol object a provider returns - either
+    # {LLM::Protocol::Completions} itself, or that
+    # object extended by a provider's dialect module
+    # ({LLM::Protocol::Completions::DeepSeek},
+    # {LLM::Protocol::Completions::Mistral}). It
+    # settles what the dialects disagree about:
+    # {#adapt_return}, {#adapt_local_file},
+    # {#adapt_remote_file} and {#prompt_error!}
     def initialize(llm, message, dialect)
       @llm = llm
       @message = message
@@ -27,7 +29,8 @@ class LLM::Protocol::Completions
     end
 
     ##
-    # Adapts the message for the OpenAI chat completions API
+    # Adapts the message for the OpenAI chat
+    # completions API
     # @return [Hash]
     def adapt
       catch(:abort) do

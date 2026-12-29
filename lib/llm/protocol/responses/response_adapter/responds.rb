@@ -43,7 +43,8 @@ module LLM::Protocol::Responses::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#input_audio_tokens)
+    # (see
+    # LLM::Contract::Completion#input_audio_tokens)
     def input_audio_tokens
       body
         .usage
@@ -52,7 +53,8 @@ module LLM::Protocol::Responses::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#output_audio_tokens)
+    # (see
+    # LLM::Contract::Completion#output_audio_tokens)
     def output_audio_tokens
       body
         .usage
@@ -61,7 +63,8 @@ module LLM::Protocol::Responses::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#input_image_tokens)
+    # (see
+    # LLM::Contract::Completion#input_image_tokens)
     def input_image_tokens
       super
     end
@@ -76,7 +79,8 @@ module LLM::Protocol::Responses::ResponseAdapter
     end
 
     ##
-    # (see LLM::Contract::Completion#cache_write_tokens)
+    # (see
+    # LLM::Contract::Completion#cache_write_tokens)
     def cache_write_tokens
       0
     end
@@ -100,14 +104,16 @@ module LLM::Protocol::Responses::ResponseAdapter
     end
 
     ##
-    # OpenAI's Responses API does not expose a system fingerprint.
+    # OpenAI's Responses API does not expose a system
+    # fingerprint.
     # @return [nil]
     def system_fingerprint
       nil
     end
 
     ##
-    # Returns the aggregated text content from the response outputs.
+    # Returns the aggregated text content from the
+    # response outputs.
     # @return [String]
     def output_text
       content

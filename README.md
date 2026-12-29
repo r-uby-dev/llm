@@ -1055,10 +1055,10 @@ by calling `llm.rb` in the same directory at a later point.
 
 The console is not intended to compete with Claude, Codex and
 friends. It is much more limited, serves an entirely different
-purpose and is more like a debugger for your agents. The
-dependencies required by the console are not installed
-by default, and the easiest way to grab them is via
-`gem install llm-shell`.
+purpose and is more like a debugger for your agents. The only
+thing the console needs is the `curses` gem, and it is not
+installed by default - `gem install curses`, or adding it to
+your Gemfile, is all it takes.
 
 ##### Demo
 

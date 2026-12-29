@@ -8,7 +8,7 @@ class LLM::Protocol
 
     ##
     # @return [LLM::Provider]
-    #  The provider messages are adapted for
+    # The provider messages are adapted for
     def llm
       @llm || self
     end

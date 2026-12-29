@@ -13,8 +13,6 @@ module LLM
   # mistake was made.
   class Console
     LLM.require "curses", "~> 1.6"
-    LLM.require "kramdown", "~> 2.5"
-    LLM.require "unicode/display_width", "~> 3.2"
 
     require_relative "console/color"
     require_relative "console/window"
@@ -23,6 +21,7 @@ module LLM
     require_relative "console/input"
     require_relative "console/bar"
     require_relative "console/stream"
+    require_relative "console/unicode"
     require_relative "console/node"
     require_relative "console/markdown"
     require_relative "console/command"

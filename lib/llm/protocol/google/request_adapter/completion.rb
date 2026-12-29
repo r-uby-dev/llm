@@ -16,7 +16,8 @@ module LLM::Protocol::Google::RequestAdapter
     end
 
     ##
-    # Adapts the message for the Gemini chat completions API
+    # Adapts the message for the Gemini chat
+    # completions API
     # @return [Hash]
     def adapt
       catch(:abort) do
@@ -32,14 +33,14 @@ module LLM::Protocol::Google::RequestAdapter
 
     ##
     # @return [Array<Hash>]
-    #  The tool calls a message carries, as parts
+    # The tool calls a message carries, as parts
     #
     # @note
-    #  Gemini replays a call with the `thoughtSignature`
-    #  it was issued with, so it is carried alongside the
-    #  call and put back here. Version 1 of the payload
-    #  had no field for it and encoded it in the call's
-    #  id instead, so that is read as well.
+    # Gemini replays a call with the `thoughtSignature`
+    # it was issued with, so it is carried alongside
+    # the call and put back here. Version 1 of the
+    # payload had no field for it and encoded it in the
+    # call's id instead, so that is read as well.
     def adapt_tool_calls
       tool_calls.filter_map do |call|
         next unless call[:name]
@@ -51,15 +52,16 @@ module LLM::Protocol::Google::RequestAdapter
 
     ##
     # @note
-    #  This reads what a version 1 payload wrote, so that a
-    #  conversation saved by version 1 still replays a call
-    #  with the signature it was issued with.
+    # This reads what a version 1 payload wrote, so
+    # that a conversation saved by version 1 still
+    # replays a call with the signature it was issued
+    # with.
     #
-    # FIXME: remove in v19, when a version 1 payload is no
-    # longer in circulation.
+    # FIXME: remove in v19, when a version 1 payload is
+    # no longer in circulation.
     # @param [String, nil] id
     # @return [String, nil]
-    #  The signature a version 1 id carries
+    # The signature a version 1 id carries
     def legacy_signature(id)
       id = id.to_s
       return nil unless id.start_with?("google_")
