@@ -59,14 +59,14 @@ module LLM
       tools concurrency
       instructions confirm
       intercept intercept_options
-      effort protocol
+      effort protocol metadata
     ])
     IVARS  = LLM.share!(%i[
       record name
       description path
       tool_budget tracer
       concurrency instructions
-      confirm
+      confirm metadata
     ])
     private_constant :FIELDS, :IVARS
 
@@ -390,6 +390,18 @@ module LLM
     end
 
     ##
+    # Set or get what the application carries that llm.rb has no opinion about.
+    # @param [Hash, LLM::Object] metadata
+    # @return [LLM::Object]
+    def self.metadata(metadata = UNDEFINED)
+      if metadata.equal?(UNDEFINED)
+        @metadata || LLM::Object.from({})
+      else
+        @metadata = Hash === metadata ? LLM::Object.from(metadata) : metadata
+      end
+    end
+
+    ##
     # Set or get the number of attempts an agent
     # will make when given a failed request.
     # @param [Integer] budget
@@ -483,6 +495,7 @@ module LLM
         resolve_symbol = !%i[concurrency protocol effort].include?(field)
         resolved = resolvable != nil ? resolve_option(self, resolvable, resolve_symbol:) : resolvable
         resolved = [*resolved].map(&:to_s) if field == :confirm && resolved
+        resolved = LLM::Object.from(resolved) if field == :metadata && Hash === resolved
         if field == :model
           params[field] = resolved unless resolved.nil? || params.key?(field)
         elsif resolved && !fields_ivar.include?(field)
@@ -714,6 +727,13 @@ module LLM
     # @return [Symbol, Array<Symbol>, nil]
     def concurrency
       @concurrency
+    end
+
+    ##
+    # Returns what the application carries that llm.rb has no opinion about.
+    # @return [LLM::Object, nil]
+    def metadata
+      @metadata
     end
 
     ##
