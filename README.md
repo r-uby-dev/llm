@@ -25,14 +25,14 @@ It can persist agent memory to the filesystem (no database or external deps need
 It can be extended with database support via both ActiveRecord and Sequel.     
 It can be extended with [curses](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
   
-It can intercept and modify a tool call before it happens via [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html)  
-It can intercept and modify a message before it is sent via [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html)  
+It can intercept and modify a tool call before it happens via [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html).  
+It can intercept and modify a message before it is sent via [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html).  
 
 Its builtin tracers can trace an agent's footsteps from start to finish.  
-It can be extended with your own tracer(s) via [LLM::Tracer](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html)  
+It can be extended with your own tracer(s) via [LLM::Tracer](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html).  
 
 Its builtin compactors can reclaim space in the context window before it becomes full.   
-It can be extended with your own compactor(s) via [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html)  
+It can be extended with your own compactor(s) via [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html).  
 
 It has a [stream interface](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html) that can implement responsive UIs that update in real-time.  
 It can recover an agent who dies due to power failure or other unforeseen circumstances.  
