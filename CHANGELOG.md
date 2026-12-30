@@ -45,6 +45,19 @@ Older releases: see [changelog/](changelog/).
   scheduler interrupts it with `fiber_interrupt`, whoever asks, and only
   an agent with no fiber falls back to a raise on the thread.
 
+### LLM::Tool
+
+* **tools: add `parameter!` and `parameter?`** <br>
+  [`LLM::Tool.parameter!`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Param.html#parameter!-instance_method)
+  declares a parameter and marks it required in one call, where a required
+  parameter took `parameter` and a separate `required` call, and
+  [`LLM::Tool.parameter?`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Param.html#parameter?-instance_method)
+  is an alias of `parameter` that names a parameter a caller may omit
+  (`lib/llm/tool/param.rb:62`). A tool writes `parameter! :path, String,
+  "The filename or path"` and `parameter? :glob, String, "an optional glob
+  pattern"` side by side, and the builtin tools declare every parameter with
+  one of the two now.
+
 ## v26.0.0
 
 Changes since `v25.0.0`.
