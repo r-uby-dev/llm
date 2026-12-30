@@ -11,8 +11,7 @@ class LLM::Tool
   #   class Greeter < LLM::Tool
   #     name "greeter"
   #     description "Greets the user"
-  #     parameter :name, String, "The user's name"
-  #     required %i[name]
+  #     parameter! :name, String, "The user's name"
   #
   #     def call(name:)
   #       puts "Hello, #{name}!"

@@ -10,8 +10,7 @@
 #   class ReadFile < LLM::Tool
 #     name "read-file"
 #     description "Read a file from disk"
-#     parameter :path, String, "The filename or path"
-#     required %i[path]
+#     parameter! :path, String, "The filename or path"
 #
 #     def call(path:)
 #       {contents: File.read(path)}
