@@ -8,12 +8,11 @@ class LLM::Tool::Git
   class Checkout < self
     name "git-checkout"
     description "Switch branches, or restore working tree files"
-    parameter :ref, String, "the branch or revision to check out"
-    parameter :create, Boolean, "create the branch named by ref"
-    parameter :path, String, "restore this path from ref"
-    required %i[ref]
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter! :ref, String, "the branch or revision to check out"
+    parameter? :create, Boolean, "create the branch named by ref"
+    parameter? :path, String, "restore this path from ref"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults create: false, path: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

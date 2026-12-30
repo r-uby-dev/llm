@@ -7,8 +7,7 @@ class LLM::Tool
   class Chdir < self
     name "chdir"
     description "change the current working directory"
-    parameter :path, String, "the new working directory"
-    required %i[path]
+    parameter! :path, String, "the new working directory"
 
     ##
     # @param [String] path

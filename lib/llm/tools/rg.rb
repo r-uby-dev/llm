@@ -13,12 +13,11 @@ class LLM::Tool
     name "rg"
     description "Search the current directory for lines matching a pattern\n" \
                 "This command (rg) is spawned without a shell"
-    parameter :patterns, Array[String], "one or more search patterns"
-    parameter :path, String, "the path where the search is performed (default is cwd)"
-    parameter :timeout, Integer, "the number of seconds to wait before cancelling the action"
-    parameter :max_count, Integer, "the max number of results per file"
-    parameter :max_bytes, Integer, "the max number of bytes to return"
-    required %i[patterns]
+    parameter! :patterns, Array[String], "one or more search patterns"
+    parameter? :path, String, "the path where the search is performed (default is cwd)"
+    parameter? :timeout, Integer, "the number of seconds to wait before cancelling the action"
+    parameter? :max_count, Integer, "the max number of results per file"
+    parameter? :max_bytes, Integer, "the max number of bytes to return"
     defaults path: nil, timeout: 5, max_count: 10, max_bytes: -> { max_bytes }
 
     ##

@@ -7,12 +7,11 @@ class LLM::Tool::Git
   class Commit < self
     name "git-commit"
     description "Record changes to the repository"
-    parameter :message, String, "the commit message"
-    parameter :paths, Array[String], "one or more paths to commit"
-    parameter :all, Boolean, "commit every tracked change"
-    required %i[message]
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter! :message, String, "the commit message"
+    parameter? :paths, Array[String], "one or more paths to commit"
+    parameter? :all, Boolean, "commit every tracked change"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults paths: [], all: false, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

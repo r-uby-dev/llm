@@ -14,8 +14,8 @@ class LLM::Tool
 
     name "ls"
     description "list files and directories, optionally matching a glob pattern"
-    parameter :path, String, "the directory to list (default is cwd)"
-    parameter :glob, String, "an optional glob pattern (e.g. '*.rb', '**/*.md')"
+    parameter? :path, String, "the directory to list (default is cwd)"
+    parameter? :glob, String, "an optional glob pattern (e.g. '*.rb', '**/*.md')"
 
     ##
     # @param [String] path

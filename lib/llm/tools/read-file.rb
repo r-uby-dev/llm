@@ -12,11 +12,10 @@ class LLM::Tool
 
     name "read-file"
     description "read the contents of a file"
-    parameter :path, String, "the path to the file"
-    parameter :start, Integer, "start line number"
-    parameter :stop, Integer, "stop line number"
-    parameter :max_bytes, Integer, "the max number of bytes to return"
-    required %i[path]
+    parameter! :path, String, "the path to the file"
+    parameter? :start, Integer, "start line number"
+    parameter? :stop, Integer, "stop line number"
+    parameter? :max_bytes, Integer, "the max number of bytes to return"
 
     ##
     # Returns (or sets) the advisory maximum number of bytes

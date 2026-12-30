@@ -8,11 +8,10 @@ class LLM::Tool
   class EditFile < self
     name "edit-file"
     description "Replace an exact snippet in a file"
-    parameter :path, String, "Path to file"
-    parameter :before, String, "Exact text to replace"
-    parameter :after, String, "Replacement text"
-    parameter :expected_count, Integer, "How many matches should be replaced"
-    required %i[path before after]
+    parameter! :path, String, "Path to file"
+    parameter! :before, String, "Exact text to replace"
+    parameter! :after, String, "Replacement text"
+    parameter? :expected_count, Integer, "How many matches should be replaced"
 
     ##
     # @param [String] path

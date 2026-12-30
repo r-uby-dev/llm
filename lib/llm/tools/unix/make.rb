@@ -29,16 +29,16 @@ class LLM::Tool::Unix
     name "unix-make"
     description "Run make and return its output\n" \
                 "This command (make) is spawned without a shell"
-    parameter :targets, Array[String], "the targets to build (default is the first target)"
-    parameter :directory, String, "the directory the build runs in (default is cwd)"
-    parameter :makefile, String, "the makefile to read instead of the default Makefile"
-    parameter :assignments, Array[String], "NAME=value pairs for make"
-    parameter :jobs, Integer, "the max number of jobs to run at once"
-    parameter :dry_run, Boolean, "print the commands instead of running them"
-    parameter :keep_going, Boolean, "keep building targets that do not depend on a failure"
-    parameter :variable, String, "print the value of a variable and build nothing (bmake)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :targets, Array[String], "the targets to build (default is the first target)"
+    parameter? :directory, String, "the directory the build runs in (default is cwd)"
+    parameter? :makefile, String, "the makefile to read instead of the default Makefile"
+    parameter? :assignments, Array[String], "NAME=value pairs for make"
+    parameter? :jobs, Integer, "the max number of jobs to run at once"
+    parameter? :dry_run, Boolean, "print the commands instead of running them"
+    parameter? :keep_going, Boolean, "keep building targets that do not depend on a failure"
+    parameter? :variable, String, "print the value of a variable and build nothing (bmake)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults targets: [], directory: nil, makefile: nil, assignments: [],
              jobs: nil, dry_run: false, keep_going: false, variable: nil,
              timeout: 120, max_bytes: -> { max_bytes }

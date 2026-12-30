@@ -11,9 +11,8 @@ class LLM::Tool::Unix
     name "unix-mkdir"
     description "Create a new directory\n" \
                 "This command (mkdir) is spawned without a shell"
-    parameter :path, String, "the path to the directory"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[path]
+    parameter! :path, String, "the path to the directory"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults max_bytes: -> { max_bytes }
 
     ##

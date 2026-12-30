@@ -8,10 +8,10 @@ class LLM::Tool::Git
   class Pull < self
     name "git-pull"
     description "Pull changes from a remote into the current branch"
-    parameter :remote, String, "the remote to pull from (eg origin)"
-    parameter :branch, String, "the branch to pull from (eg main)"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :remote, String, "the remote to pull from (eg origin)"
+    parameter? :branch, String, "the branch to pull from (eg main)"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults remote: nil, branch: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

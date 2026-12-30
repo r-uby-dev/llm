@@ -41,19 +41,18 @@ class LLM::Tool::FreeBSD
     name "freebsd-sh"
     description "Run a script with sh (FreeBSD)\n" \
                 "This command (sh) is given its script with -c"
-    parameter :script, String, "the script to run, as one string (-c)"
-    parameter :errexit, Boolean, "exit if an untested command fails (-e)"
-    parameter :nounset, Boolean, "exit when an unset variable is expanded (-u)"
-    parameter :noexec, Boolean, "read the script but run nothing (-n)"
-    parameter :xtrace, Boolean, "write each command to stderr before running it (-x)"
-    parameter :verbose, Boolean, "write the input to stderr as it is read (-v)"
-    parameter :noclobber, Boolean, "do not overwrite an existing file with > (-C)"
-    parameter :noglob, Boolean, "turn pathname expansion off (-f)"
-    parameter :physical, Boolean, "make cd and pwd physical rather than logical (-P)"
-    parameter :pipefail, Boolean, "use the last non-zero exit status of a pipeline (-o pipefail)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[script]
+    parameter! :script, String, "the script to run, as one string (-c)"
+    parameter? :errexit, Boolean, "exit if an untested command fails (-e)"
+    parameter? :nounset, Boolean, "exit when an unset variable is expanded (-u)"
+    parameter? :noexec, Boolean, "read the script but run nothing (-n)"
+    parameter? :xtrace, Boolean, "write each command to stderr before running it (-x)"
+    parameter? :verbose, Boolean, "write the input to stderr as it is read (-v)"
+    parameter? :noclobber, Boolean, "do not overwrite an existing file with > (-C)"
+    parameter? :noglob, Boolean, "turn pathname expansion off (-f)"
+    parameter? :physical, Boolean, "make cd and pwd physical rather than logical (-P)"
+    parameter? :pipefail, Boolean, "use the last non-zero exit status of a pipeline (-o pipefail)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults errexit: false, nounset: false, noexec: false, xtrace: false,
              verbose: false, noclobber: false, noglob: false, physical: false,
              pipefail: false, timeout: 30, max_bytes: -> { max_bytes }

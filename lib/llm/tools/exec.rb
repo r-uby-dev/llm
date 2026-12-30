@@ -12,11 +12,10 @@ class LLM::Tool
 
     name "exec"
     description "Run a command without a shell"
-    parameter :command, String, "the command to run"
-    parameter :arguments, Array[String], "one or more arguments for the command"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[command]
+    parameter! :command, String, "the command to run"
+    parameter? :arguments, Array[String], "one or more arguments for the command"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults timeout: 60, max_bytes: :max_bytes
 
     ##

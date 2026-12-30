@@ -17,9 +17,9 @@ class LLM::Tool
     name "bundle"
     description "Run the 'bundle' command\n" \
                 "This command (bundle) is spawned without a shell"
-    parameter :arguments, Array[String], "one or more command arguments"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :arguments, Array[String], "one or more command arguments"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults arguments: [], timeout: 60, max_bytes: -> { max_bytes }
 
     ##

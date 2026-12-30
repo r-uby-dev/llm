@@ -29,18 +29,17 @@ class LLM::Tool::Unix
     name "unix-nm"
     description "List the symbols of an object file, an archive or an executable\n" \
                 "This command (nm) is spawned without a shell"
-    parameter :paths, Array[String], "the object files, archives or executables to read"
-    parameter :undefined, Boolean, "list only the symbols that are undefined (-u)"
-    parameter :external, Boolean, "list only the symbols that are external (-g)"
-    parameter :demangle, Boolean, "demangle the symbol names (-C)"
-    parameter :dynamic, Boolean, "read the dynamic symbols instead of the normal ones (-D)"
-    parameter :file_name, Boolean, "precede each symbol with the file it came from (-A)"
-    parameter :size, Boolean, "show the size of each symbol (-S)"
-    parameter :numeric_sort, Boolean, "sort the symbols by address (-n)"
-    parameter :portable, Boolean, "use the POSIX output format, one symbol per line (-P)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[paths]
+    parameter! :paths, Array[String], "the object files, archives or executables to read"
+    parameter? :undefined, Boolean, "list only the symbols that are undefined (-u)"
+    parameter? :external, Boolean, "list only the symbols that are external (-g)"
+    parameter? :demangle, Boolean, "demangle the symbol names (-C)"
+    parameter? :dynamic, Boolean, "read the dynamic symbols instead of the normal ones (-D)"
+    parameter? :file_name, Boolean, "precede each symbol with the file it came from (-A)"
+    parameter? :size, Boolean, "show the size of each symbol (-S)"
+    parameter? :numeric_sort, Boolean, "sort the symbols by address (-n)"
+    parameter? :portable, Boolean, "use the POSIX output format, one symbol per line (-P)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults undefined: false, external: false, demangle: false, dynamic: false,
              file_name: false, size: false, numeric_sort: false, portable: false,
              timeout: 30, max_bytes: -> { max_bytes }

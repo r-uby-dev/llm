@@ -7,10 +7,10 @@ class LLM::Tool::Git
   class Branch < self
     name "git-branch"
     description "List, create, or delete branches"
-    parameter :action, Enum["list", "create", "delete"], "what to do"
-    parameter :name, String, "the branch name (create and delete)"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :action, Enum["list", "create", "delete"], "what to do"
+    parameter? :name, String, "the branch name (create and delete)"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults action: "list", name: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

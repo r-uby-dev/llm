@@ -69,17 +69,16 @@ class LLM::Tool::Unix
     description "Run a program under valgrind\n" \
                 "This command (valgrind) is spawned without a shell, " \
                 "and its report is written to stderr"
-    parameter :program, String, "the executable to run under valgrind (eg ./a.out)"
-    parameter :arguments, Array[String], "the arguments the program is given"
-    parameter :tool, Enum[*TOOLS], "the valgrind tool to run"
-    parameter :leak_check, Enum[*LEAK_CHECKS], "when to report a leak (memcheck only)"
-    parameter :show_leak_kinds, Array[String], "the kinds of leak to report (memcheck only)"
-    parameter :track_origins, Boolean, "track the origin of an uninitialised value (memcheck only)"
-    parameter :num_callers, Integer, "the number of stack frames to show (2-500)"
-    parameter :error_exitcode, Integer, "the exit status valgrind uses when it finds an error"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[program]
+    parameter! :program, String, "the executable to run under valgrind (eg ./a.out)"
+    parameter? :arguments, Array[String], "the arguments the program is given"
+    parameter? :tool, Enum[*TOOLS], "the valgrind tool to run"
+    parameter? :leak_check, Enum[*LEAK_CHECKS], "when to report a leak (memcheck only)"
+    parameter? :show_leak_kinds, Array[String], "the kinds of leak to report (memcheck only)"
+    parameter? :track_origins, Boolean, "track the origin of an uninitialised value (memcheck only)"
+    parameter? :num_callers, Integer, "the number of stack frames to show (2-500)"
+    parameter? :error_exitcode, Integer, "the exit status valgrind uses when it finds an error"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults arguments: [], tool: "memcheck", leak_check: nil, show_leak_kinds: [],
              track_origins: false, num_callers: nil, error_exitcode: 1,
              timeout: 300, max_bytes: -> { max_bytes }

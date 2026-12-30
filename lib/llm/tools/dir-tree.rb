@@ -8,10 +8,9 @@ class LLM::Tool
   class DirTree < self
     name "dir-tree"
     description "returns the directory tree"
-    parameter :path, String, "the directory path"
-    parameter :depth, Integer, "the max depth"
+    parameter! :path, String, "the directory path"
+    parameter? :depth, Integer, "the max depth"
     defaults depth: 5
-    required %i[path]
 
     ##
     # @param [String] path

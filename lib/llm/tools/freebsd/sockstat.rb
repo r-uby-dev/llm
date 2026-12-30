@@ -67,17 +67,17 @@ class LLM::Tool::FreeBSD
     name "freebsd-sockstat"
     description "List the open sockets with sockstat (FreeBSD)\n" \
                 "This command (sockstat) is spawned without a shell"
-    parameter :family, Enum[*FAMILIES.keys], "list only sockets of this address family (-4, -6, -u)"
-    parameter :state, Enum[*STATES.keys], "list only the sockets that are listening or connected (-l, -c)"
-    parameter :ports, Array[String], "list only sockets on these ports or ranges, eg 22 or 8000-8100 (-p)"
-    parameter :protocols, Array[String], "list only sockets of these protocols, eg tcp or udp (-P)"
-    parameter :jail, String, "list only sockets of this jail, by id or name (-j)"
-    parameter :numeric, Boolean, "leave a uid as a number instead of a user name (-n)"
-    parameter :wide, Boolean, "size the columns automatically (-w)"
-    parameter :quiet, Boolean, "do not print the header line (-q)"
-    parameter :verbose, Boolean, "print more (-v)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :family, Enum[*FAMILIES.keys], "list only sockets of this address family (-4, -6, -u)"
+    parameter? :state, Enum[*STATES.keys], "list only the sockets that are listening or connected (-l, -c)"
+    parameter? :ports, Array[String], "list only sockets on these ports or ranges, eg 22 or 8000-8100 (-p)"
+    parameter? :protocols, Array[String], "list only sockets of these protocols, eg tcp or udp (-P)"
+    parameter? :jail, String, "list only sockets of this jail, by id or name (-j)"
+    parameter? :numeric, Boolean, "leave a uid as a number instead of a user name (-n)"
+    parameter? :wide, Boolean, "size the columns automatically (-w)"
+    parameter? :quiet, Boolean, "do not print the header line (-q)"
+    parameter? :verbose, Boolean, "print more (-v)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults family: nil, state: nil, ports: [], protocols: [], jail: nil,
              numeric: false, wide: false, quiet: false, verbose: false,
              timeout: 10, max_bytes: -> { max_bytes }

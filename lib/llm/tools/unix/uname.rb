@@ -36,14 +36,14 @@ class LLM::Tool::Unix
     name "unix-uname"
     description "Report what the system is (POSIX)\n" \
                 "This command (uname) is spawned without a shell"
-    parameter :kernel, Boolean, "the name of the operating system implementation (-s)"
-    parameter :nodename, Boolean, "the name of the system (-n)"
-    parameter :release, Boolean, "the current release level of the kernel (-r)"
-    parameter :version, Boolean, "the version level of this release (-v)"
-    parameter :machine, Boolean, "the type of the current hardware platform (-m)"
-    parameter :all, Boolean, "every one of the above on one line (-a)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :kernel, Boolean, "the name of the operating system implementation (-s)"
+    parameter? :nodename, Boolean, "the name of the system (-n)"
+    parameter? :release, Boolean, "the current release level of the kernel (-r)"
+    parameter? :version, Boolean, "the version level of this release (-v)"
+    parameter? :machine, Boolean, "the type of the current hardware platform (-m)"
+    parameter? :all, Boolean, "every one of the above on one line (-a)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults kernel: false, nodename: false, release: false, version: false,
              machine: false, all: false, timeout: 5, max_bytes: -> { max_bytes }
 

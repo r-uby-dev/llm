@@ -28,14 +28,14 @@ class LLM::Tool::Unix
     name "unix-find"
     description "Walk a file hierarchy and return the paths that match\n" \
                 "This command (find) is spawned without a shell"
-    parameter :path, String, "the directory the walk starts in (default is the working directory of the command)"
-    parameter :name, String, "a glob the last component of a path must match (eg '*.rb')"
-    parameter :type, Enum["f", "d", "l"], "the kind of path to return: f (file), d (directory), l (link)"
-    parameter :max_depth, Integer, "how many levels below path to descend"
-    parameter :newer_than, Integer, "return only paths modified in the last N minutes"
-    parameter :limit, Integer, "the max number of paths to return"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :path, String, "the directory the walk starts in (default is the working directory of the command)"
+    parameter? :name, String, "a glob the last component of a path must match (eg '*.rb')"
+    parameter? :type, Enum["f", "d", "l"], "the kind of path to return: f (file), d (directory), l (link)"
+    parameter? :max_depth, Integer, "how many levels below path to descend"
+    parameter? :newer_than, Integer, "return only paths modified in the last N minutes"
+    parameter? :limit, Integer, "the max number of paths to return"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults name: nil, type: nil, max_depth: nil, newer_than: nil, path: nil,
              limit: 200, timeout: 5, max_bytes: -> { max_bytes }
 

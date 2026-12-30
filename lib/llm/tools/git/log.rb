@@ -7,11 +7,11 @@ class LLM::Tool::Git
   class Log < self
     name "git-log"
     description "List commits"
-    parameter :rev, String, "a revision, defaults to HEAD"
-    parameter :path, String, "only commits that touch this path"
-    parameter :max_count, Integer, "how many commits to return"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :rev, String, "a revision, defaults to HEAD"
+    parameter? :path, String, "only commits that touch this path"
+    parameter? :max_count, Integer, "how many commits to return"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults rev: "HEAD", path: nil, max_count: 10, timeout: DEFAULT_TIMEOUT,
              max_bytes: -> { max_bytes }
 

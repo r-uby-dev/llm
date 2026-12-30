@@ -74,20 +74,19 @@ class LLM::Tool::Unix
     name "unix-cc"
     description "Compile C and C++ sources with cc\n" \
                 "This command (cc) is spawned without a shell"
-    parameter :sources, Array[String], "the source files to compile, in the order given"
-    parameter :output, String, "the file to write the output to (a.out when linking)"
-    parameter :stage, Enum[*STAGES.keys], "the stage to stop at"
-    parameter :standard, String, "the language standard to compile for (eg c17, gnu11, c++20)"
-    parameter :optimize, Enum[*OPTIMIZATIONS], "the optimization level"
-    parameter :debug, Boolean, "generate debug information (-g)"
-    parameter :warnings, Boolean, "report the warnings (-Wall)"
-    parameter :defines, Array[String], "macros to define, as NAME or NAME=value (-D)"
-    parameter :include_directories, Array[String], "directories to search for headers (-I)"
-    parameter :library_directories, Array[String], "directories to search for libraries (-L)"
-    parameter :libraries, Array[String], "libraries to link against (-l)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[sources]
+    parameter! :sources, Array[String], "the source files to compile, in the order given"
+    parameter? :output, String, "the file to write the output to (a.out when linking)"
+    parameter? :stage, Enum[*STAGES.keys], "the stage to stop at"
+    parameter? :standard, String, "the language standard to compile for (eg c17, gnu11, c++20)"
+    parameter? :optimize, Enum[*OPTIMIZATIONS], "the optimization level"
+    parameter? :debug, Boolean, "generate debug information (-g)"
+    parameter? :warnings, Boolean, "report the warnings (-Wall)"
+    parameter? :defines, Array[String], "macros to define, as NAME or NAME=value (-D)"
+    parameter? :include_directories, Array[String], "directories to search for headers (-I)"
+    parameter? :library_directories, Array[String], "directories to search for libraries (-L)"
+    parameter? :libraries, Array[String], "libraries to link against (-l)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults output: nil, stage: "link", standard: nil, optimize: nil, debug: false,
              warnings: false, defines: [], include_directories: [],
              library_directories: [], libraries: [],
