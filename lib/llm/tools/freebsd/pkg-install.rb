@@ -56,20 +56,19 @@ class LLM::Tool::FreeBSD
     name "freebsd-pkg-install"
     description "Install packages with pkg install (FreeBSD)\n" \
                 "This command (pkg) is spawned without a shell"
-    parameter :packages, Array[String], "the packages to install, by name, origin or archive path"
-    parameter :dry_run, Boolean, "print the work-list of the changes without making them (-n)"
-    parameter :no_repo_update, Boolean, "do not update the repository catalogue first (-U)"
-    parameter :quiet, Boolean, "print less, except for the work-list of a dry run (-q)"
-    parameter :force, Boolean, "reinstall a package that is already installed (-f)"
-    parameter :no_scripts, Boolean, "do not run the install and deinstall scripts (-I)"
-    parameter :automatic, Boolean, "mark the packages as automatically installed (-A)"
-    parameter :autoremove, Boolean, "remove the orphaned dependencies afterwards (--autoremove)"
-    parameter :local_only, Boolean, "install from local archives and skip the repositories (-l)"
-    parameter :match, Enum[*MATCHES.keys], "how the names match"
-    parameter :repositories, Array[String], "install from these repositories only (-r)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[packages]
+    parameter! :packages, Array[String], "the packages to install, by name, origin or archive path"
+    parameter? :dry_run, Boolean, "print the work-list of the changes without making them (-n)"
+    parameter? :no_repo_update, Boolean, "do not update the repository catalogue first (-U)"
+    parameter? :quiet, Boolean, "print less, except for the work-list of a dry run (-q)"
+    parameter? :force, Boolean, "reinstall a package that is already installed (-f)"
+    parameter? :no_scripts, Boolean, "do not run the install and deinstall scripts (-I)"
+    parameter? :automatic, Boolean, "mark the packages as automatically installed (-A)"
+    parameter? :autoremove, Boolean, "remove the orphaned dependencies afterwards (--autoremove)"
+    parameter? :local_only, Boolean, "install from local archives and skip the repositories (-l)"
+    parameter? :match, Enum[*MATCHES.keys], "how the names match"
+    parameter? :repositories, Array[String], "install from these repositories only (-r)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults dry_run: false, no_repo_update: false, quiet: false, force: false,
              no_scripts: false, automatic: false, autoremove: false, local_only: false,
              match: "exact", repositories: [], timeout: 300,

@@ -32,8 +32,8 @@ class LLM::Tool::Unix
     name "unix-pwd"
     description "Print the current working directory\n" \
                 "This command (pwd) is spawned without a shell"
-    parameter :physical, Boolean, "resolve symbolic links and print the physical path (-P)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :physical, Boolean, "resolve symbolic links and print the physical path (-P)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults physical: false, max_bytes: -> { max_bytes }
 
     ##

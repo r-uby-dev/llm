@@ -14,10 +14,9 @@ class LLM::Tool
     name "ruby"
     description "Runs a string of ruby code\n" \
                 "This command (ruby) is spawned without a shell"
-    parameter :code, String, "a string of ruby code"
-    parameter :timeout, Integer, "maximum runtime before timeout"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[code]
+    parameter! :code, String, "a string of ruby code"
+    parameter? :timeout, Integer, "maximum runtime before timeout"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults timeout: 15, max_bytes: -> { max_bytes }
 
     ##

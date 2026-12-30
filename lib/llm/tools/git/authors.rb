@@ -8,9 +8,9 @@ class LLM::Tool::Git
   class Authors < self
     name "git-authors"
     description "List the authors of a repository, and how many commits each has made"
-    parameter :path, String, "only count the commits that touch this path"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :path, String, "only count the commits that touch this path"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults path: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

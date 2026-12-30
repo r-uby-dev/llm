@@ -7,9 +7,9 @@ class LLM::Tool::Git
   class Status < self
     name "git-status"
     description "Show the working tree status"
-    parameter :path, String, "only report this path"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :path, String, "only report this path"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults path: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

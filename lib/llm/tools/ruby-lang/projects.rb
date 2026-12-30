@@ -33,10 +33,10 @@ class LLM::Tool::RubyLang
     name "ruby-lang-projects"
     description "List the projects on bugs.ruby-lang.org\n" \
                 "This request is a GET of /projects.json"
-    parameter :include, Array[String], "the parts to read beside each project, eg trackers"
-    parameter :limit, Integer, "the max number of projects to return (100 at most)"
-    parameter :offset, Integer, "the number of projects to skip, for the next page"
-    parameter :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
+    parameter? :include, Array[String], "the parts to read beside each project, eg trackers"
+    parameter? :limit, Integer, "the max number of projects to return (100 at most)"
+    parameter? :offset, Integer, "the number of projects to skip, for the next page"
+    parameter? :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
     defaults include: [], limit: 100, offset: 0, timeout: 30
 
     ##

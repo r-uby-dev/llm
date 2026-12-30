@@ -8,11 +8,10 @@ class LLM::Tool::Git
   class Clone < self
     name "git-clone"
     description "Clone a repository into a new directory"
-    parameter :repository, String, "the repository to clone"
-    parameter :directory, String, "the directory to clone into"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[repository]
+    parameter! :repository, String, "the repository to clone"
+    parameter? :directory, String, "the directory to clone into"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults directory: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##

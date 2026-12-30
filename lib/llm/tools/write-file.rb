@@ -8,10 +8,9 @@ class LLM::Tool
   class WriteFile < self
     name "write-file"
     description "write to a file"
-    parameter :path, String, "The file path"
-    parameter :content, String, "The file content"
-    parameter :newline, Boolean, "insert final newline (yes or no)"
-    required %i[path content]
+    parameter! :path, String, "The file path"
+    parameter! :content, String, "The file content"
+    parameter? :newline, Boolean, "insert final newline (yes or no)"
     defaults newline: true
 
     ##

@@ -14,8 +14,7 @@ class LLM::Tool
   class Which < self
     name "which"
     description "locate an executable on the system PATH"
-    parameter :name, String, "the name of the executable to find"
-    required %i[name]
+    parameter! :name, String, "the name of the executable to find"
 
     ##
     # @param [String] name

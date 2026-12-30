@@ -27,7 +27,7 @@ class LLM::Tool
     # @param [LLM::Tool::Git] klass
     # @return [void]
     def self.inherited(klass)
-      klass.parameter :cwd,
+      klass.parameter? :cwd,
                       String,
                       "the directory git runs in (default is the working directory of the command)"
       super

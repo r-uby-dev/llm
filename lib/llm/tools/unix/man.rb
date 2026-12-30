@@ -19,11 +19,10 @@ class LLM::Tool::Unix
     name "unix-man"
     description "Read a manual page\n" \
                 "This command (man) is spawned without a shell"
-    parameter :name, String, "the name of the manual page (eg 'printf')"
-    parameter :section, Integer, "the section the manual page belongs to (eg 3)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[name]
+    parameter! :name, String, "the name of the manual page (eg 'printf')"
+    parameter? :section, Integer, "the section the manual page belongs to (eg 3)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults section: nil, timeout: 5, max_bytes: -> { max_bytes }
 
     ##

@@ -21,11 +21,10 @@ class LLM::Tool::Unix
     name "unix-apropos"
     description "Search the manual pages for one or more keywords\n" \
                 "This command (apropos) is spawned without a shell"
-    parameter :keywords, Array[String], "one or more keywords to search for"
-    parameter :section, Integer, "the section the manual pages belong to (eg 3)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[keywords]
+    parameter! :keywords, Array[String], "one or more keywords to search for"
+    parameter? :section, Integer, "the section the manual pages belong to (eg 3)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults section: nil, timeout: 5, max_bytes: -> { max_bytes }
 
     ##

@@ -30,13 +30,12 @@ class LLM::Tool::RubyLang
     name "ruby-lang-search"
     description "Search bugs.ruby-lang.org with Redmine's search index\n" \
                 "This request is a GET of /search.json"
-    parameter :query, String, "the words to search for"
-    parameter :scope, Enum[*SCOPE], "where to search"
-    parameter :titles_only, Boolean, "search the titles only, not the bodies"
-    parameter :limit, Integer, "the max number of hits to return (100 at most)"
-    parameter :offset, Integer, "the number of hits to skip, for the next page"
-    parameter :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
-    required %i[query]
+    parameter! :query, String, "the words to search for"
+    parameter? :scope, Enum[*SCOPE], "where to search"
+    parameter? :titles_only, Boolean, "search the titles only, not the bodies"
+    parameter? :limit, Integer, "the max number of hits to return (100 at most)"
+    parameter? :offset, Integer, "the number of hits to skip, for the next page"
+    parameter? :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
     defaults scope: "issues", titles_only: false, limit: 25, offset: 0, timeout: 30
 
     ##

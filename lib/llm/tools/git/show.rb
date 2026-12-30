@@ -8,11 +8,11 @@ class LLM::Tool::Git
   class Show < self
     name "git-show"
     description "Show the objects a revision holds"
-    parameter :rev, String, "a revision, defaults to HEAD"
-    parameter :path, String, "only show this path"
-    parameter :stat, Boolean, "show a diffstat instead of a patch"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :rev, String, "a revision, defaults to HEAD"
+    parameter? :path, String, "only show this path"
+    parameter? :stat, Boolean, "show a diffstat instead of a patch"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults rev: "HEAD", path: nil, stat: false, timeout: DEFAULT_TIMEOUT,
              max_bytes: -> { max_bytes }
 

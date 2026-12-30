@@ -105,7 +105,15 @@ The environment variable
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
 deepseek for any of the other 13 providers as well
-(eg: `llm = LLM.openai`):
+(eg: `llm = LLM.openai`).
+
+The `parameter!` method declares a parameter as _required_. It
+also has a twin: `parameter?` that declares a parameter to be
+optional. Both methods are relatively new and replace the older
+interface which was a little more verbose (although both still work).
+This interface is more subtle but also more convenient the more
+tools that you write:
+
 
 ```ruby
 require "llm"
@@ -113,8 +121,7 @@ require "llm"
 class GetRepo < LLM::Tool
   name "get-repo"
   description "discover clone URL for different repos"
-  parameter :repo, Enum["mruby", "llm.rb"], "the repo name"
-  required %i[repo]
+  parameter! :repo, Enum["mruby", "llm.rb"], "the repo name"
 
   def call(repo:)
     {repo: repos[repo]}
@@ -886,8 +893,7 @@ tool is called:
 class ReadFile < LLM::Tool
   name "read-file"
   description "Read a file"
-  parameter :path, String, "The filename or path"
-  required %i[path]
+  parameter! :path, String, "The filename or path"
 
   def call(path:)
     {contents: File.read(path)}
@@ -1564,8 +1570,7 @@ to learn more.
 class Search < LLM::Tool
   name "search"
   description "Search many files"
-  parameter :pattern, String, "The pattern to search for"
-  required %i[pattern]
+  parameter! :pattern, String, "The pattern to search for"
 
   ##
   # A raise is delivered here; `on_interrupt` is a notification, and it

@@ -36,15 +36,14 @@ class LLM::Tool::Unix
     name "unix-cat"
     description "Concatenate files and print them\n" \
                 "This command (cat) is spawned without a shell"
-    parameter :paths, Array[String], "the files to print, in the order given"
-    parameter :number, Boolean, "number the output lines, starting at 1"
-    parameter :squeeze_blank, Boolean, "squeeze multiple adjacent empty lines into one"
-    parameter :show_ends, Boolean, "display a dollar sign at the end of each line"
-    parameter :show_tabs, Boolean, "display tab characters as '^I'"
-    parameter :show_nonprinting, Boolean, "display non-printing characters so they are visible"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
-    required %i[paths]
+    parameter! :paths, Array[String], "the files to print, in the order given"
+    parameter? :number, Boolean, "number the output lines, starting at 1"
+    parameter? :squeeze_blank, Boolean, "squeeze multiple adjacent empty lines into one"
+    parameter? :show_ends, Boolean, "display a dollar sign at the end of each line"
+    parameter? :show_tabs, Boolean, "display tab characters as '^I'"
+    parameter? :show_nonprinting, Boolean, "display non-printing characters so they are visible"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults number: false, squeeze_blank: false, show_ends: false,
              show_tabs: false, show_nonprinting: false,
              timeout: 5, max_bytes: -> { max_bytes }

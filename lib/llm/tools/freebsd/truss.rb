@@ -32,16 +32,16 @@ class LLM::Tool::FreeBSD
     name "freebsd-truss"
     description "Trace the system calls of a process (FreeBSD)\n" \
                 "This command (truss) is spawned without a shell"
-    parameter :command, String, "the program to run and trace"
-    parameter :arguments, Array[String], "one or more arguments for the program"
-    parameter :pid, Integer, "trace the running process with this pid instead of a command"
-    parameter :follow, Boolean, "trace the children the process forks (-f)"
-    parameter :count, Boolean, "summarize the system calls instead of showing each one (-c)"
-    parameter :signals, Boolean, "show the signals the process receives (-S turns this off)"
-    parameter :output, String, "write the trace to this file instead of the standard error"
-    parameter :string_size, Integer, "the max number of characters a string is shown with (-s)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :command, String, "the program to run and trace"
+    parameter? :arguments, Array[String], "one or more arguments for the program"
+    parameter? :pid, Integer, "trace the running process with this pid instead of a command"
+    parameter? :follow, Boolean, "trace the children the process forks (-f)"
+    parameter? :count, Boolean, "summarize the system calls instead of showing each one (-c)"
+    parameter? :signals, Boolean, "show the signals the process receives (-S turns this off)"
+    parameter? :output, String, "write the trace to this file instead of the standard error"
+    parameter? :string_size, Integer, "the max number of characters a string is shown with (-s)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults command: nil, arguments: [], pid: nil, follow: false, count: false,
              signals: true, output: nil, string_size: nil, timeout: 60,
              max_bytes: -> { max_bytes }

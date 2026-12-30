@@ -40,10 +40,9 @@ class LLM::Tool::RubyLang
     name "ruby-lang-issue"
     description "Read one issue from bugs.ruby-lang.org by number\n" \
                 "This request is a GET of /issues/:id.json"
-    parameter :id, Integer, "the issue number, eg 1"
-    parameter :include, Array[String], "the parts to read beside it, eg journals or attachments"
-    parameter :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
-    required %i[id]
+    parameter! :id, Integer, "the issue number, eg 1"
+    parameter? :include, Array[String], "the parts to read beside it, eg journals or attachments"
+    parameter? :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
     defaults include: [], timeout: 30
 
     ##

@@ -8,13 +8,13 @@ class LLM::Tool::Git
   class Diff < self
     name "git-diff"
     description "Show changes between commits, the index, and the working tree"
-    parameter :rev, String, "diff against this revision"
-    parameter :path, String, "only diff this path"
-    parameter :staged, Boolean, "diff the index instead of the working tree"
-    parameter :stat, Boolean, "show a diffstat instead of a patch"
-    parameter :context, Integer, "how many context lines to show"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :rev, String, "diff against this revision"
+    parameter? :path, String, "only diff this path"
+    parameter? :staged, Boolean, "diff the index instead of the working tree"
+    parameter? :stat, Boolean, "show a diffstat instead of a patch"
+    parameter? :context, Integer, "how many context lines to show"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults rev: nil, path: nil, staged: false, stat: false, context: nil,
              timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 

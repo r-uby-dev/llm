@@ -97,15 +97,15 @@ class LLM::Tool::FreeBSD
     name "freebsd-procstat"
     description "Display detailed process information with procstat (FreeBSD)\n" \
                 "This command (procstat) is spawned without a shell"
-    parameter :command, Enum[*COMMANDS.keys], "the subcommand to ask, eg files, vm or credentials"
-    parameter :pids, Array[Integer], "the processes to ask about, by pid"
-    parameter :all, Boolean, "ask about every process on the system (-a)"
-    parameter :headers, Boolean, "print the header line of the table (-h turns this off)"
-    parameter :capabilities, Boolean, "ask files for the capability rights of a descriptor (-C)"
-    parameter :signal_numbers, Boolean, "ask signals or tsignals for numbers, not names (-n)"
-    parameter :per_thread, Boolean, "ask rusage for a row per thread (-H)"
-    parameter :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :command, Enum[*COMMANDS.keys], "the subcommand to ask, eg files, vm or credentials"
+    parameter? :pids, Array[Integer], "the processes to ask about, by pid"
+    parameter? :all, Boolean, "ask about every process on the system (-a)"
+    parameter? :headers, Boolean, "print the header line of the table (-h turns this off)"
+    parameter? :capabilities, Boolean, "ask files for the capability rights of a descriptor (-C)"
+    parameter? :signal_numbers, Boolean, "ask signals or tsignals for numbers, not names (-n)"
+    parameter? :per_thread, Boolean, "ask rusage for a row per thread (-H)"
+    parameter? :timeout, Integer, "the maximum allowed time for the command to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults command: "basic", pids: [], all: false, headers: true,
              capabilities: false, signal_numbers: false, per_thread: false,
              timeout: 30, max_bytes: -> { max_bytes }

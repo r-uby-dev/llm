@@ -47,17 +47,17 @@ class LLM::Tool::RubyLang
     name "ruby-lang-issues"
     description "List or search the issues on bugs.ruby-lang.org\n" \
                 "This request is a GET of /issues.json"
-    parameter :status, Enum[*STATUS], "the status group to list: open, closed or * for either"
-    parameter :subject, String, "only the issues whose subject contains this text"
-    parameter :project_id, Integer, "only the issues of this project, by id"
-    parameter :tracker_id, Integer, "only the issues of this tracker, by id"
-    parameter :author_id, Integer, "only the issues this user opened, by id"
-    parameter :assigned_to_id, Integer, "only the issues assigned to this user, by id"
-    parameter :include, Array[String], "the parts to read beside each issue, eg journals"
-    parameter :sort, String, "the field and direction to sort by, eg updated_on:desc"
-    parameter :limit, Integer, "the max number of issues to return (100 at most)"
-    parameter :offset, Integer, "the number of issues to skip, for the next page"
-    parameter :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
+    parameter? :status, Enum[*STATUS], "the status group to list: open, closed or * for either"
+    parameter? :subject, String, "only the issues whose subject contains this text"
+    parameter? :project_id, Integer, "only the issues of this project, by id"
+    parameter? :tracker_id, Integer, "only the issues of this tracker, by id"
+    parameter? :author_id, Integer, "only the issues this user opened, by id"
+    parameter? :assigned_to_id, Integer, "only the issues assigned to this user, by id"
+    parameter? :include, Array[String], "the parts to read beside each issue, eg journals"
+    parameter? :sort, String, "the field and direction to sort by, eg updated_on:desc"
+    parameter? :limit, Integer, "the max number of issues to return (100 at most)"
+    parameter? :offset, Integer, "the number of issues to skip, for the next page"
+    parameter? :timeout, Integer, "the maximum allowed time for the request to run (in seconds)"
     defaults status: "open", subject: nil, project_id: nil, tracker_id: nil,
              author_id: nil, assigned_to_id: nil, include: [],
              sort: "updated_on:desc", limit: 25, offset: 0, timeout: 30

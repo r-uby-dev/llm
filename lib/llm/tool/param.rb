@@ -11,8 +11,7 @@ class LLM::Tool
   #   class Greeter < LLM::Tool
   #     name "greeter"
   #     description "Greets the user"
-  #     parameter :name, String, "The user's name"
-  #     required %i[name]
+  #     parameter! :name, String, "The user's name"
   #
   #     def call(name:)
   #       puts "Hello, #{name}!"
@@ -48,6 +47,23 @@ class LLM::Tool
       end
     end
     alias_method :parameter, :param
+    alias_method :parameter?, :param
+
+    ##
+    # @param name [Symbol]
+    #   The name of a parameter
+    # @param type [LLM::Schema::Leaf, Class, Proc]
+    #   The parameter type (eg String)
+    # @param description [String]
+    #   The description of a property
+    # @param options [Hash]
+    #   A hash of options for the parameter
+    # @return [LLM::Schema::Object]
+    def param!(name, type, description, options = {})
+      param(name, type, description, options)
+      required(name)
+    end
+    alias_method :parameter!, :param!
 
     ##
     # Mark existing parameters as required.

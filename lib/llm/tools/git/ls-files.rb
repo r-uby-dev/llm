@@ -7,9 +7,9 @@ class LLM::Tool::Git
   class LsFiles < self
     name "git-ls-files"
     description "List files tracked by git"
-    parameter :path, String, "only list files under this path"
-    parameter :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
-    parameter :max_bytes, Integer, "max number of bytes to emit"
+    parameter? :path, String, "only list files under this path"
+    parameter? :timeout, Integer, "the maximum allowed time for git to run (in seconds)"
+    parameter? :max_bytes, Integer, "max number of bytes to emit"
     defaults path: nil, timeout: DEFAULT_TIMEOUT, max_bytes: -> { max_bytes }
 
     ##
