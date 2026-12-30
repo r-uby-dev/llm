@@ -705,7 +705,7 @@ LLM.configure do
   ##
   # Configure all agents to use 'async' for concurrency by default.
   # Other agent-specific options can go here too.
-  it.settings.agent_options = { concurrency: :async }
+  it.settings.agent_options = { concurrency: :async, tools: :toolset }
 end
 ```
 
@@ -714,11 +714,12 @@ end
 ```ruby
 class David < ApplicationRecord
   ##
-  # From LLM.settings the 'jsonb' database format
-  # and the 'async' concurrency strategy are inherited.
+  # From LLM.settings:
+  #   * the 'jsonb' database format
+  #   * the 'async' concurrency strategy
+  #   * the 'tools' expands to 'toolset'
   acts_as_agent do |agent|
-    agent.set name: "david",
-              tools: :toolset
+    agent.set name: "david"
   end
 
   private
