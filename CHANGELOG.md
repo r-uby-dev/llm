@@ -58,6 +58,17 @@ Older releases: see [changelog/](changelog/).
   pattern"` side by side, and the builtin tools declare every parameter with
   one of the two now.
 
+### LLM::Console
+
+* **console: a table row that does not match the header width renders** <br>
+  [`LLM::Console::Markdown`](https://r.uby.dev/api-docs/llm.rb/LLM/Console/Markdown.html)
+  measured every row by the cell count of the header, so a row with fewer
+  cells reached the width arithmetic with a `nil` and a row with more cells
+  reached it with a column the header never reserved
+  (`lib/llm/console/markdown.rb:282`). A row is padded with empty cells to the
+  header's width now and the cells past it are dropped, so `| 1 |` under a two
+  column header renders as `| 1 |  |` and `| 1 | 2 | 3 |` as `| 1 | 2 |`.
+
 ## v26.0.0
 
 Changes since `v25.0.0`.
