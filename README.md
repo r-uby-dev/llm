@@ -10,6 +10,10 @@
   </a>
 </p>
 
+**Languages**
+
+* [简体中文](README.zh.md)
+
 **Badges**
 
 [![Listed on ValtersIT IT Projects](https://www.valtersit.com/it-projects/badge.svg)](https://www.valtersit.com/it-projects/)
