@@ -113,6 +113,14 @@ RSpec.describe LLM::Console::Markdown do
     it "renders a real pipe table" do
       expect(rendered("| a | b |\n|---|---|\n| 1 | 2 |")).to eq("| a | b |\n| 1 | 2 |")
     end
+
+    it "renders a row with fewer cells than the header" do
+      expect(rendered("| a | b |\n|---|---|\n| 1 |")).to eq("| a | b |\n| 1 |  |")
+    end
+
+    it "drops cells beyond the header" do
+      expect(rendered("| a | b |\n|---|---|\n| 1 | 2 | 3 |")).to eq("| a | b |\n| 1 | 2 |")
+    end
   end
 
   def rendered(text)

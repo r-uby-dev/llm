@@ -273,7 +273,18 @@ class LLM::Console
         rows << split_row(lines[i]).map { inline(_1) }
         i += 1
       end
-      widths = (0...rows.first.size).map do |col|
+      ##
+      # A row shorter than the header is missing cells
+      # rather than wrong, and a row longer than it has
+      # cells markdown ignores. Both are ordinary in what
+      # a model writes, and neither should reach the width
+      # arithmetic below as a nil.
+      width = rows.first.size
+      rows.each do |row|
+        row.pop while row.size > width
+        row << [] while row.size < width
+      end
+      widths = (0...width).map do |col|
         rows.map { |row| Node.width(row[col].map { _1[:text] }.join) }.max
       end
       rows.each do |row|
