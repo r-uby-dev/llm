@@ -30,6 +30,13 @@ README 的其余部分会解释原因。
 不支持 Anthropic 和 Bedrock，而且（大概率）永远不会支持。这是有意为之。  
 其他供应商可能会（间接地——以 Anthropic 为例）提供对这些相同模型的访问。  
 
+在单一、连贯的接口后面，提供并发且真正并行的工具执行。  
+除 Ruby 标准库之外没有任何依赖。  
+可通过按需加载的可选依赖进行扩展。  
+
+内置于运行时的 MCP 和（实验性的）A2A 支持。  
+提供 ActiveRecord 和 Sequel 支持，并按需加载。  
+
 有问题？在 [r.uby.dev](https://r.uby.dev/agent/robert) 上问 Robert。
 
 ## 安装
