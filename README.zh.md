@@ -20,51 +20,13 @@
 
 **欢迎**
 
-> 一个面向系统程序员的智能体运行时 —— 用 Ruby 写成。
+> 一个由系统程序员设计的智能体运行时
 
-一个强大的 AI 运行时，默认情况下只需要 Ruby 的标准库。  
-它可以通过按需加载的可选依赖进行扩展。
+这可能是 Ruby 生态中最先进的 AI 运行时。    
+README 的其余部分会解释原因。   
+（是的，篇幅相当密集，但几乎涵盖了所有内容）。   
 
-它可以把智能体的记忆持久化到文件系统（无需数据库或外部依赖）。  
-它可以通过 ActiveRecord 和 Sequel 获得数据库支持。     
-它可以通过 [curses](https://rubygems.org/gems/curses/versions/1.7.0) 获得控制台支持。      
-
-它支持 [MCP](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html) 协议，并已在各种流行（以及不那么流行）的 MCP 服务器上经过了实战检验。  
-不需要任何可选依赖，开箱即用。
-
-它对 [A2A](https://r.uby.dev/api-docs/llm.rb/LLM/A2A.html) 协议有实验性的支持，直接内建于运行时。  
-它 _尚未_ 像 MCP 层那样经过充分的实战检验。欢迎提交 bug 报告（以及 pull request）。:)
-
-它可以通过 [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html) 在工具调用发生之前拦截并修改它。  
-它可以通过 [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html) 在消息发出之前拦截并修改它。  
-
-它内建的 tracer 可以自始至终追踪智能体的每一步。  
-你可以通过 [LLM::Tracer](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html) 扩展自己的 tracer。  
-
-它内建的 compactor 可以在上下文窗口填满之前回收空间。   
-你可以通过 [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html) 扩展自己的 compactor。  
-
-它有一个[流式接口](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html)，可以用来实现实时更新的响应式 UI。  
-它可以恢复一个因为断电或其他意外而在回合中途终止的智能体。  
-通过 [LLM.interrupt](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method)，可以在智能体生命周期的各个阶段实现可靠、可预期的打断。
-
-它支持并发**以及**并行工具执行（通过 [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) 和 [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)）。  
-并发执行由 Fiber、Thread 以及可选的 [`async`](https://rubygems.org/gems/async) gem 提供。  
-
-并发抽象的设计使得你只需一行代码就能在 Ractor、Kernel.fork、Thread、Fiber 和 Async 之间切换。困难的部分由运行时处理。  
-
-可以很好地配合任何基于 Rack 的框架（包括 Rails）。  
-Ruby 优先，而不是 Rails 优先。   
-支持 14 个以上的 provider。   
-
-它自带按需加载的内建工具。  
-毫无疑问，[FreeBSD 用户](lib/llm/tools/freebsd)会感到亲切。   
-所有内建工具以及 MCP/A2A 工具默认都是 [Ractor 安全的](https://docs.ruby-lang.org/en/master/Ractor.html)。
-
-大体上，这是一个"非同凡想"的精神分裂者的作品。
-
-听起来不错？  
-README 的其余部分会详细解释一切。
+有问题？在 [r.uby.dev](https://r.uby.dev/agent/robert) 上问 Robert。
 
 ## 安装
 

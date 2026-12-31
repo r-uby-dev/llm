@@ -20,52 +20,13 @@
 
 **Welcome**
 
-> An agentic runtime for system programmers - in Ruby. 
+> An agentic runtime designed by a systems programmer
 
-A powerful AI runtime that requires nothing more than Ruby's standard library by default.  
-It can be extended by optional dependencies that are loaded on-demand.
+Probably Ruby's most advanced AI runtime.    
+The rest of the README explains why.   
+(yes, it's quite dense but covers almost everything).   
 
-It can persist agent memory to the filesystem (no database or external deps needed).  
-It can be extended with database support via both ActiveRecord and Sequel.     
-It can be extended with [curses](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
-
-It supports the [MCP](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html) protocol and has been battle tested with popular (and not so popular) MCP servers.  
-Requires no optional dependencies and works out of the box.
-
-It has experimental support for the [A2A](https://r.uby.dev/api-docs/llm.rb/LLM/A2A.html) protocol built into the runtime.  
-It has _not_ been battle tested as much as the MCP layer. Bug reports (and pull requests) are welcome. :)
-
-It can intercept and modify a tool call before it happens via [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html).  
-It can intercept and modify a message before it is sent via [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html).  
-
-Its builtin tracers can trace an agent's footsteps from start to finish.  
-It can be extended with your own tracer(s) via [LLM::Tracer](https://r.uby.dev/api-docs/llm.rb/LLM/Tracer.html).  
-
-Its builtin compactors can reclaim space in the context window before it becomes full.   
-It can be extended with your own compactor(s) via [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html).  
-
-It has a [stream interface](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html) that can implement responsive UIs that update in real-time.  
-It can recover an agent who dies in the middle of a turn due to power failure or other unforeseen circumstances.  
-Reliable, predictable interrupts across all stages of an agent's life with [LLM.interrupt](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method). 
-
-It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
-Concurrent execution provided by Fiber, Thread, and the optional [`async`](https://rubygems.org/gems/async) gem.  
-
-The concurrency abstraction is such that you can switch between Ractor, Kernel.fork, Thread, Fiber, and Async with
-one line of code. The runtime handles the hard parts.  
-
-Works good with any Rack-based framework (including Rails).  
-Ruby-first rather than Rails-first.   
-14+ providers.   
-
-It ships builtin tools that are loaded on-demand.  
-No doubt [FreeBSD users](lib/llm/tools/freebsd) will feel at home.   
-All builtin tools and MCP/A2A tools are [Ractor-safe](https://docs.ruby-lang.org/en/master/Ractor.html) by default.
-
-Mostly the work of a schizophrenic who "thinks different".
-
-Sounds good?  
-The rest of the README explains everything in detail.
+Got a question? Ask Robert on [r.uby.dev](https://r.uby.dev/agent/robert).
 
 ## Install
 
