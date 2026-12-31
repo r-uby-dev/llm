@@ -1545,9 +1545,7 @@ can be interrupted via another thread in the same process.
 
 It is solid and reliable but r.uby.dev had to meet this
 feature halfway, so expect to build your own infrastructure
-around it. See
-[cancellation chapter](docs/deepdive/advanced/cancellation.md)
-to learn more.
+around it.
 
 ```ruby
 class Search < LLM::Tool
