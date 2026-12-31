@@ -41,7 +41,7 @@ Its builtin compactors can reclaim space in the context window before it becomes
 It can be extended with your own compactor(s) via [LLM::Compactor](https://r.uby.dev/api-docs/llm.rb/LLM/Compactor.html).  
 
 It has a [stream interface](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html) that can implement responsive UIs that update in real-time.  
-It can recover an agent who dies due to power failure or other unforeseen circumstances.  
+It can recover an agent who dies in the middle of a turn due to power failure or other unforeseen circumstances.  
 Reliable, predictable interrupts across all stages of an agent's life with [LLM.interrupt](https://r.uby.dev/api-docs/llm.rb/LLM.html#interrupt-class_method). 
 
 It supports concurrent **and** parallel tool execution (via [`Ractor`](https://docs.ruby-lang.org/en/master/Ractor.html) and [`Kernel.fork`](https://docs.ruby-lang.org/en/master/Kernel.html#method-i-fork)).  
