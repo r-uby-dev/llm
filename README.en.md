@@ -30,6 +30,10 @@ The rest of the README explains why.
 No Anthropic or Bedrock support and (most likely) never will be. That's intentional.   
 Other providers could provide (indirect - in the case of Anthropic) access to the same models.  
 
+Concurrent and truly parallel tool execution behind a single, coherent interface.  
+Zero dependencies outside Ruby's standard library.  
+Extendable by optional dependencies on-demand.  
+
 Got a question? Ask Robert on [r.uby.dev](https://r.uby.dev/agent/robert).
 
 ## Install
