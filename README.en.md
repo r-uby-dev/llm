@@ -26,6 +26,10 @@ Probably Ruby's most advanced AI runtime.
 The rest of the README explains why.   
 (yes, it's quite dense but covers almost everything).   
 
+14+ providers.  
+No Anthropic or Bedrock support and (most likely) never will be. That's intentional.   
+Other providers could provide (indirect - in the case of Anthropic) access to the same models.  
+
 Got a question? Ask Robert on [r.uby.dev](https://r.uby.dev/agent/robert).
 
 ## Install

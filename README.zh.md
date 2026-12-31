@@ -26,6 +26,10 @@
 README 的其余部分会解释原因。   
 （是的，篇幅相当密集，但几乎涵盖了所有内容）。   
 
+14+ 个供应商。  
+不支持 Anthropic 和 Bedrock，而且（大概率）永远不会支持。这是有意为之。  
+其他供应商可能会（间接地——以 Anthropic 为例）提供对这些相同模型的访问。  
+
 有问题？在 [r.uby.dev](https://r.uby.dev/agent/robert) 上问 Robert。
 
 ## 安装
