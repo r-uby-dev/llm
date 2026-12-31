@@ -24,7 +24,13 @@ It can be extended by optional dependencies that are loaded on-demand.
 It can persist agent memory to the filesystem (no database or external deps needed).  
 It can be extended with database support via both ActiveRecord and Sequel.     
 It can be extended with [curses](https://rubygems.org/gems/curses/versions/1.7.0) for console support.       
-  
+
+It supports the [MCP](https://r.uby.dev/api-docs/llm.rb/LLM/MCP.html) protocol and has been battle tested with popular (and not so popular) MCP servers.  
+Requires no optional dependencies and works out of the box.
+
+It has experimental support for the [A2A](https://r.uby.dev/api-docs/llm.rb/LLM/A2A.html) protocol built into the runtime.  
+It has _not_ been battle tested as much as the MCP layer. Bug reports (and pull requests) are welcome. :)
+
 It can intercept and modify a tool call before it happens via [LLM::Intercept](https://r.uby.dev/api-docs/llm.rb/LLM/Intercept.html).  
 It can intercept and modify a message before it is sent via [LLM::MessageFilter](https://r.uby.dev/api-docs/llm.rb/LLM/MessageFilter.html).  
 
