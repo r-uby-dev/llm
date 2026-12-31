@@ -26,7 +26,7 @@
 README 的其余部分会解释原因。   
 （是的，篇幅相当密集，但几乎涵盖了所有内容）。   
 
-14+ 个供应商。  
+15+ 个供应商。  
 不支持 Anthropic 和 Bedrock，而且（大概率）永远不会支持。这是有意为之。  
 其他供应商可能会（间接地——以 Anthropic 为例）提供对这些相同模型的访问。  
 
@@ -85,7 +85,7 @@ API 级别的错误。但有时这是不可避免的（例如
 `$DEEPSEEK_API_KEY` 已经设置并且指向
 一个有效的 DeepSeek API key，否则你可以显式地提供 key
 （例如 `LLM.deepseek(key: ENV["MYKEY"])`），你也可以
-把 deepseek 换成其他 13 个 provider 中的任意一个
+把 deepseek 换成其他 14 个 provider 中的任意一个
 （例如 `llm = LLM.openai`）。
 
 `parameter!` 方法把参数声明为_必填_。它
@@ -1821,6 +1821,7 @@ Google context 说的是 Gemini，Ollama context 说的是 Ollama，
 * **Hanzo** (`LLM.hanzo`)
 * **OpenRouter** (`LLM.openrouter`)
 * **TrustedRouter** (`LLM.trustedrouter`)
+* **AI API (aiapi.network)** (`LLM.aiapi_network`)
 * **Alibaba (Qwen3)** (`LLM.alibaba`，也可以 `LLM.aliyun`)
 * **Mistral** (`LLM.mistral`)
 * **Ollama** (`LLM.ollama`)
@@ -1876,6 +1877,7 @@ llm = LLM.zai
 llm = LLM.moonshot
 llm = LLM.openrouter
 llm = LLM.trustedrouter
+llm = LLM.aiapi_network
 llm = LLM.alibaba  # also: LLM.aliyun
 llm = LLM.mistral
 ```
@@ -1899,6 +1901,7 @@ llm = LLM.zai(key: ENV["ZHIPU_API_KEY"])
 llm = LLM.moonshot(key: ENV["MOONSHOT_API_KEY"])
 llm = LLM.openrouter(key: ENV["OPENROUTER_API_KEY"])
 llm = LLM.trustedrouter(key: ENV["TRUSTEDROUTER_API_KEY"])
+llm = LLM.aiapi_network(key: ENV["AIAPI_NETWORK_API_KEY"])
 llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"]) # also: LLM.aliyun
 llm = LLM.mistral(key: ENV["MISTRAL_API_KEY"])
 ```
