@@ -34,6 +34,9 @@ Concurrent and truly parallel tool execution behind a single, coherent interface
 Zero dependencies outside Ruby's standard library.  
 Extendable by optional dependencies on-demand.  
 
+MCP and (experimental) A2A support built into the runtime.
+ActiveRecord and Sequel support available and loaded on-demand.  
+
 Got a question? Ask Robert on [r.uby.dev](https://r.uby.dev/agent/robert).
 
 ## Install
