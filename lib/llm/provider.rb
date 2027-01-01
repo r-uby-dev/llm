@@ -448,6 +448,7 @@ class LLM::Provider
       LLM::InsufficientQuotaError,
       LLM::RateLimitError,
       LLM::TemporaryServerError,
+      SocketError,
       SystemCallError,
       OpenSSL::OpenSSLError,
       Net::ReadTimeout,
