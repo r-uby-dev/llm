@@ -114,6 +114,23 @@ Older releases: see [changelog/](changelog/).
   and then recover - on a torified network especially - so a later attempt
   has a chance to succeed.
 
+### LLM::AIAPINetwork
+
+* **providers: add the AI API provider** <br>
+  [`LLM::AIAPINetwork`](https://r.uby.dev/api-docs/llm.rb/LLM/AIAPINetwork.html)
+  talks to AI API through its OpenAI-compatible API, and
+  [`LLM.aiapi_network`](https://r.uby.dev/api-docs/llm.rb/LLM.html#aiapi_network-class_method)
+  builds one (`lib/llm.rb:515`). It subclasses `LLM::Provider` with the
+  host `api.aiapi.network` and the base path `/v1`, takes its key from
+  `AIAPI_NETWORK_API_KEY` when none is given, and returns
+  `deepseek-v4.1-flash` from `#default_model`. `#models` returns
+  `LLM::OpenAI::Models.new(self)`, the live model list of the endpoint,
+  and `#files`, the endpoint it does not speak, raises
+  `NotImplementedError`. Its model metadata ships in
+  `data/aiapi_network.json` for the registry, and `llm.rb update-data`
+  refreshes that file from `aiapi.network/models.json` after the models.dev
+  files because AI API is not on models.dev (`libexec/update-data:75`).
+
 ## v26.0.0
 
 Changes since `v25.0.0`.
