@@ -458,6 +458,14 @@ class LLM::Provider
 
   private
 
+  attr_reader :base_uri,
+              :timeout,
+              :read_timeout,
+              :connect_timeout,
+              :ssl,
+              :transport,
+              :key
+
   ##
   # @api private
   # @return [String]
@@ -466,12 +474,15 @@ class LLM::Provider
     path("/chat/completions")
   end
 
+  ##
+  # @api private
+  # @param [String] suffix
+  # @param [Boolean] base_path
+  # @return [String]
   def path(suffix, base_path: true)
     return suffix if !base_path || @base_path.empty?
     "#{@base_path}#{suffix}"
   end
-
-  attr_reader :base_uri, :timeout, :read_timeout, :connect_timeout, :ssl, :transport, :key
 
   ##
   # The headers to include with a request
@@ -489,10 +500,10 @@ class LLM::Provider
   end
 
   ##
-  # @return [Class]
-  #  Returns the class responsible for handling an unsuccessful LLM response
   # @raise [NotImplementedError]
   #  (see LLM::Provider#complete)
+  # @return [Class]
+  #  Returns the class responsible for handling an unsuccessful LLM response
   def error_handler
     LLM::ErrorHandler
   end
