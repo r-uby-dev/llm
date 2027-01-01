@@ -57,6 +57,17 @@ class LLM::Console
     end
 
     ##
+    # @param [LLM::Context] ctx
+    #  The context the request belongs to
+    # @param [LLM::Response] res
+    #  The response for the request that completed
+    # @return [nil]
+    def on_step(ctx, res)
+      @repl.save!
+      super
+    end
+
+    ##
     # Clear the accumulated buffer
     # @return [void]
     def clear

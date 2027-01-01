@@ -91,6 +91,19 @@ Older releases: see [changelog/](changelog/).
   header's width now and the cells past it are dropped, so `| 1 |` under a two
   column header renders as `| 1 |  |` and `| 1 | 2 | 3 |` as `| 1 | 2 |`.
 
+* **console: an agent's memory is saved at every step** <br>
+  [`LLM::Console#save!`](https://r.uby.dev/api-docs/llm.rb/LLM/Console.html#save!-instance_method)
+  is new (`lib/llm/console.rb:162`), and `LLM::Console::Stream#on_step`
+  calls it for every step (`lib/llm/console/stream.rb:65`) - the
+  [`LLM::Stream#on_step`](https://r.uby.dev/api-docs/llm.rb/LLM/Stream.html#on_step-instance_method)
+  callback that fires once per completed request in a turn. An agent's
+  memory is written at every step now, where `LLM::Console#submit` wrote it
+  once at the end of a turn, so a console or runtime crash or an error
+  mid-turn loses no step already taken. `#save!` does nothing when the
+  console names no path and swallows an error a write raises, and the
+  `Thread.handle_interrupt` guard the end-of-turn write carried is gone
+  with it.
+
 ### LLM::Provider
 
 * **provider: a request that fails with a `SocketError` is retried** <br>
