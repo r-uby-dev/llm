@@ -60,7 +60,11 @@ class Agent < LLM::Agent
     end
 
     def set_tools
-      [LLM::Tool::ReadFile, EditFile]
+      [
+        *LLM::Tool.git.only("git-log", "git-show", "git-diff"),
+        LLM::Tool::ReadFile,
+        EditFile
+      ]
     end
 
     def set_path
