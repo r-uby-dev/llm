@@ -39,7 +39,7 @@ little aid that does enter is not enough.
 
 MIT License
 
-Copyright (c) 2026 Robert Gleeson, Antar Azri
+Copyright (c) 2027 Robert Gleeson, Antar Azri
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
