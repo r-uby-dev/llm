@@ -26,11 +26,12 @@ PROVIDERS = {
 }.freeze
 
 ##
-# Ask models.dev for everything it has
-def fetch
-  client = Net::HTTP.new(HOST, 443)
+# Ask models.dev (or a host with a list in the same
+# format) for everything it has
+def fetch(host: HOST, path: PATH)
+  client = Net::HTTP.new(host, 443)
   client.use_ssl = true
-  res = client.request(Net::HTTP::Get.new(PATH))
+  res = client.request(Net::HTTP::Get.new(path))
   unless Net::HTTPOK === res
     raise RuntimeError, "bad response (#{res.class})"
   end
@@ -39,8 +40,8 @@ end
 
 ##
 # One file per provider
-def write(models)
-  PROVIDERS.each do |target, source|
+def write(models, providers: PROVIDERS)
+  providers.each do |target, source|
     path = File.join(DATA, "#{target}.json")
     File.binwrite(path, JSON.pretty_generate(models[source]))
     print "ok: ", File.join(File.basename(DATA), "#{target}.json"), "\n"
@@ -52,7 +53,8 @@ def help
   warn "Usage: llm.rb update-data [options]"
   warn ""
   description =
-    "Downloads the models.dev metadata and writes the registry " \
+    "Downloads the models.dev metadata (for AI API, " \
+    "the list on aiapi.network) and writes the registry " \
     "that ships with llm.rb into #{File.basename(DATA)}/."
   wrap(description, 51).each { warn "  #{_1.lstrip}" }
   warn ""
@@ -69,6 +71,8 @@ def main(argv)
     help
   when nil
     write(fetch)
+    # AI API is not on models.dev, it has a list of its own
+    write(fetch(host: "aiapi.network", path: "/models.json"), providers: {"aiapi_network" => "aiapi-network"})
   else
     help
     exit 1
