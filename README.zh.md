@@ -1517,9 +1517,7 @@ agent.talk "implement the feature described in todo.txt"
 
 它稳固而可靠，但 r.uby.dev 必须为此
 做出一些妥协，所以你要准备好在它周围
-搭建自己的基础设施。参见
-[取消一章](docs/deepdive/advanced/cancellation.md)
-了解更多。
+搭建自己的基础设施。
 
 ```ruby
 class Search < LLM::Tool
