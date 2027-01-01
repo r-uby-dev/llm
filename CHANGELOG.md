@@ -58,6 +58,13 @@ Older releases: see [changelog/](changelog/).
   pattern"` side by side, and the builtin tools declare every parameter with
   one of the two now.
 
+* **tools: add `LLM::Tool::Now`** <br>
+  [`LLM::Tool::Now`](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Now.html)
+  (`now`) returns a hash whose `:now` key holds the current time -
+  `Time.now.utc` by default and `Time.now` when `local: true`. Its `#call`
+  takes a `local` Boolean parameter that defaults to `false` and returns
+  that hash (`lib/llm/tools/now.rb:10`).
+
 ### LLM::Function
 
 * **function: an argument outside an enum is refused with a readable error** <br>
@@ -83,6 +90,16 @@ Older releases: see [changelog/](changelog/).
   (`lib/llm/console/markdown.rb:282`). A row is padded with empty cells to the
   header's width now and the cells past it are dropped, so `| 1 |` under a two
   column header renders as `| 1 |  |` and `| 1 | 2 | 3 |` as `| 1 | 2 |`.
+
+### LLM::Provider
+
+* **provider: a request that fails with a `SocketError` is retried** <br>
+  [`LLM::Provider#retry_errors`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#retry_errors-instance_method)
+  names `SocketError` now (`lib/llm/provider.rb:446`), so a request whose host
+  name fails to resolve is retried up to the retry budget the way a timeout
+  is, where it raised out of the request at once. Name resolution can fail
+  and then recover - on a torified network especially - so a later attempt
+  has a chance to succeed.
 
 ## v26.0.0
 
@@ -294,9 +311,11 @@ are stored under.
   `llm.rb eval -h` prints what the command takes - the provider, the model
   and `--samples` - where the `-h` was read as a path and handed to a run,
   and `llm.rb update-data -h` prints its usage and the one option it takes,
-  where the `-h` was ignored and the registry was downloaded. An argument
-  `update-data` does not know prints its usage and exits 1 now, where it was
-  ignored before.
+  where the `-h` was ignored and the registry was downloaded.
+
+* **cli: `update-data` rejects an argument it does not know** <br>
+  `llm.rb update-data` prints its usage and exits 1 when it is given an
+  argument it does not know, where the argument was ignored before.
 
 * **cli: `models.dev:download` is removed** <br>
   `llm.rb update-data` is the only name the registry download has now: the
