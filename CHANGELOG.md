@@ -58,6 +58,21 @@ Older releases: see [changelog/](changelog/).
   pattern"` side by side, and the builtin tools declare every parameter with
   one of the two now.
 
+### LLM::Function
+
+* **function: an argument outside an enum is refused with a readable error** <br>
+  [`LLM::Function#call`](https://r.uby.dev/api-docs/llm.rb/LLM/Function.html#call-instance_method)
+  handed an argument to a tool unchecked against the values its
+  [`LLM::Schema::Enum`](https://r.uby.dev/api-docs/llm.rb/LLM/Schema/Enum.html)
+  names, so a value the enum does not list reached the tool and raised a
+  `TypeError` that named neither the parameter nor the values it takes. Every
+  argument that names an enum is checked before the tool runs now
+  (`lib/llm/function.rb:576`), and a value outside the enum is returned as an
+  `ArgumentError` that reads `provider must be one of: openai, google` - an
+  error a model corrects from. A `nil` argument is left alone, and a value is
+  matched as a string as well as it is given, so `"high"` meets an enum of
+  symbols.
+
 ### LLM::Console
 
 * **console: a table row that does not match the header width renders** <br>

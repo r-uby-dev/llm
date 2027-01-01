@@ -561,6 +561,31 @@ class LLM::Function
   end
 
   ##
+  # Validates that every argument that names an enum
+  # takes one of the values the enum allows. An enum is
+  # the one constraint a tool can't discover from the
+  # type of the value it is given, so a value outside the
+  # enum is refused here rather than deep inside a tool
+  # (where it surfaces as a TypeError that says nothing
+  # about the parameter that took it).
+  # @param [Hash] kwargs
+  #  The arguments of the call
+  # @raise [ArgumentError]
+  #  When an argument is not one of the values its enum allows
+  # @return [void]
+  def validate_enum!(kwargs)
+    return unless Hash === kwargs
+    properties = params.properties
+    kwargs.each do |name, value|
+      allowed = properties[name]&.enum
+      next unless allowed
+      next if value.nil?
+      next if allowed.include?(value) or allowed.map(&:to_s).include?(value.to_s)
+      raise ArgumentError, "#{name} must be one of: #{allowed.join(', ')}"
+    end
+  end
+
+  ##
   # Internal method that calls the function and returns a Return object.
   # Handles both class-based and proc-based runners, and rescues exceptions.
   #
@@ -569,6 +594,7 @@ class LLM::Function
   def call_function
     runner = self.runner
     kwargs = arguments.respond_to?(:to_h) ? arguments.to_h.transform_keys(&:to_sym) : arguments
+    validate_enum!(kwargs)
     self.return(runner.call(**kwargs))
   rescue LLM::Interrupt
     raise

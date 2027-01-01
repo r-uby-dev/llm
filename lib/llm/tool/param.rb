@@ -111,7 +111,7 @@ class LLM::Tool
       end
 
       def fetch(properties, name)
-        properties[name] || properties.fetch(name.to_s)
+        properties.fetch(name.to_s)
       end
     end
   end

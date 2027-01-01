@@ -148,4 +148,32 @@ RSpec.describe LLM::Tool::Param do
       expect(schema.to_h[:required]).to eq(["location"])
     end
   end
+
+  context "when a value outside an enum is given" do
+    let(:tool) do
+      Class.new(LLM::Tool) do
+        name "create-image"
+        description "Create a generated image"
+        parameter! :provider, LLM::Schema::Enum["openai", "google"], "The provider"
+
+        def call(provider:)
+          provider
+        end
+      end
+    end
+
+    let(:fn) do
+      tool.function.dup.tap do |fn|
+        fn.id = "call_1"
+        fn.arguments = {"provider" => "anthropic"}
+      end
+    end
+
+    it "raises ArgumentError" do
+      expect(fn.call.to_h[:value]).to include(
+        type: "ArgumentError",
+        message: "provider must be one of: openai, google"
+      )
+    end
+  end
 end
