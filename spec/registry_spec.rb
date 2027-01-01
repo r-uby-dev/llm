@@ -94,6 +94,17 @@ RSpec.describe LLM::Registry do
     end
   end
 
+  context "when given aiapi_network" do
+    let(:provider) { :aiapi_network }
+
+    include_examples "model exists", "deepseek-v4.1-flash"
+
+    it "includes the default model" do
+      model = LLM.aiapi_network(key: "TOKEN").default_model
+      expect(registry.limit(model:).context).to be_a(Integer)
+    end
+  end
+
   context "when given alibaba" do
     let(:provider) { :alibaba }
 

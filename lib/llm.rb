@@ -509,6 +509,19 @@ module LLM
   end
 
   ##
+  # @param key (see LLM::AIAPINetwork#initialize)
+  # @param host (see LLM::AIAPINetwork#initialize)
+  # @return (see LLM::AIAPINetwork#initialize)
+  def aiapi_network(key: UNDEFINED, **)
+    lock(:require) { require_relative "llm/providers/aiapi_network" unless defined?(LLM::AIAPINetwork) }
+    if key == UNDEFINED
+      LLM::AIAPINetwork.new(key: key(name: __method__), **)
+    else
+      LLM::AIAPINetwork.new(key:, **)
+    end
+  end
+
+  ##
   # @param key (see LLM::Alibaba#initialize)
   # @param host (see LLM::Alibaba#initialize)
   # @return (see LLM::Alibaba#initialize)

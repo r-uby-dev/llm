@@ -26,7 +26,7 @@ Probably Ruby's most advanced AI runtime.
 The rest of the README explains why.   
 (yes, it's quite dense but covers almost everything).   
 
-14+ providers.  
+15+ providers.  
 No Anthropic or Bedrock support and (most likely) never will be. That's intentional.   
 Other providers could provide (indirect - in the case of Anthropic) access to the same models.  
 
@@ -86,7 +86,7 @@ The environment variable
 `$DEEPSEEK_API_KEY` is assumed to have been set and reference
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
-deepseek for any of the other 13 providers as well
+deepseek for any of the other 14 providers as well
 (eg: `llm = LLM.openai`).
 
 The `parameter!` method declares a parameter as _required_. It
@@ -1854,6 +1854,7 @@ rest default to chat completions.
 * **Hanzo** (`LLM.hanzo`)
 * **OpenRouter** (`LLM.openrouter`)
 * **TrustedRouter** (`LLM.trustedrouter`)
+* **AI API (aiapi.network)** (`LLM.aiapi_network`)
 * **Alibaba (Qwen3)** (`LLM.alibaba`, also `LLM.aliyun`)
 * **Mistral** (`LLM.mistral`)
 * **Ollama** (`LLM.ollama`)
@@ -1909,6 +1910,7 @@ llm = LLM.zai
 llm = LLM.moonshot
 llm = LLM.openrouter
 llm = LLM.trustedrouter
+llm = LLM.aiapi_network
 llm = LLM.alibaba  # also: LLM.aliyun
 llm = LLM.mistral
 ```
@@ -1932,6 +1934,7 @@ llm = LLM.zai(key: ENV["ZHIPU_API_KEY"])
 llm = LLM.moonshot(key: ENV["MOONSHOT_API_KEY"])
 llm = LLM.openrouter(key: ENV["OPENROUTER_API_KEY"])
 llm = LLM.trustedrouter(key: ENV["TRUSTEDROUTER_API_KEY"])
+llm = LLM.aiapi_network(key: ENV["AIAPI_NETWORK_API_KEY"])
 llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"]) # also: LLM.aliyun
 llm = LLM.mistral(key: ENV["MISTRAL_API_KEY"])
 ```
