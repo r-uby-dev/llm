@@ -2111,7 +2111,11 @@ llm.rb 项目由
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=wiXhLPhAIHo"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"> </a>
+      <a 
+        title="Free Palestine" 
+        href="https://www.youtube.com/watch?v=nXFM81b-gBk"> 
+          <img src="palestine.png" width="128" alt="Free Palestine"> 
+      </a>
     </td>
   </tr>
 </table>
