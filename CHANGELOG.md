@@ -114,6 +114,21 @@ Older releases: see [changelog/](changelog/).
   and then recover - on a torified network especially - so a later attempt
   has a chance to succeed.
 
+* **provider: add `LLM::Provider#context_window`** <br>
+  [`LLM::Provider#context_window`](https://r.uby.dev/api-docs/llm.rb/LLM/Provider.html#context_window-instance_method)
+  returns the context window a local provider was built with
+  (`lib/llm/provider.rb:145`), and `nil` for a cloud-based provider, which
+  takes no `context_window:` option. `LLM.ollama(context_window: 128_000)`
+  and `LLM.llamacpp(context_window: 256_000)` each store the integer the
+  server was started with - `num_ctx` on Ollama, `-c` / `--ctx-size` on
+  llama-server (`lib/llm/providers/ollama.rb:33`,
+  `lib/llm/providers/llamacpp.rb:30`) - so a model the registry sizes
+  differently from the server it runs on is measured against the window it
+  is really served.
+  [`LLM::Context#context_window`](https://r.uby.dev/api-docs/llm.rb/LLM/Context.html#context_window-instance_method)
+  returns the provider's context window when it has one and the registry's
+  limit when it has none (`lib/llm/context.rb:477`).
+
 ### LLM::AIAPINetwork
 
 * **providers: add the AI API provider** <br>
@@ -130,6 +145,27 @@ Older releases: see [changelog/](changelog/).
   `data/aiapi_network.json` for the registry, and `llm.rb update-data`
   refreshes that file from `aiapi.network/models.json` after the models.dev
   files because AI API is not on models.dev (`libexec/update-data:75`).
+
+### CLI
+
+* **cli: the console takes `-H HOST` and `-P PORT`** <br>
+  `llm.rb console` reads `-H` and `-P` now (`libexec/llm-console:154`) and
+  passes the host and the port to the provider it builds, so an ollama or
+  llamacpp server on another machine is reached with `llm.rb console -p
+  llamacpp -H 192.168.1.9 -P 8080` where the console could name neither
+  before. A switch given no argument prints its message and exits 1, a port
+  that is not a number does the same, and both are named in the help of
+  `llm.rb` and `llm.rb console` (`bin/llm.rb:20`).
+
+* **cli: the console takes `-C CONTEXT_WINDOW`** <br>
+  `llm.rb console` reads `-C` now (`libexec/llm-console:172`) and gives the
+  context window to the ollama or llamacpp provider it builds, so a console
+  session against a local server is told the window that server serves -
+  `llm.rb console -H 192.168.1.5 -P 8080 -C 128_000 -p llamacpp`. A `-C`
+  with a provider that is not a local one prints `llm.rb: -C is only
+  supported by local providers (ollama, llamacpp)` and exits 1, and a run
+  that names no provider never infers one that is not local when `-C` is
+  given (`libexec/llm-console:212`).
 
 ## v26.0.0
 
