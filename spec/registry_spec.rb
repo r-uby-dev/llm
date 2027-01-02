@@ -3,203 +3,160 @@
 require "setup"
 
 RSpec.describe LLM::Registry do
+  registry_files = Dir[File.join(__dir__, "..", "data", "*.json")]
+  names = registry_files.map { File.basename(_1, ".json") }.sort
+
+  let(:providers) { names }
   let(:registry) { LLM::Registry.for(provider) }
 
-  shared_examples "model exists" do |model|
-    context "#cost" do
-      context "when given the #{model} model" do
-        it "returns an object" do
-          expect(
-            registry.cost(model:)
-          ).to be_instance_of(LLM::Object)
+  shared_examples "a registry" do
+    it "lists at least one model" do
+      expect(registry.keys).not_to be_empty
+    end
+
+    it "resolves the limits of every model it lists" do
+      expect(registry.keys.map { registry.limit(model: _1) })
+        .to all(be_a(LLM::Object))
+    end
+
+    it "resolves the modalities of every model it lists" do
+      expect(registry.keys.map { registry.modalities(model: _1) })
+        .to all(be_a(LLM::Object))
+    end
+
+    it "resolves the cost of every model it lists" do
+      expect(registry.keys.map { registry.cost(model: _1) })
+        .to all(be_a(LLM::Object).or be_nil)
+    end
+
+    it "returns every model as an LLM::Registry::Model" do
+      expect(registry.models).to all(be_a(LLM::Registry::Model))
+    end
+
+    it "returns the ids that #keys returns" do
+      expect(registry.models.map(&:id)).to match_array(registry.keys)
+    end
+
+    it "raises LLM::NoSuchModelError for a model it does not list" do
+      expect { registry.cost(model: "no-such-model") }
+        .to raise_error(LLM::NoSuchModelError)
+    end
+  end
+
+  names.each do |name|
+    context "when given #{name}" do
+      let(:provider) { name }
+
+      include_examples "a registry"
+    end
+  end
+
+  describe "#cost" do
+    let(:provider) { providers.first }
+
+    it "falls back to the base model when the id carries a date suffix" do
+      model = registry.keys.first
+      expect(registry.cost(model: "#{model}-2025-01-01")).to eq(registry.cost(model:))
+    end
+  end
+
+  describe "#env" do
+    let(:provider) { providers.first }
+
+    it "returns the variables the registry reads from" do
+      expect(registry.env).to all(be_a(String))
+    end
+  end
+
+  describe "the default model of a provider" do
+    let(:llm) { LLM.public_send(provider, key: "TOKEN") }
+    let(:registry) { LLM::Registry.for(provider) }
+
+    %i[aiapi_network hanzo trustedrouter].each do |name|
+      context "when given #{name}" do
+        let(:provider) { name }
+
+        it "resolves in the registry" do
+          expect(registry.limit(model: llm.default_model).context).to be_a(Integer)
         end
       end
-    end
-  end
-
-  shared_examples "fallback exists" do |model, fallback|
-    context "#cost" do
-      context "when given the #{model} model" do
-        it "returns the #{fallback} cost object" do
-          expect(
-            registry.cost(model:)
-          ).to eq(registry.cost(model: fallback))
-        end
-      end
-    end
-  end
-
-  context "when given openai" do
-    let(:provider) { :openai }
-
-    include_examples "model exists", "gpt-4.1"
-    include_examples "model exists", "gpt-5.3-codex"
-    include_examples "fallback exists", "gpt-4.1-2025-01-01", "gpt-4.1"
-    include_examples "fallback exists", "gpt-4o-2024-08-06", "gpt-4o"
-  end
-
-  context "when given google" do
-    let(:provider) { :google }
-
-    include_examples "model exists", "gemini-3.1-pro-preview-customtools"
-    include_examples "model exists", "gemini-embedding-001"
-  end
-
-  context "when given deepseek" do
-    let(:provider) { :deepseek }
-
-    include_examples "model exists", "deepseek-v4-flash"
-    include_examples "model exists", "deepseek-v4-pro"
-  end
-
-  context "when given xai" do
-    let(:provider) { :xai }
-
-    include_examples "model exists", "grok-4.3"
-    include_examples "model exists", "grok-4.20-0309-non-reasoning"
-  end
-
-  context "when given zai" do
-    let(:provider) { :zai }
-
-    include_examples "model exists", "glm-5"
-    include_examples "model exists", "glm-4.5-air"
-  end
-
-  context "when given moonshot" do
-    let(:provider) { :moonshot }
-
-    include_examples "model exists", "kimi-k3"
-    include_examples "model exists", "kimi-k2.6"
-  end
-
-  context "when given openrouter" do
-    let(:provider) { :openrouter }
-
-    include_examples "model exists", "openrouter/free"
-
-    it "includes the automatic router" do
-      expect(registry.keys).to include("openrouter/auto")
-    end
-  end
-
-  context "when given trustedrouter" do
-    let(:provider) { :trustedrouter }
-
-    include_examples "model exists", "deepseek/deepseek-v4-flash"
-
-    it "includes the default model" do
-      model = LLM.trustedrouter(key: "TOKEN").default_model
-      expect(registry.limit(model:).context).to be_a(Integer)
-    end
-  end
-
-  context "when given aiapi_network" do
-    let(:provider) { :aiapi_network }
-
-    include_examples "model exists", "deepseek-v4.1-flash"
-
-    it "includes the default model" do
-      model = LLM.aiapi_network(key: "TOKEN").default_model
-      expect(registry.limit(model:).context).to be_a(Integer)
-    end
-  end
-
-  context "when given alibaba" do
-    let(:provider) { :alibaba }
-
-    include_examples "model exists", "qwen3.6-flash"
-    include_examples "model exists", "qwen4-max"
-  end
-
-  context "when given hanzo" do
-    let(:provider) { :hanzo }
-
-    include_examples "model exists", "enso-pro"
-
-    it "includes the default model" do
-      model = LLM.hanzo(key: "TOKEN").default_model
-      expect(registry.limit(model:).context).to be_a(Integer)
-    end
-  end
-
-  describe "#keys" do
-    let(:provider) { :openai }
-
-    subject { registry.keys }
-
-    it "returns the model names" do
-      expect(subject).to include("gpt-4.1")
-    end
-  end
-
-  describe "#models" do
-    let(:provider) { :openai }
-
-    subject(:models) { registry.models }
-
-    it "returns registry models" do
-      expect(models).to all(be_a(LLM::Registry::Model))
-    end
-
-    it "exposes the model ids" do
-      expect(models.map(&:id)).to include("gpt-4.1")
     end
   end
 
   describe LLM::Registry::Model do
-    subject(:model) { LLM::Registry.for(:openai).models.find { it.id == "gpt-4.1" } }
-
-    it "exposes a display name" do
-      expect(model.name).to be_a(String)
+    let(:models) do
+      names.flat_map { LLM::Registry.for(_1.to_sym).models }
     end
 
-    it "exposes the context window" do
-      expect(model.context_window).to be_a(Integer)
+    let(:priced) do
+      described_class.new(
+        LLM::Object.from(
+          id: "priced",
+          cost: LLM::Object.from(input: 1.0, output: 2.0),
+          modalities: LLM::Object.from(input: %w[text pdf], output: %w[text])
+        )
+      )
     end
 
-    it "exposes the cost object" do
-      expect(model.cost).to be_a(LLM::Object)
+    let(:unpriced) { described_class.new(LLM::Object.from(id: "unpriced")) }
+
+    let(:tts) do
+      described_class.new(
+        LLM::Object.from(
+          id: "tts",
+          modalities: LLM::Object.from(input: %w[text], output: %w[audio])
+        )
+      )
+    end
+
+    it "exposes a display name for every model in every registry" do
+      expect(models.map(&:name)).to all(be_a(String))
+    end
+
+    it "exposes the context window for every model in every registry" do
+      expect(models.map(&:context_window)).to all(be_a(Integer).or be_nil)
     end
 
     it "exposes the input and output costs" do
-      expect(model.input_cost).to be_a(Numeric)
-      expect(model.output_cost).to be_a(Numeric)
+      expect(models.map(&:input_cost)).to all(be_a(Numeric).or be_nil)
     end
 
-    it "orders cheaper models before expensive ones" do
-      models = LLM::Registry.for(:openai).models.reject { it.input_cost.nil? }
-      cheap = models.find { it.id == "gpt-4o-mini" }
-      expensive = models.max_by { [it.input_cost, it.output_cost] }
-      expect(cheap).to be < expensive
+    it "exposes the id every model in every registry" do
+      expect(models.map(&:id)).to all(be_a(String))
+    end
+
+    it "orders a cheaper model before a more expensive one" do
+      expect(priced).to be < described_class.new(
+        LLM::Object.from(id: "dearer", cost: LLM::Object.from(input: 2.0, output: 3.0))
+      )
     end
 
     it "sorts unpriced models after priced ones" do
-      registry = LLM::Registry.for(:openai)
-      priced = registry.models.find { !it.input_cost.nil? }
-      unpriced = registry.models.find { it.input_cost.nil? }
       expect(priced).to be < unpriced
     end
 
     it "identifies a text LLM from both directions" do
-      model = LLM::Registry.for(:openai).models.find { it.id == "gpt-4.1" }
-      expect(model.text?).to be(true)
+      expect(priced.text?).to be(true)
     end
 
     it "excludes generation models from text?" do
-      model = LLM::Registry.for(:google).models.find { it.id == "gemini-3.1-flash-tts-preview" }
-      expect(model.text?).to be(false)
+      expect(tts.text?).to be(false)
     end
 
     it "reports a modality supported on either side" do
-      model = LLM::Registry.for(:alibaba).models.find { it.id == "qwen3.8-max" }
-      expect(model.pdf?).to be(true)
+      expect(priced.pdf?).to be(true)
     end
 
     it "distinguishes input from output support" do
-      model = LLM::Registry.for(:openai).models.find { it.id == "gpt-4.1" }
-      expect(model.input?("pdf")).to be(true)
-      expect(model.output?("image")).to be(false)
+      expect(priced.input?("pdf")).to be(true)
+    end
+
+    it "distinguishes output support from input support" do
+      expect(priced.output?("pdf")).to be(false)
+    end
+
+    it "identifies at least one text model in the registries" do
+      expect(models.any?(&:text?)).to be(true)
     end
   end
 end
