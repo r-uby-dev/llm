@@ -24,6 +24,30 @@ def providers
     }
 end
 
+##
+# Whether a provider is one a user runs themselves,
+# and therefore one that knows its context window.
+# @param [String] name
+#  A provider name
+# @return [Boolean]
+def local?(name)
+  %w[ollama llamacpp].include?(name.to_s)
+end
+
+##
+# The options a provider is given. The context window
+# is an option only a local provider takes.
+# @param [String] name
+#  A provider name
+# @param [Hash] options
+#  The options shared by every provider
+# @param [Integer, nil] context_window
+#  The context window, when one was given
+# @return [Hash]
+def provider_options(name, options, context_window)
+  context_window && local?(name) ? options.merge(context_window:) : options
+end
+
 def help
   prog = File.basename($PROGRAM_NAME)
   warn ""
@@ -33,6 +57,7 @@ def help
   warn "  -p PROVIDER               Choose a provider"
   warn "  -H HOST                   The host ollama or llamacpp listens on"
   warn "  -P PORT                   The port ollama or llamacpp listens on"
+  warn "  -C CONTEXT_WINDOW         The context window ollama or llamacpp serves"
   warn "  -m MODEL                  Choose a model"
   warn "  -c STRATEGY               Concurrency strategy for tool calls (eg thread, async, fork)"
   warn "  -n TRANSPORT              HTTP transports - net-http (default), and net-http-persistent"
@@ -144,6 +169,17 @@ def main(argv)
         help
         exit 1
       end
+    when "-C"
+      context_window = argv.shift
+      if context_window.nil?
+        warn "llm.rb: -C switch requires an argument"
+        help
+        exit 1
+      elsif (context_window = Integer(context_window, exception: false)).nil?
+        warn "llm.rb: -C switch requires a context window in tokens"
+        help
+        exit 1
+      end
     when "-x"
       timeout = argv.shift
       if timeout.nil?
@@ -173,7 +209,8 @@ def main(argv)
   options = {timeout:, host:, port:, transport:}.compact
   if provider.nil?
     llm = providers.filter_map do
-      LLM.method(_1).call(**options)
+      next if context_window and not local?(_1)
+      LLM.method(_1).call(**provider_options(_1, options, context_window))
     rescue ArgumentError
     end.first
     if llm.nil?
@@ -181,8 +218,12 @@ def main(argv)
       exit 1
     end
   else
+    if context_window and not local?(provider)
+      warn "llm.rb: -C is only supported by local providers (ollama, llamacpp)"
+      exit 1
+    end
     begin
-      llm = LLM.method(provider).call(**options)
+      llm = LLM.method(provider).call(**provider_options(provider, options, context_window))
     rescue ArgumentError
       warn "llm.rb: set credentials for #{provider}"
       exit 1

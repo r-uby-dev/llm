@@ -19,6 +19,7 @@ def help
   warn "  -p PROVIDER               Choose a provider"
   warn "  -H HOST                   The host ollama or llamacpp listens on"
   warn "  -P PORT                   The port ollama or llamacpp listens on"
+  warn "  -C CONTEXT_WINDOW         The context window ollama or llamacpp serves"
   warn "  -m MODEL                  Choose a model"
   warn "  -c STRATEGY               Concurrency strategy for tool calls (eg thread, async, fork)"
   warn "  -n TRANSPORT              HTTP transports - net-http (default), and net-http-persistent"
