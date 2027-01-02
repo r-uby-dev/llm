@@ -465,16 +465,16 @@ module LLM
 
     ##
     # Returns the model's context window.
-    # The context window is the maximum amount of input and output
-    # tokens a model can consider in a single request.
+    # The context window is the maximum amount of
+    # input and output tokens a model can consider
+    # in a single request.
+    #
     # @note
     #  This method returns nil when the context window size
     #  is not known to the runtime
     # @return [Integer, nil]
     def context_window
-      registry
-        .limit(model:)
-        .context
+      llm.context_window || registry.limit(model:).context
     rescue LLM::NoSuchModelError, LLM::NoSuchRegistryError
       nil
     end

@@ -128,6 +128,25 @@ class LLM::Provider
   end
 
   ##
+  # This method returns nil for cloud-based providers
+  # and otherwise it returns an integer that can be
+  # specified at the LLM::Provider#initialize callsite
+  # for providers that support Local AI (eg ollama,
+  # llamacpp).
+  #
+  # @example
+  #   LLM.llamacpp(
+  #     host: "192.168.1.5",
+  #     port: 8080,
+  #     context_window: 128_000
+  #   )
+  # @return [Integer, nil]
+  #  Returns an integer, or nil
+  def context_window
+    @context_window
+  end
+
+  ##
   # Provides an interface to the chat completions API.
   # Most users should use {LLM::Context#talk} or {LLM::Agent#talk} instead.
   #

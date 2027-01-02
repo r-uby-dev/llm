@@ -23,8 +23,15 @@ module LLM
     HOST = "localhost"
 
     ##
-    # @param key (see LLM::Provider#initialize)
-    def initialize(**)
+    # @param [Integer, nil] context_window
+    #  The context window the ollama server
+    #  was started with (`num_ctx`).
+    #  Optional but recommended. Defaults to
+    #  nil.
+    # @param (see LLM::Provider#initialize)
+    # @return [LLM::Ollama]
+    def initialize(context_window: nil, **)
+      @context_window = context_window
       super(host: HOST, port: 11434, ssl: false, **)
     end
 

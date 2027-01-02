@@ -256,6 +256,16 @@ RSpec.describe LLM::Context do
       it { is_expected.to eq(1050000) }
     end
 
+    context "when the provider knows its context window" do
+      let(:provider) { LLM.ollama(key: nil, context_window: 32_768) }
+      let(:model) { "llama3" }
+
+      context "#context_window" do
+        subject { ctx.context_window }
+        it { is_expected.to eq(32_768) }
+      end
+    end
+
     context "#params" do
       subject { ctx.params }
       it { is_expected.to include(model:) }
